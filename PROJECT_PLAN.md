@@ -1,8 +1,6 @@
 # Study Sprint — Final MVP plan
 
-[All six desktop screens with Option 6 and logo C](MOCKUPS_V6_ALL.png)
-
-**Selected logo** — Original Option C, the bottom [header](LOGO_HEADERS.png), with angled tips and overlapping teal, pink and purple initials.
+**Selected logo** — Original Option C, shown in the [first visit header](FIRST_VISIT.png), with angled tips and overlapping teal, pink and purple initials.
 
 A personal project for anyone who studies, especially high school students. The first release runs in a desktop or laptop browser. Students can start immediately without signing up. Use deep teal with pink and purple accents, playful cards and encouraging feedback to make personal progress feel rewarding.
 
@@ -19,10 +17,7 @@ No competition or speed bonuses. Scoring gives one point per correct answer. For
 
 ## Study flow and design
 
-[Original mockups](MOCKUPS.png) · [Notebook design](MOCKUPS_V2.png)
-
-[Option 6](MOCKUPS_V6.png) explores tighter spacing, layered paper edges, a mint dot grid and a progress meter. Let cards expand for longer notes.
-[Text-only concept](MOCKUPS_V5.png) revises the flashcards and review screens from [Option 4](MOCKUPS_V4.png). Use smaller headings, plain sans-serif type and no decorative underlines or card images. Teal marks actions and correct answers, purple labels sets and rose marks mistakes. Every full quiz uses all selected terms. Only a retry is limited to misses.
+Option 6 uses layered paper edges, a mint dot grid and a progress meter. Let cards expand for longer notes. Use smaller headings, plain sans-serif type and no decorative underlines or card images. Teal marks actions and correct answers, purple labels sets and rose marks mistakes. Every full quiz uses all selected terms. Only a retry is limited to misses.
 
 ## Round rules
 

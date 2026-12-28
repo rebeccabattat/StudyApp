@@ -47,7 +47,7 @@ Choose the first audience and a sample set of notes to walk through a round.
 
 - **Assistant task estimate** — About one minute estimated, including 48 seconds generating the mockup.
 - **What missed** — The illustrated version felt too young and AI-generated for the desired high school audience.
-- **What worked** — “More mature design” led to ruled lists, bold typography and selective highlighting in [version two](MOCKUPS_V2.png).
+- **What worked** — “More mature design” led to ruled lists, bold typography and selective highlighting in version two.
 - **Design discovery** — Separate “Your answer” and “Correct” labels make a miss understandable without relying on color. No personal wow moment reported.
 - **Concern** — With editing deferred, students need a chance to check pasted notes before saving.
 - **Scope** — Full rounds use all selected terms. Quiz length options and editing or deleting sets remain possible later additions.
@@ -59,12 +59,12 @@ Choose the first audience and a sample set of notes to walk through a round.
 - **What changed** — Deferring edits and deletion missed a requirement. Both are now in the MVP plan.
 - **Design discovery** — One form handles both new sets and corrections. No personal wow moment reported.
 - **Concern** — Accidental deletion. Confirm the set by name before removing it.
-- **Output** — [Third mockup](MOCKUPS_V3.png) showing the library and edit form. Still in planning.
+- **Output** — Third mockup showing the library and edit form. Still in planning.
 
 ## 06 · Balancing color and illustration
 
 - **Assistant task estimate** — About one minute estimated, including 54 seconds for the mockup.
-- **Prompt that worked** — “Split difference between option 3 and option 1” paired the existing controls with small subject illustrations in [Option 4](MOCKUPS_V4.png).
+- **Prompt that worked** — “Split difference between option 3 and option 1” paired the existing controls with small subject illustrations in Option 4.
 - **What needed work** — Option 3’s colors felt disconnected. The new version repeats teal and mint across screens and limits pink and lavender to accents and supporting actions.
 - **Design discovery** — The DNA icon connects the same topic across the library, flashcards and review.
 - **Open concern** — Keep questions easy to scan as the illustrations return. The quiz uses labeled feedback and no subject art.
@@ -73,7 +73,7 @@ Choose the first audience and a sample set of notes to walk through a round.
 
 - **Assistant task estimate** — About one minute estimated, including 39 seconds for the mockup.
 - **What missed** — The font, sizing, title and underlines in earlier designs distracted from the study material.
-- **What worked** — “No images on cards” led to a [two-screen concept](MOCKUPS_V5.png) showing both answers side by side.
+- **What worked** — “No images on cards” led to a two-screen concept showing both answers side by side.
 - **Concern and discovery** — The illustrations implied image generation for arbitrary notes. Keeping each missed answer with the original question gives the review screen everything it needs locally.
 - **Open choice** — The concept changes title styling and keeps Study Sprint as the working name.
 
@@ -81,14 +81,14 @@ Choose the first audience and a sample set of notes to walk through a round.
 
 - **Assistant task estimate** — About one minute estimated, including 25 seconds for the mockup.
 - **What missed** — Option 5 left too much empty space.
-- **What worked** — “Needs some embellishment” inspired a subtle dot grid and layered paper edges in [Option 6](MOCKUPS_V6.png).
+- **What worked** — “Needs some embellishment” inspired a subtle dot grid and layered paper edges in Option 6.
 - **Design discovery** — A progress meter adds color while showing how far the scholar has come.
 - **Concern** — Test the shorter card with multi-line definitions before settling on its size.
 
 ## 09 · Logo exploration
 
 - **Assistant task estimate** — About half a minute estimated.
-- **What worked** — Keeping the Option 6 header consistent made [three logo concepts](LOGO_OPTIONS.png) easy to compare.
+- **What worked** — Keeping the Option 6 header consistent made three logo concepts easy to compare.
 - **What missed** — The three stripes need replacing.
 - **Design discovery** — The checked cards echo both flashcards and quiz feedback.
 - **Open concern** — Check legibility at small sizes once a mark is chosen.
@@ -96,21 +96,21 @@ Choose the first audience and a sample set of notes to walk through a round.
 ## 10 · Curved S
 
 - **Assistant task estimate** — About half a minute estimated.
-- **What worked** — “More curvy and with all 3 colors” turned the angular two-color S into a [flowing ribbon](LOGO_CURVED_S.png).
+- **What worked** — “More curvy and with all 3 colors” turned the angular two-color S into a flowing ribbon.
 - **Design discovery** — The teal center connects the pink and purple ends to the title.
 - **Open concern** — The header preview shows the smaller mark. Favicon size remains untested.
 
 ## 11 · Both initials
 
 - **Assistant task estimate** — About half a minute estimated.
-- **What changed** — “Should have 2 S” replaced the single initial with [two curved ribbons](LOGO_DOUBLE_S.png), one for each word.
+- **What changed** — “Should have 2 S” replaced the single initial with two curved ribbons, one for each word.
 - **Design check** — Both letters remain distinct in the header preview. Favicon size remains untested.
 
 ## 12 · Interwoven initials
 
 - **Assistant task estimate** — About half a minute estimated.
 - **What missed** — Placing two letters side by side lost the compact shape of the original.
-- **What worked** — Returning to the folded S and layering the ribbons created [one compact mark](LOGO_INTERWOVEN.png).
+- **What worked** — Returning to the folded S and layering the ribbons created one compact mark.
 - **Concern** — The second S may be subtle at small sizes.
 
 ## 13 · Logo feedback
@@ -121,31 +121,31 @@ Choose the first audience and a sample set of notes to walk through a round.
 ## 14 · Flat double-S options
 
 - **Assistant task estimate** — About half a minute estimated.
-- **What worked** — “Slightly offset and overlapping” gave [four variations](LOGO_OFFSET_OPTIONS.png) in teal, pink and purple.
+- **What worked** — “Slightly offset and overlapping” gave four variations in teal, pink and purple.
 - **Discovery** — B uses purple where the letters meet, keeping both initials visible.
 - **Concern** — D reads as one S. No final selection yet.
 
 ## 15 · Comparing A and C in the header
 
 - **Assistant task estimate** — About half a minute estimated.
-- **What worked** — Keeping the header constant made it easier to compare [A, a rounded variation and C](LOGO_HEADERS.png).
+- **What worked** — Keeping the header constant made it easier to compare A, a rounded variation and C.
 - **Concern** — The middle version makes the second initial harder to see. A and C remain candidates.
 
 ## 16 · Rounding option C
 
 - **Assistant task estimate** — About one minute estimated.
-- **What worked** — “I like C, make it more curved” kept the offset colors and softened the four ends in the [rounded logo](LOGO_C_ROUNDED.png).
+- **What worked** — “I like C, make it more curved” kept the offset colors and softened the four ends in the rounded logo.
 - **Open check** — Review the new curves at header size.
 
 ## 17 · Original Option C selected
 
 - **Assistant task estimate** — Under one minute estimated.
-- **Decision** — The rounded tips missed the mark. Keep the original [Option C](LOGO_HEADERS.png) shown in the bottom row.
+- **Decision** — The rounded tips missed the mark. Keep the original Option C shown in the bottom row.
 
 ## 18 · Six-screen walkthrough
 
 - **Assistant task estimate** — About two minutes estimated.
-- **What worked** — Combining Option 6 with the original C produced a [six-screen board](MOCKUPS_V6_ALL.png) for one ten-term session.
+- **What worked** — Combining Option 6 with the original C produced a six-screen board for one ten-term session.
 - **What missed** — The first pass rounded the logo and marked the correct answer as selected. The revision restored angled tips and removed conflicting radio buttons.
 - **Design discovery** — The same missed term appears in immediate feedback and review. The two topic scores total 8/10.
 - **Open check** — The shared form is shown in edit mode. Empty-state instructions still need testing when coding begins.
@@ -197,5 +197,11 @@ Choose the first audience and a sample set of notes to walk through a round.
 ## 25 · Viewing the HTML
 
 - **Obstacle** — The workspace reported that code execution was disabled.
-- **Solution** — Saved a [plain-text snapshot](stage-1-source.txt) and verified it matches the Stage 1 HTML.
+- **Solution** — Saved a local plain-text snapshot and verified it matches the Stage 1 HTML.
 - **Assistant task estimate** — Under one minute.
+
+## 26 · GitHub cleanup
+
+- **Assistant task estimate** — Under one minute.
+- **What changed** — Archived design drafts locally and kept the duplicate HTML snapshot local. The four current design boards show the chosen logo.
+- **Lesson** — Check the staged files before pushing so the repository only contains current references.
