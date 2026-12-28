@@ -215,3 +215,14 @@ Choose the first audience and a sample set of notes to walk through a round.
 - **Stuck moment** — The corner decoration touched “My notes” in the screenshot. Moving the rings outward cleared the link.
 - **Verified in Chromium** — Keyboard focus, sample navigation, checkbox selection, definition reveal and score meters passed. Long words fit without horizontal page scrolling at five widths from 320 to 1280 pixels.
 - **Next** — Stage 3 uses JavaScript to show one screen at a time. Saving and scoring remain disabled.
+
+## 28 · Stage 3 — One screen at a time
+
+- **Time** — About 2 minutes of assistant work, estimated. Personal time unreported.
+- **Prompt that worked** — “Walk me through the JavaScript as we go and keep updating the build log.”
+- **What changed** — Added script.js and connected it with defer. The URL selects a screen, and the browser moves keyboard focus to its heading. My notes starts with the welcome message and shows the sample library on request.
+- **Wow moment** — Switching screens with hidden keeps checkbox choices in memory while browser Back and Forward still work.
+- **Concern** — Leaving the editor could lose a draft. The editor now asks before discarding text and requests a browser warning on refresh where supported.
+- **Stuck moment** — Chromium blocked local file URLs. The test served the same files through a test URL. A test expecting /#editor also needed to include index.html in its URL.
+- **Verified in Chromium** — One visible screen through all six views, keyboard open and cancel, selection controls, Back and Forward, keeping and discarding text, unknown links and reloading the quiz preview.
+- **Next** — Stage 4 adds note parsing and editing. Preview questions and scores are still fixed examples.
