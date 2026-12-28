@@ -205,3 +205,13 @@ Choose the first audience and a sample set of notes to walk through a round.
 - **Assistant task estimate** — Under one minute.
 - **What changed** — Archived design drafts locally and kept the duplicate HTML snapshot local. The four current design boards show the chosen logo.
 - **Lesson** — Check the staged files before pushing so the repository only contains current references.
+
+## 27 · Stage 2 — Styling the six screens
+
+- **Time** — About 3 minutes of assistant work. Personal time unreported.
+- **Prompt that worked** — “Walk me through the CSS as we go and keep updating the build log.”
+- **What changed** — Linked style.css from index.html, recreated the double S logo in SVG and styled all six sections. Numbered comments explain the CSS.
+- **Wow moment** — Several shadows on one card create a stack of paper without extra HTML.
+- **Stuck moment** — The corner decoration touched “My notes” in the screenshot. Moving the rings outward cleared the link.
+- **Verified in Chromium** — Keyboard focus, sample navigation, checkbox selection, definition reveal and score meters passed. Long words fit without horizontal page scrolling at five widths from 320 to 1280 pixels.
+- **Next** — Stage 3 uses JavaScript to show one screen at a time. Saving and scoring remain disabled.
