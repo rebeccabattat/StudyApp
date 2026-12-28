@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Study Sprint</title>
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <!-- The header is shared by all six screens. -->
@@ -26,8 +27,8 @@
   </header>
 
   <!-- Temporary jump links let us explore the HTML before adding JavaScript. -->
-  <nav aria-label="Stage 2 preview">
-    <p>Stage 2 preview · Sample content only. Saving and scoring are disabled.</p>
+  <nav aria-label="Stage 3 preview">
+    <p>Stage 3 preview · Previews use fixed examples. Saving and scoring are disabled.</p>
     <a href="#editor">Add notes</a> ·
     <a href="#cards">Flashcards</a> ·
     <a href="#quiz">Quiz</a> ·
@@ -36,7 +37,7 @@
   </nav>
 
   <main>
-    <!-- 1. Later, show the welcome message only when the library is empty. -->
+    <!-- 1. Welcome and the sample library share one screen. -->
     <section id="home" aria-labelledby="home-title">
       <h2 id="home-title">My notes</h2>
       <div id="welcome">
@@ -47,31 +48,31 @@
         <p>Saved notes will stay in this browser.</p>
       </div>
 
-      <div id="library">
+      <div id="library" hidden>
         <h3>Sample study sets</h3>
         <a class="primary" href="#editor">Add notes</a>
         <p id="last-score" hidden></p>
         <fieldset>
           <legend>Select one or more sets to study</legend>
           <p>
-            <label><input type="checkbox" name="sets" value="cells"> Cell Biology · 6 terms</label>
+            <label><input type="checkbox" checked name="sets" value="cells"> Cell Biology · 6 terms</label>
             <button type="button" disabled aria-label="Edit Cell Biology">Edit</button>
             <button type="button" disabled aria-label="Delete Cell Biology">Delete</button>
           </p>
           <p>
-            <label><input type="checkbox" name="sets" value="genetics"> Genetics · 4 terms</label>
+            <label><input type="checkbox" checked name="sets" value="genetics"> Genetics · 4 terms</label>
             <button type="button" disabled aria-label="Edit Genetics">Edit</button>
             <button type="button" disabled aria-label="Delete Genetics">Delete</button>
           </p>
         </fieldset>
         <p id="selection-summary" role="status"></p>
-        <button type="button" disabled>Flashcards</button>
-        <button type="button" disabled>Start quiz</button>
+        <button type="button" id="open-cards">Preview flashcards</button>
+        <button type="button" id="open-quiz">Preview quiz</button>
       </div>
     </section>
 
     <!-- 2. Add and Edit share this form. Each label points to a field's id. -->
-    <section id="editor" aria-labelledby="editor-title">
+    <section hidden id="editor" aria-labelledby="editor-title">
       <h2 id="editor-title">Add notes</h2>
       <form id="notes-form">
         <p>
@@ -89,7 +90,7 @@
     </section>
 
     <!-- 3. The browser can reveal a definition without a script. -->
-    <section id="cards" aria-labelledby="cards-title">
+    <section hidden id="cards" aria-labelledby="cards-title">
       <h2 id="cards-title">Flashcards</h2>
       <p>Card 3 of 10</p>
       <progress value="3" max="10" aria-label="Flashcard progress">3 of 10</progress>
@@ -108,7 +109,7 @@
     </section>
 
     <!-- 4. This example shows the feedback after one answer is locked. -->
-    <section id="quiz" aria-labelledby="quiz-title">
+    <section hidden id="quiz" aria-labelledby="quiz-title">
       <h2 id="quiz-title">Quiz</h2>
       <p><span class="topic">Genetics</span> Question 3 of 10</p>
       <fieldset disabled>
@@ -124,7 +125,7 @@
     </section>
 
     <!-- 5. Each meter shows the fraction correct for one subject. -->
-    <section id="results" aria-labelledby="results-title">
+    <section hidden id="results" aria-labelledby="results-title">
       <h2 id="results-title">Results</h2>
       <div class="panel">
         <h3>Nice work! <span aria-hidden="true">🏆</span></h3>
@@ -144,7 +145,7 @@
     </section>
 
     <!-- 6. Each list item keeps one missed question and both answers together. -->
-    <section id="review" aria-labelledby="review-title">
+    <section hidden id="review" aria-labelledby="review-title">
       <h2 id="review-title">Review missed questions</h2>
       <ol>
         <li>
