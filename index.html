@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Sprint</title>
+</head>
+<body>
+  <!-- The header is shared by all six screens. -->
+  <header>
+    <h1>Study Sprint</h1>
+    <a href="#home">My notes</a>
+  </header>
+
+  <!-- Temporary jump links let us explore the HTML before adding JavaScript. -->
+  <nav aria-label="Stage 1 preview">
+    <p>HTML preview · The examples are static. Saving and scoring are disabled.</p>
+    <a href="#editor">Add notes</a> ·
+    <a href="#cards">Flashcards</a> ·
+    <a href="#quiz">Quiz</a> ·
+    <a href="#results">Results</a> ·
+    <a href="#review">Review</a>
+  </nav>
+
+  <main>
+    <!-- 1. Later, show the welcome message only when the library is empty. -->
+    <section id="home" aria-labelledby="home-title">
+      <h2 id="home-title">My notes</h2>
+      <div id="welcome">
+        <h3>Ready to start studying?</h3>
+        <p>Turn your notes into flashcards and practice quizzes.</p>
+        <a href="#editor">Add your first notes</a>
+        <a href="#library">Try a sample set</a>
+        <p>Saved notes will stay in this browser.</p>
+      </div>
+
+      <div id="library">
+        <h3>Sample study sets</h3>
+        <a href="#editor">Add notes</a>
+        <p id="last-score" hidden></p>
+        <fieldset>
+          <legend>Select one or more sets to study</legend>
+          <p>
+            <label><input type="checkbox" name="sets" value="cells"> Cell Biology · 6 terms</label>
+            <button type="button" disabled aria-label="Edit Cell Biology">Edit</button>
+            <button type="button" disabled aria-label="Delete Cell Biology">Delete</button>
+          </p>
+          <p>
+            <label><input type="checkbox" name="sets" value="genetics"> Genetics · 4 terms</label>
+            <button type="button" disabled aria-label="Edit Genetics">Edit</button>
+            <button type="button" disabled aria-label="Delete Genetics">Delete</button>
+          </p>
+        </fieldset>
+        <p id="selection-summary" role="status"></p>
+        <button type="button" disabled>Flashcards</button>
+        <button type="button" disabled>Start quiz</button>
+      </div>
+    </section>
+
+    <!-- 2. Add and Edit share this form. Each label points to a field's id. -->
+    <section id="editor" aria-labelledby="editor-title">
+      <h2 id="editor-title">Add notes</h2>
+      <form id="notes-form">
+        <p>
+          <label for="set-name">Study set name</label>
+          <input id="set-name" type="text" placeholder="Genetics" required>
+        </p>
+        <label for="notes">Notes</label>
+        <p id="format-help">Enter one term per line. Separate it from its definition with a colon.</p>
+        <textarea id="notes" rows="5" cols="42" required aria-describedby="format-help"
+          placeholder="Gene: A segment of DNA&#10;Allele: A version of a gene"></textarea>
+        <p id="validation" role="status"></p>
+        <a href="#home">Cancel</a>
+        <button type="submit" disabled>Save study set</button>
+      </form>
+    </section>
+
+    <!-- 3. The browser can reveal a definition without a script. -->
+    <section id="cards" aria-labelledby="cards-title">
+      <h2 id="cards-title">Flashcards</h2>
+      <p>Genetics · Card 3 of 10</p>
+      <progress value="3" max="10" aria-label="Flashcard progress">3 of 10</progress>
+      <details>
+        <summary>Term — Allele · Show or hide definition</summary>
+        <p>Definition — A version of a gene</p>
+      </details>
+      <button type="button" disabled>Previous</button>
+      <button type="button" disabled>Next</button>
+      <a href="#quiz">Preview quiz</a>
+    </section>
+
+    <!-- 4. This example shows the feedback after one answer is locked. -->
+    <section id="quiz" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">Quiz</h2>
+      <p>Genetics · Question 3 of 10</p>
+      <fieldset disabled>
+        <legend>Which term means a version of a gene?</legend>
+        <p><button type="button">Gene</button> ✗ Your answer</p>
+        <p><button type="button">Allele</button> ✓ Correct answer</p>
+        <p><button type="button">Genotype</button></p>
+        <p><button type="button">Phenotype</button></p>
+      </fieldset>
+      <p role="status">2 of 3 correct</p>
+      <button type="button" disabled>Next question</button>
+      <a href="#results">Preview results</a>
+    </section>
+
+    <!-- 5. Each meter shows the fraction correct for one subject. -->
+    <section id="results" aria-labelledby="results-title">
+      <h2 id="results-title">Results</h2>
+      <h3>Nice work! <span aria-hidden="true">🏆</span></h3>
+      <p><strong>80%</strong> · 8 of 10 correct</p>
+      <p>
+        <label for="cells-score">Cell Biology</label>
+        <meter id="cells-score" value="5" max="6"></meter> 5 of 6
+      </p>
+      <p>
+        <label for="genetics-score">Genetics</label>
+        <meter id="genetics-score" value="3" max="4"></meter> 3 of 4
+      </p>
+      <p>Two questions left to practice.</p>
+      <a href="#review">Review missed questions</a>
+      <button type="button" disabled>Try again</button>
+    </section>
+
+    <!-- 6. Each list item keeps one missed question and both answers together. -->
+    <section id="review" aria-labelledby="review-title">
+      <h2 id="review-title">Review missed questions</h2>
+      <ol>
+        <li>
+          <h3>Genetics</h3>
+          <p>Which term means a version of a gene?</p>
+          <dl>
+            <dt>Your answer</dt>
+            <dd>Gene</dd>
+            <dt>Correct answer</dt>
+            <dd>Allele</dd>
+          </dl>
+        </li>
+        <li>
+          <h3>Cell Biology</h3>
+          <p>Which structure stores the cell’s DNA?</p>
+          <dl>
+            <dt>Your answer</dt>
+            <dd>Ribosome</dd>
+            <dt>Correct answer</dt>
+            <dd>Nucleus</dd>
+          </dl>
+        </li>
+      </ol>
+      <button type="button" disabled>Retry 2 questions</button>
+      <a href="#home">Back to my notes</a>
+    </section>
+  </main>
+</body>
+</html>

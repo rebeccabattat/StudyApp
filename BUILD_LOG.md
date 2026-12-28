@@ -1,0 +1,201 @@
+# Study Sprint build log
+
+**Planning total through entry 23 — about 1.5 hours (90 minutes), estimated by the project creator.**
+
+The assistant estimated about 22 minutes for individual tasks, including mockup generation. Those estimates overlap the planning session and should never be added to the total.
+
+## 01 · Cloud setup and first game plan
+
+**Assistant task estimate**  
+Earlier work was untimed.
+
+**Prompts that worked**  
+- “Use $cloud-environment-onboarding:setup to set up this cloud environment” confirmed GitHub access and a clean repository containing only a README.
+- “Plan mode” and “what do I need to plan” kept the work focused on design. The result was a six-screen proposal covering notes, flashcards, timed rounds, scoring and review. The timer and scoring rules are still open.
+
+**Prompts that didn’t work**  
+None reported so far. For future attempts, capture what went wrong and which revision helped.
+
+**Wow moments**  
+No personal reactions recorded yet. One idea worth trying is letting a scholar replay just the questions they missed, without a timer.
+
+**Stuck or worried moments**  
+No blocker reported. One design concern is how to keep quiz answers accurate when the notes are incomplete.
+
+**Next step**  
+Choose the first audience and a sample set of notes to walk through a round.
+
+## 02 · Defining the first release
+
+- **Assistant task estimate** — About one minute of planning and documentation (estimate).
+- **Prompt that worked** — “Make this a simple coding experience so a new coder can understand.” This led to a plain JavaScript plan with a small flashcard exercise first.
+- **What needed revision** — The initial proposal included a countdown and speed bonuses. The first release is untimed. Timed play comes later and speed never earns extra points.
+- **Wow moments** — None reported yet.
+- **Stuck or worried moments** — No blocker reported. The open design question is how much formatting students should need before pasting notes.
+- **Next step** — Walk through a sample study set and choose the input format.
+
+## 03 · Mixing saved notes
+
+- **Assistant task estimate** — About two minutes estimated, including roughly one minute generating the mockups.
+- **Prompt that worked** — “Select from several uploaded notes” led to checkboxes and a live term count on the existing dashboard. For now, each set comes from pasted text.
+- **What needed revision** — The mockup made the correct answer look selected after a miss. Keep the original selection visible and label both answers.
+- **Design discovery** — Keeping each term’s source makes it possible to show which topics need practice even in a mixed quiz.
+- **Open concern** — A single term cannot provide multiple choices. Consider offering flashcards until two distinct terms are available.
+- **Decisions** — Structured notes first, AI later. One point per correct answer, instant feedback, blue, turquoise and yellow.
+
+## 04 · A more mature desktop design
+
+- **Assistant task estimate** — About one minute estimated, including 48 seconds generating the mockup.
+- **What missed** — The illustrated version felt too young and AI-generated for the desired high school audience.
+- **What worked** — “More mature design” led to ruled lists, bold typography and selective highlighting in [version two](MOCKUPS_V2.png).
+- **Design discovery** — Separate “Your answer” and “Correct” labels make a miss understandable without relying on color. No personal wow moment reported.
+- **Concern** — With editing deferred, students need a chance to check pasted notes before saving.
+- **Scope** — Full rounds use all selected terms. Quiz length options and editing or deleting sets remain possible later additions.
+
+## 05 · Managing notes in the first release
+
+- **Assistant task estimate** — About one minute estimated, including 50 seconds for the mockup.
+- **What worked** — “Slightly more playful” with teal, pink and purple kept the notebook layout and added a layered flashcard design.
+- **What changed** — Deferring edits and deletion missed a requirement. Both are now in the MVP plan.
+- **Design discovery** — One form handles both new sets and corrections. No personal wow moment reported.
+- **Concern** — Accidental deletion. Confirm the set by name before removing it.
+- **Output** — [Third mockup](MOCKUPS_V3.png) showing the library and edit form. Still in planning.
+
+## 06 · Balancing color and illustration
+
+- **Assistant task estimate** — About one minute estimated, including 54 seconds for the mockup.
+- **Prompt that worked** — “Split difference between option 3 and option 1” paired the existing controls with small subject illustrations in [Option 4](MOCKUPS_V4.png).
+- **What needed work** — Option 3’s colors felt disconnected. The new version repeats teal and mint across screens and limits pink and lavender to accents and supporting actions.
+- **Design discovery** — The DNA icon connects the same topic across the library, flashcards and review.
+- **Open concern** — Keep questions easy to scan as the illustrations return. The quiz uses labeled feedback and no subject art.
+
+## 07 · Text-only cards and review
+
+- **Assistant task estimate** — About one minute estimated, including 39 seconds for the mockup.
+- **What missed** — The font, sizing, title and underlines in earlier designs distracted from the study material.
+- **What worked** — “No images on cards” led to a [two-screen concept](MOCKUPS_V5.png) showing both answers side by side.
+- **Concern and discovery** — The illustrations implied image generation for arbitrary notes. Keeping each missed answer with the original question gives the review screen everything it needs locally.
+- **Open choice** — The concept changes title styling and keeps Study Sprint as the working name.
+
+## 08 · Compact flashcards and review
+
+- **Assistant task estimate** — About one minute estimated, including 25 seconds for the mockup.
+- **What missed** — Option 5 left too much empty space.
+- **What worked** — “Needs some embellishment” inspired a subtle dot grid and layered paper edges in [Option 6](MOCKUPS_V6.png).
+- **Design discovery** — A progress meter adds color while showing how far the scholar has come.
+- **Concern** — Test the shorter card with multi-line definitions before settling on its size.
+
+## 09 · Logo exploration
+
+- **Assistant task estimate** — About half a minute estimated.
+- **What worked** — Keeping the Option 6 header consistent made [three logo concepts](LOGO_OPTIONS.png) easy to compare.
+- **What missed** — The three stripes need replacing.
+- **Design discovery** — The checked cards echo both flashcards and quiz feedback.
+- **Open concern** — Check legibility at small sizes once a mark is chosen.
+
+## 10 · Curved S
+
+- **Assistant task estimate** — About half a minute estimated.
+- **What worked** — “More curvy and with all 3 colors” turned the angular two-color S into a [flowing ribbon](LOGO_CURVED_S.png).
+- **Design discovery** — The teal center connects the pink and purple ends to the title.
+- **Open concern** — The header preview shows the smaller mark. Favicon size remains untested.
+
+## 11 · Both initials
+
+- **Assistant task estimate** — About half a minute estimated.
+- **What changed** — “Should have 2 S” replaced the single initial with [two curved ribbons](LOGO_DOUBLE_S.png), one for each word.
+- **Design check** — Both letters remain distinct in the header preview. Favicon size remains untested.
+
+## 12 · Interwoven initials
+
+- **Assistant task estimate** — About half a minute estimated.
+- **What missed** — Placing two letters side by side lost the compact shape of the original.
+- **What worked** — Returning to the folded S and layering the ribbons created [one compact mark](LOGO_INTERWOVEN.png).
+- **Concern** — The second S may be subtle at small sizes.
+
+## 13 · Logo feedback
+
+- **Assistant task estimate** — Under one minute estimated.
+- **What missed** — The interwoven logo was rejected. Clarify how the initials fit together before another draft.
+
+## 14 · Flat double-S options
+
+- **Assistant task estimate** — About half a minute estimated.
+- **What worked** — “Slightly offset and overlapping” gave [four variations](LOGO_OFFSET_OPTIONS.png) in teal, pink and purple.
+- **Discovery** — B uses purple where the letters meet, keeping both initials visible.
+- **Concern** — D reads as one S. No final selection yet.
+
+## 15 · Comparing A and C in the header
+
+- **Assistant task estimate** — About half a minute estimated.
+- **What worked** — Keeping the header constant made it easier to compare [A, a rounded variation and C](LOGO_HEADERS.png).
+- **Concern** — The middle version makes the second initial harder to see. A and C remain candidates.
+
+## 16 · Rounding option C
+
+- **Assistant task estimate** — About one minute estimated.
+- **What worked** — “I like C, make it more curved” kept the offset colors and softened the four ends in the [rounded logo](LOGO_C_ROUNDED.png).
+- **Open check** — Review the new curves at header size.
+
+## 17 · Original Option C selected
+
+- **Assistant task estimate** — Under one minute estimated.
+- **Decision** — The rounded tips missed the mark. Keep the original [Option C](LOGO_HEADERS.png) shown in the bottom row.
+
+## 18 · Six-screen walkthrough
+
+- **Assistant task estimate** — About two minutes estimated.
+- **What worked** — Combining Option 6 with the original C produced a [six-screen board](MOCKUPS_V6_ALL.png) for one ten-term session.
+- **What missed** — The first pass rounded the logo and marked the correct answer as selected. The revision restored angled tips and removed conflicting radio buttons.
+- **Design discovery** — The same missed term appears in immediate feedback and review. The two topic scores total 8/10.
+- **Open check** — The shared form is shown in edit mode. Empty-state instructions still need testing when coding begins.
+
+## 19 · First-time student walkthrough
+
+- **Assistant task estimate** — Under one minute estimated.
+- **What worked** — Reviewing the six screens as a first-time visitor highlighted the clear answer comparison and retry action.
+- **Concern** — The filled editor hides the biggest first-use question. How should a student format their notes?
+- **Next check** — Observe a student creating a set and retrying a miss without coaching. This review used static mockups only.
+
+## 20 · First visit through retry
+
+- **Assistant task estimate** — About three minutes estimated, including two minutes generating three boards.
+- **What worked** — Showing several states of the same screens made room for instructions and error recovery.
+- **Design discovery** — Showing 2/2 on retry alongside the original 8/10 makes progress visible.
+- **Concern** — The drawn bars are approximate and the editor layout varies. Use calculated widths and one consistent form when building.
+
+## 21 · Results trophy
+
+- **Assistant task estimate** — About one minute estimated.
+- **What worked** — Placing a gold trophy beside “Nice work!” adds a celebration while keeping study cards text-only.
+
+## 22 · Planning quiz behavior
+
+- **Assistant task estimate** — Under one minute estimated.
+- **What worked** — Walking through a one-question retry exposed a gap in how to choose wrong answers.
+- **Open question** — Confirm how to handle small sets and ambiguous definitions before coding.
+
+## 23 · Final MVP plan
+
+- **Assistant task estimate** — About two minutes estimated.
+- **What worked** — The seven answers settled mixed questions, simple flashcards, one latest score, silent play, perfect-score confetti, biology samples and step-by-step teaching.
+- **What needed revision** — The older plan still specified one question direction and self-ratings. Both are corrected.
+- **Discovery** — A single missed question can still offer several choices by using the full original pool.
+- **Concern** — Repeated definitions can create two valid answers. The plan flags exact conflicts and documents the limits of text matching.
+- **Status** — Planning only. The walkthrough and test cases remain to be run after implementation.
+
+## 24 · Stage 1 — HTML structure
+
+- **Time** — About two minutes of assistant work estimated. Creator coding time unreported. Planning remains about 90 minutes.
+- **Prompt that worked** — “Walk me through the HTML structure as we go” led to six numbered sections with teaching comments in [index.html](index.html).
+- **What changed** — One shared header and a temporary menu link to a scrollable preview. Welcome and sample sets share My notes. The editor, flashcards, quiz, results and review use sample content. Saving and scoring are disabled.
+- **Discovery** — A summary inside details lets students reveal a definition with Space before we write JavaScript.
+- **Stuck moment** — Chromium blocked direct local file navigation. Loading the same markup into the test page worked.
+- **Verified in Chromium** — Six named regions, visible welcome, unique IDs, valid link targets, connected labels, jump to editor, typing, keyboard reveal and both topic meters passed.
+- **Next** — Stage 2 adds CSS. Stage 3 will switch screens. Later stages connect notes, progress and retries.
+
+## 25 · Viewing the HTML
+
+- **Obstacle** — The workspace reported that code execution was disabled.
+- **Solution** — Saved a [plain-text snapshot](stage-1-source.txt) and verified it matches the Stage 1 HTML.
+- **Assistant task estimate** — Under one minute.
