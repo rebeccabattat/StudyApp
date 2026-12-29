@@ -299,3 +299,12 @@ Choose the first audience and a sample set of notes to walk through a round.
 - **Discovery** — One last-card check controls both Next and the closing options.
 - **Concern** — A one-card deck or overlapping sets cannot start a quiz. The final card explains why and links back to My notes.
 - **Verified in Chromium** — Navigated ten cards, stepped back and returned, opened the quiz preview and tested both blocked cases. Stage 7 will replace the fixed quiz example.
+
+## 36 · Stage 7A — First generated quiz question
+
+- **Time** — About two minutes of assistant work, estimated. Personal time unreported.
+- **Prompt that worked** — “stage 7” started question generation. “push 6e” published only the prior step.
+- **Discovery** — The same deck builder serves both modes. Each question uses an answerKey to choose terms or definitions.
+- **Concern** — Small sets need fewer choices or alternatives from other selected sets. Each question includes its answer once and prefers its own set.
+- **Chromium checks** — Tested entry from My notes and the final card, both directions, 2, 3 and 10 pairs, and blocked one-pair and duplicate selections.
+- **Next** — Enable answering and immediate feedback. The preview currently displays only the first question.
