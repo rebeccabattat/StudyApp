@@ -1,6 +1,10 @@
 # Study Sprint build log
 
 **Planning total through entry 23 — about 1.5 hours (90 minutes), estimated by the project creator.**
+**Coding total for Stages 1–3 — about 1 hour combined for `index.html`, `style.css` and `script.js`, estimated by the project creator.**
+
+**Total personal time through Stage 3 — about 2 hours 30 minutes, excluding assistant estimates.**
+
 
 The assistant estimated about 22 minutes for individual tasks, including mockup generation. Those estimates overlap the planning session and should never be added to the total.
 
@@ -186,7 +190,7 @@ Choose the first audience and a sample set of notes to walk through a round.
 
 ## 24 · Stage 1 — HTML structure
 
-- **Time** — About two minutes of assistant work estimated. Creator coding time unreported. Planning remains about 90 minutes.
+- **Time** — About two minutes of assistant work estimated.
 - **Prompt that worked** — “Walk me through the HTML structure as we go” led to six numbered sections with teaching comments in [index.html](index.html).
 - **What changed** — One shared header and a temporary menu link to a scrollable preview. Welcome and sample sets share My notes. The editor, flashcards, quiz, results and review use sample content. Saving and scoring are disabled.
 - **Discovery** — A summary inside details lets students reveal a definition with Space before we write JavaScript.
@@ -208,7 +212,7 @@ Choose the first audience and a sample set of notes to walk through a round.
 
 ## 27 · Stage 2 — Styling the six screens
 
-- **Time** — About 3 minutes of assistant work. Personal time unreported.
+- **Time** — About 3 minutes of assistant work.
 - **Prompt that worked** — “Walk me through the CSS as we go and keep updating the build log.”
 - **What changed** — Linked style.css from index.html, recreated the double S logo in SVG and styled all six sections. Numbered comments explain the CSS.
 - **Wow moment** — Several shadows on one card create a stack of paper without extra HTML.
@@ -218,7 +222,7 @@ Choose the first audience and a sample set of notes to walk through a round.
 
 ## 28 · Stage 3 — One screen at a time
 
-- **Time** — About 2 minutes of assistant work, estimated. Personal time unreported.
+- **Time** — About 2 minutes of assistant work, estimated.
 - **Prompt that worked** — “Walk me through the JavaScript as we go and keep updating the build log.”
 - **What changed** — Added script.js and connected it with defer. The URL selects a screen, and the browser moves keyboard focus to its heading. My notes starts with the welcome message and shows the sample library on request.
 - **Wow moment** — Switching screens with hidden keeps checkbox choices in memory while browser Back and Forward still work.
@@ -226,3 +230,20 @@ Choose the first audience and a sample set of notes to walk through a round.
 - **Stuck moment** — Chromium blocked local file URLs. The test served the same files through a test URL. A test expecting /#editor also needed to include index.html in its URL.
 - **Verified in Chromium** — One visible screen through all six views, keyboard open and cancel, selection controls, Back and Forward, keeping and discarding text, unknown links and reloading the quiz preview.
 - **Next** — Stage 4 adds note parsing and editing. Preview questions and scores are still fixed examples.
+
+## 29 · Stage 4 — Creating and editing notes
+
+- **Time** — Roughly 4 minutes of assistant work. Personal time for Stage 4 is unreported. The creator's estimate through Stage 3 remains 2 hours 30 minutes.
+- **Prompt that worked** — “Walk me through the JavaScript as we go and keep updating the build log.”
+- **What changed** — An array holds editable study sets. Each set has a stable ID and an array of term and definition pairs. Typing updates a preview and line-specific feedback. Saving, deleting and selecting sets update the library totals.
+- **Wow moment** — Finding only the first colon keeps a time like 9:30 intact. The sample biology sets use the same parser as pasted notes.
+- **Challenge** — A separate quiz link on the flashcard preview could bypass selection rules. Both buttons now share the same check. Overlapping sets still allow flashcards.
+- **Browser checks** — Tested blank names, missing separators, empty sides, repeated text, literal markup, draft cancellation, edits, deletion confirmation, selection counts, conflicting sets, the ten sample pairs and refresh.
+- **Next** — Stage 5 adds browser storage. Refreshing clears the sets for now. Study rounds still use fixed examples.
+
+### Stage 4 changes by file
+
+- **`index.html`** — Replaced fixed sample rows with a reusable study set template. Added a live card preview and a warning that refreshing clears notes.
+- **`script.js`** — Added creation, editing, confirmed deletion and selection totals. The editor flags duplicate terms or definitions by line number. When selected sets overlap, both quiz buttons stay disabled and the message names the conflicting sets. Flashcard previews remain available.
+- **`style.css`** — Put each validation message on a separate line and made long previews scrollable.
+- **`BUILD_LOG.md`** — Recorded the Stage 4 browser checks and the creator’s combined hour of coding across Stages 1–3.

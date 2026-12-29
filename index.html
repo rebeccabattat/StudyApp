@@ -26,15 +26,10 @@
     <a href="#home">My notes</a>
   </header>
 
-  <!-- Temporary jump links let us explore the HTML before adding JavaScript. -->
-  <nav aria-label="Stage 3 preview">
-    <p>Stage 3 preview · Previews use fixed examples. Saving and scoring are disabled.</p>
-    <a href="#editor">Add notes</a> ·
-    <a href="#cards">Flashcards</a> ·
-    <a href="#quiz">Quiz</a> ·
-    <a href="#results">Results</a> ·
-    <a href="#review">Review</a>
-  </nav>
+  <div class="notice">
+    <p>Notes are temporary. Refreshing or closing this page clears them.</p>
+    <p>Flashcards, quizzes and scores still show fixed examples.</p>
+  </div>
 
   <main>
     <!-- 1. Welcome and the sample library share one screen. -->
@@ -44,26 +39,23 @@
         <h3>Ready to start studying?</h3>
         <p>Turn your notes into flashcards and practice quizzes.</p>
         <a class="primary" href="#editor">Add your first notes</a>
-        <a class="secondary" href="#library">Try a sample set</a>
-        <p>Saved notes will stay in this browser.</p>
+        <button class="secondary" id="sample" type="button">Try a sample set</button>
       </div>
 
       <div id="library" hidden>
-        <h3>Sample study sets</h3>
+        <h3>Study sets</h3>
         <a class="primary" href="#editor">Add notes</a>
         <p id="last-score" hidden></p>
         <fieldset>
           <legend>Select one or more sets to study</legend>
-          <p>
-            <label><input type="checkbox" checked name="sets" value="cells"> Cell Biology · 6 terms</label>
-            <button type="button" disabled aria-label="Edit Cell Biology">Edit</button>
-            <button type="button" disabled aria-label="Delete Cell Biology">Delete</button>
-          </p>
-          <p>
-            <label><input type="checkbox" checked name="sets" value="genetics"> Genetics · 4 terms</label>
-            <button type="button" disabled aria-label="Edit Genetics">Edit</button>
-            <button type="button" disabled aria-label="Delete Genetics">Delete</button>
-          </p>
+          <div id="set-list"></div>
+          <template id="set-row">
+            <p>
+              <label><input type="checkbox" name="sets"> <span></span></label>
+              <a class="secondary">Edit</a>
+              <button type="button">Delete</button>
+            </p>
+          </template>
         </fieldset>
         <p id="selection-summary" role="status"></p>
         <button type="button" id="open-cards">Preview flashcards</button>
@@ -84,8 +76,12 @@
         <textarea id="notes" rows="5" cols="42" required aria-describedby="format-help"
           placeholder="Gene: A segment of DNA&#10;Allele: A version of a gene"></textarea>
         <p id="validation" role="status"></p>
+        <div id="preview" hidden>
+          <h3>Card preview</h3>
+          <ol></ol>
+        </div>
         <a href="#home">Cancel</a>
-        <button type="submit" disabled>Save study set</button>
+        <button type="submit" class="primary" disabled>Save study set</button>
       </form>
     </section>
 
@@ -105,7 +101,8 @@
       </details>
       <button type="button" disabled>Previous</button>
       <button type="button" disabled>Next</button>
-      <a href="#quiz">Preview quiz</a>
+      <button type="button" id="cards-quiz">Preview quiz</button>
+      <p id="cards-help"></p>
     </section>
 
     <!-- 4. This example shows the feedback after one answer is locked. -->
