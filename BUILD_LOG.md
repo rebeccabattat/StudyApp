@@ -275,3 +275,11 @@ Choose the first audience and a sample set of notes to walk through a round.
 - **Discovery** — Both buttons reuse showCard, so moving in either direction hides the answer and updates progress.
 - **Edge case** — A single card is both first and last. Both buttons stay disabled.
 - **Verified in Chromium** — Traversed all 10 sample cards forward and back, checked the topic transition, reopened at card one and tested a one-card set.
+
+## 33 · Stage 6C — Arrow key navigation
+
+- **Time** — Under one minute of assistant work, estimated. Personal time unreported.
+- **Prompt that worked** — “6c” identified the keyboard navigation step.
+- **Discovery** — Calling click() on the existing buttons also respects their disabled state.
+- **Concern** — Keyboard shortcuts could interfere with editing notes. The listener only handles unmodified left and right arrows on Flashcards.
+- **Verified in Chromium** — Both directions, first and last card limits, Space to reveal on a focused card, hiding the answer on advance, Shift+Right and cursor movement in Notes.

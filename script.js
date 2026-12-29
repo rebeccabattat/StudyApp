@@ -366,6 +366,17 @@ function showCard(index) {
   document.querySelector("#card-count").textContent = `Card ${index + 1} of ${deck.length}`;
 }
 
+// Arrow keys use the same controls as a mouse click. Leave browser shortcuts alone.
+document.addEventListener("keydown", function (event) {
+  if (currentScreen !== "cards") return;
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+
+  event.preventDefault();
+  if (event.key === "ArrowLeft") previousCard.click();
+  if (event.key === "ArrowRight") nextCard.click();
+});
+
 previousCard.addEventListener("click", function () {
   showCard(currentCardIndex - 1);
 });
