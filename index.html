@@ -28,7 +28,7 @@
 
   <div class="notice">
     <p id="storage-status" role="status">Notes stay in this browser only. Clearing site data removes them.</p>
-    <p>Quiz preview shows the first question. Answering and scoring are disabled.</p>
+    <p>Quiz preview lets you answer one question. Scoring is coming later.</p>
   </div>
 
   <main>
@@ -112,10 +112,11 @@
     <section hidden id="quiz" aria-labelledby="quiz-title">
       <h2 id="quiz-title">Quiz preview</h2>
       <p><span class="topic"></span> <span id="question-count"></span></p>
-      <fieldset disabled>
+      <fieldset>
         <legend></legend>
         <div id="answers"></div>
       </fieldset>
+      <p id="quiz-feedback" role="status"></p>
       <a href="#home">Back to my notes</a>
     </section>
 

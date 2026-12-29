@@ -412,7 +412,7 @@ function startQuiz() {
   const termCount = Math.floor(deck.length / 2 + Math.random());
   for (let i = 0; i < deck.length; i++) {
     const answerKey = i < termCount ? "term" : "definition";
-    questions.push({ card: deck[i], answerKey });
+    questions.push({ card: deck[i], answerKey, chosen: null });
   }
   shuffle(questions);
   showQuestion(0);
@@ -434,12 +434,35 @@ function showQuestion(index) {
   shuffle(choices);
 
   const answers = document.querySelector("#answers");
+  const feedback = document.querySelector("#quiz-feedback");
+  feedback.textContent = "";
   answers.replaceChildren();
   for (const choice of choices) {
     const row = document.createElement("p");
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = choice[answerKey];
+    button.addEventListener("click", function () {
+      // Only the first answer counts, even on a rapid double click.
+      const question = questions[index];
+      if (question.chosen !== null) return;
+      question.chosen = choice[answerKey];
+      const correct = card[answerKey];
+
+      for (const option of answers.querySelectorAll("button")) {
+        option.disabled = true;
+        if (option.textContent === correct) {
+          option.parentElement.classList.add("correct");
+          option.parentElement.append(" ✓ Correct answer");
+        } else if (option === button) {
+          option.parentElement.classList.add("miss");
+          option.parentElement.append(" ✗ Your answer");
+        }
+      }
+      feedback.textContent = question.chosen === correct
+        ? "Correct!"
+        : "Incorrect. The correct answer is " + correct + ".";
+    });
     row.append(button);
     answers.append(row);
   }
