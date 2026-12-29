@@ -28,7 +28,7 @@
 
   <div class="notice">
     <p id="storage-status" role="status">Notes stay in this browser only. Clearing site data removes them.</p>
-    <p>Quiz preview lets you answer one question. Scoring is coming later.</p>
+    <p>Quiz preview includes all selected terms. Scoring is coming later.</p>
   </div>
 
   <main>
@@ -111,12 +111,13 @@
     <!-- 4. JavaScript fills the question and choices from the selected sets. -->
     <section hidden id="quiz" aria-labelledby="quiz-title">
       <h2 id="quiz-title">Quiz preview</h2>
-      <p><span class="topic"></span> <span id="question-count"></span></p>
+      <p><span class="topic"></span> <span id="question-count" tabindex="-1"></span></p>
       <fieldset>
         <legend></legend>
         <div id="answers"></div>
       </fieldset>
       <p id="quiz-feedback" role="status"></p>
+      <button id="next-question" type="button" class="primary" disabled>Next question</button>
       <a href="#home">Back to my notes</a>
     </section>
 

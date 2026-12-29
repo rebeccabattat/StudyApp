@@ -317,3 +317,12 @@ Choose the first audience and a sample set of notes to walk through a round.
 - **Concern** — Repeated clicks could replace a choice. Record the first answer, disable all buttons and reject further changes.
 - **Verified in Chromium** — Tested right and wrong answers in both directions, keyboard and mouse selection, repeated clicks and clearing feedback on a fresh preview.
 - **Next** — Advance to the next question and track the running score.
+
+## 38 · Stage 7C — Next question
+
+- **Time** — About one minute of assistant work, estimated. Personal time unreported.
+- **Prompt that worked** — “7c, explain” focused on moving through a round.
+- **Discovery** — Each new question replaces the Next button’s click handler, so only the current index is used.
+- **Concern** — Rapid clicks could skip a question. Each prompt disables Next until answered. The final answer keeps feedback visible and marks the quiz complete.
+- **Verified in Chromium** — Completed 10- and 4-question rounds with Enter and repeated clicks, checking counts, feedback reset, answer records and the final button.
+- **Next** — Running score in Stage 7D.

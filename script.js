@@ -419,6 +419,18 @@ function startQuiz() {
 }
 
 function showQuestion(index) {
+  const nextButton = document.querySelector("#next-question");
+  const isLastQuestion = index === questions.length - 1;
+  nextButton.disabled = true;
+  nextButton.textContent = "Next question";
+
+  // Replace the previous click handler so each click advances only once.
+  nextButton.onclick = function () {
+    if (questions[index].chosen === null || isLastQuestion) return;
+    showQuestion(index + 1);
+    document.querySelector("#question-count").focus();
+  };
+
   const { card, answerKey } = questions[index];
   const askForTerm = answerKey === "term";
   document.querySelector("#quiz .topic").textContent = card.topic;
@@ -446,6 +458,8 @@ function showQuestion(index) {
       // Only the first answer counts, even on a rapid double click.
       const question = questions[index];
       if (question.chosen !== null) return;
+      nextButton.disabled = isLastQuestion;
+      if (isLastQuestion) nextButton.textContent = "Quiz complete";
       question.chosen = choice[answerKey];
       const correct = card[answerKey];
 
