@@ -283,3 +283,11 @@ Choose the first audience and a sample set of notes to walk through a round.
 - **Discovery** — Calling click() on the existing buttons also respects their disabled state.
 - **Concern** — Keyboard shortcuts could interfere with editing notes. The listener only handles unmodified left and right arrows on Flashcards.
 - **Verified in Chromium** — Both directions, first and last card limits, Space to reveal on a focused card, hiding the answer on advance, Shift+Right and cursor movement in Notes.
+
+## 34 · Stage 6D — Shuffle flashcards
+
+- **Time** — Under one minute of assistant work, estimated. Personal time unreported.
+- **Prompt that worked** — “6d” identified the planned shuffle step.
+- **Discovery** — Fisher–Yates swaps whole cards, keeping each term with its definition and topic.
+- **Concern** — Shuffling during navigation would make Previous unreliable. Shuffle only when the temporary deck is ready.
+- **Verified in Chromium** — Four sessions produced four orders with all ten sample cards intact. Previous returned to the first card after Next, the source sets stayed unchanged and a single card stayed in place.
