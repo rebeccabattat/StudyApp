@@ -334,3 +334,13 @@ Choose the first audience and a sample set of notes to walk through a round.
 - **Discovery** — Since questions cannot be skipped, index + 1 gives the number answered immediately after a choice.
 - **Concern** — Repeated clicks could award extra points. The existing answer lock runs before the score changes.
 - **Verified in Chromium** — Checked every answer in 10/10, 0/10 and 8/10 rounds, including duplicate clicks, advancing and resetting for a new quiz.
+
+## 40 · Stage 7E — See results
+
+- **Time** — About two minutes of assistant work, estimated. Personal time unreported.
+- **Prompt that worked** — “7e, explain” connected the final answer to Results.
+- **Discovery** — every() checks whether all questions have answers. A separate length check prevents an empty round from qualifying.
+- **Concern** — The old example score and topic bars could misrepresent real performance. Replaced them with the completed round’s actual score. Added a warning before leaving an unfinished round.
+- **Stuck moment** — The test expected /#quiz instead of /index.html#quiz. Corrected the test URL.
+- **Verified in Chromium** — Direct Results link without a round, canceled exit, disabled navigation before answering, final feedback, Enter to see results, 10/10, 0/10, 8/10 and return to My notes.
+- **Next** — Stage 8 adds percentages and topic breakdowns.
