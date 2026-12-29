@@ -12,6 +12,7 @@
 ## Coding Guidelines
 
 - Use beginner-friendly HTML, CSS and JavaScript.
+- Make one small, focused change at a time so each edit is easy to review. Keep unrelated changes separate.
 - Explain code changes as we progress.
 - Avoid unnecessary frameworks and dependencies.
 - Follow the approved project plan in `PROJECT_PLAN.md`.
