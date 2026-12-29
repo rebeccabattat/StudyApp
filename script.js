@@ -20,6 +20,7 @@ function showScreen() {
 
   // A direct link cannot show a score for an unfinished round.
   if (destination === "results" && !quizComplete()) destination = "home";
+  if (destination === "review" && (!quizComplete() || score === questions.length)) destination = "home";
   if (currentScreen === "quiz" && !quizComplete() && destination !== "quiz") {
     if (!window.confirm("Leave this quiz? Your progress will be lost.")) {
       history.pushState(null, "", "#quiz");
@@ -42,12 +43,14 @@ function showScreen() {
   }
   currentHash = window.location.hash;
   if (destination === "editor") openEditor(set);
+  if (currentScreen === "results") {
+    document.querySelectorAll(".confetti").forEach(piece => piece.remove());
+  }
   currentScreen = destination;
   if (currentScreen === "cards") startFlashcards();
   if (currentScreen === "quiz") startQuiz();
-  if (currentScreen === "results") {
-    document.querySelector("#final-score").textContent = `${score} of ${questions.length}`;
-  }
+  if (currentScreen === "results") showResults();
+  if (currentScreen === "review") showMisses();
   for (const screen of screens) {
     screen.hidden = screen.id !== currentScreen;
   }
@@ -428,6 +431,7 @@ function startQuiz() {
   buildDeck();
   questions.length = 0;
   score = 0;
+  celebrated = false;
   scoreDisplay.textContent = "0 points";
   const termCount = Math.floor(deck.length / 2 + Math.random());
   for (let i = 0; i < deck.length; i++) {
@@ -459,9 +463,11 @@ function showQuestion(index) {
   const askForTerm = answerKey === "term";
   document.querySelector("#quiz .topic").textContent = card.topic;
   document.querySelector("#question-count").textContent = `Question ${index + 1} of ${questions.length}`;
-  document.querySelector("#quiz legend").textContent = askForTerm
+  const legend = document.querySelector("#quiz legend");
+  legend.textContent = askForTerm
     ? "Which term matches this definition? " + card.definition
     : "Which definition matches this term? " + card.term;
+  questions[index].prompt = legend.textContent;
 
   // Prefer alternatives from the same study set. Use other sets to fill gaps.
   const sameSet = deck.filter(item => item !== card && item.setId === card.setId);
@@ -486,6 +492,7 @@ function showQuestion(index) {
       question.chosen = choice[answerKey];
       const correct = card[answerKey];
       if (question.chosen === correct) score++;
+      if (isLastQuestion) saveLastScore();
       scoreDisplay.textContent = `${score} of ${index + 1} correct`;
 
       for (const option of answers.querySelectorAll("button")) {
@@ -507,6 +514,135 @@ function showQuestion(index) {
   }
 }
 
+// 11. Keep just the latest full quiz fraction, separate from saved notes.
+const scoreKey = "studySprint.lastScore";
+const scoreWarning = document.querySelector("#score-warning");
+let canSaveScore = true;
+
+function displayLastScore(correct, total) {
+  const last = document.querySelector("#last-score");
+  last.textContent = `Last quiz · ${correct}/${total} correct`;
+  last.hidden = false;
+}
+
+function loadLastScore() {
+  try {
+    const text = localStorage.getItem(scoreKey);
+    if (text === null) return;
+    const { correct, total } = JSON.parse(text);
+    if (!Number.isSafeInteger(total) || total < 1 ||
+        !Number.isSafeInteger(correct) || correct < 0 || correct > total) {
+      throw new Error("Invalid score");
+    }
+    displayLastScore(correct, total);
+  } catch {
+    canSaveScore = false;
+    scoreWarning.hidden = false;
+    scoreWarning.textContent = "Couldn’t read the previous score. New scores will only last for this visit.";
+  }
+}
+
+function saveLastScore() {
+  const total = questions.length;
+  displayLastScore(score, total);
+  if (!canSaveScore) return;
+  try {
+    localStorage.setItem(scoreKey, JSON.stringify({ correct: score, total }));
+    scoreWarning.hidden = true;
+  } catch {
+    scoreWarning.hidden = false;
+    scoreWarning.textContent = "This score couldn’t be saved. Refreshing may show an older score.";
+  }
+}
+
+// 12. Round the displayed percentage only. Count actual misses for feedback.
+let celebrated = false;
+
+function showResults() {
+  const total = questions.length;
+  const missed = total - score;
+  const perfect = missed === 0;
+  const percent = Math.round(score / total * 100);
+  document.querySelector("#accuracy").textContent = !perfect && percent === 100 ? ">99%" : percent + "%";
+  document.querySelector("#final-score").textContent = `${score}/${total}`;
+  document.querySelector("#result-heading").textContent = perfect ? "Perfect score!" : score === 0 ? "Round complete" : "Nice work!";
+  const tip = document.querySelector("#practice-tip");
+  const action = document.querySelector("#result-action");
+  action.hidden = perfect && quizButton.disabled;
+  if (perfect) {
+    tip.textContent = "You got every question right.";
+    action.textContent = "Start another quiz";
+    action.href = "#quiz";
+    if (!celebrated) celebrate();
+    celebrated = true;
+  } else {
+    tip.textContent = score === 0
+      ? "You finished the round. Review each answer at your own pace."
+      : missed === 1 ? "One question left to practice." : `${missed} questions left to practice.`;
+    action.textContent = `Review missed questions (${missed})`;
+    action.href = "#review";
+  }
+  showTopicScores();
+}
+
+// Group by set ID so two sets with the same name stay separate.
+function showTopicScores() {
+  const topics = new Map();
+  for (const { card, chosen, answerKey } of questions) {
+    if (!topics.has(card.setId)) {
+      topics.set(card.setId, { title: card.topic, correct: 0, total: 0 });
+    }
+    const topic = topics.get(card.setId);
+    topic.total++;
+    if (chosen === card[answerKey]) topic.correct++;
+  }
+
+  const list = document.querySelector("#topic-scores");
+  list.replaceChildren();
+  for (const topic of topics.values()) {
+    const row = document.createElement("p");
+    const label = document.createElement("span");
+    label.textContent = topic.title;
+    const meter = document.createElement("meter");
+    meter.setAttribute("aria-label", topic.title);
+    meter.max = topic.total;
+    meter.value = topic.correct;
+    row.append(label, meter, `${topic.correct}/${topic.total}`);
+    list.append(row);
+  }
+}
+
+function showMisses() {
+  const list = document.querySelector("#review ol");
+  list.replaceChildren();
+  for (const question of questions) {
+    const correct = question.card[question.answerKey];
+    if (question.chosen === correct) continue;
+    const item = document.querySelector("#miss-template").content.cloneNode(true);
+    item.querySelector("h3").textContent = question.card.topic;
+    item.querySelector("p").textContent = question.prompt;
+    item.querySelector("dd").textContent = question.chosen;
+    item.querySelector("dd:last-child").textContent = correct;
+    list.append(item);
+  }
+}
+
+// Keep the trophy and headline visible even when motion is turned off.
+function celebrate() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const colors = ["#007666", "#f572aa", "#9556d9"];
+  for (let i = 0; i < 36; i++) {
+    const piece = document.createElement("span");
+    piece.className = "confetti";
+    piece.setAttribute("aria-hidden", "true");
+    piece.style.left = Math.random() * 98 + "%";
+    piece.style.background = colors[i % colors.length];
+    piece.style.animationDelay = Math.random() * 0.35 + "s";
+    document.querySelector("#results").append(piece);
+    setTimeout(() => piece.remove(), 1800);
+  }
+}
+
 cardsButton.addEventListener("click", function () {
   window.location.hash = "cards";
 });
@@ -519,5 +655,6 @@ quizButton.addEventListener("click", function () {
 
 window.addEventListener("hashchange", showScreen);
 loadSets();
+loadLastScore();
 renderLibrary();
 showScreen();
