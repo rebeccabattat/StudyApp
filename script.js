@@ -331,6 +331,9 @@ Phenotype: The observable traits of an organism`).pairs);
 
 // 9. Build a fresh deck from the checked sets each time Flashcards opens.
 const deck = [];
+let currentCardIndex = 0;
+const previousCard = document.querySelector("#previous-card");
+const nextCard = document.querySelector("#next-card");
 
 function startFlashcards() {
   deck.length = 0;
@@ -345,6 +348,11 @@ function startFlashcards() {
 
 // Array positions start at zero. Students count from one.
 function showCard(index) {
+  if (index < 0 || index >= deck.length) return;
+  currentCardIndex = index;
+  previousCard.disabled = index === 0;
+  nextCard.disabled = index === deck.length - 1;
+
   const card = deck[index];
   const details = document.querySelector("#cards details");
   details.open = false;
@@ -357,6 +365,13 @@ function showCard(index) {
   progress.value = index + 1;
   document.querySelector("#card-count").textContent = `Card ${index + 1} of ${deck.length}`;
 }
+
+previousCard.addEventListener("click", function () {
+  showCard(currentCardIndex - 1);
+});
+nextCard.addEventListener("click", function () {
+  showCard(currentCardIndex + 1);
+});
 
 cardsButton.addEventListener("click", function () {
   window.location.hash = "cards";

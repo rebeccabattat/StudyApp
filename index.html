@@ -28,7 +28,7 @@
 
   <div class="notice">
     <p id="storage-status" role="status">Notes stay in this browser only. Clearing site data removes them.</p>
-    <p>Flashcards preview the first selected term. Quizzes and scores still use examples.</p>
+    <p>Quizzes and scores still use examples.</p>
   </div>
 
   <main>
@@ -58,7 +58,7 @@
           </template>
         </fieldset>
         <p id="selection-summary" role="status"></p>
-        <button type="button" id="open-cards">Preview flashcards</button>
+        <button type="button" id="open-cards">Study flashcards</button>
         <button type="button" id="open-quiz">Preview quiz</button>
       </div>
     </section>
@@ -88,7 +88,7 @@
     <!-- 3. The browser can reveal a definition without a script. -->
     <section hidden id="cards" aria-labelledby="cards-title">
       <h2 id="cards-title">Flashcards</h2>
-      <p id="card-count"></p>
+      <p id="card-count" aria-live="polite"></p>
       <progress value="1" max="1" aria-label="Flashcard progress"></progress>
       <details>
         <summary>
@@ -99,8 +99,8 @@
         </summary>
         <p></p>
       </details>
-      <button type="button" disabled>Previous</button>
-      <button type="button" disabled>Next</button>
+      <button type="button" id="previous-card" disabled>Previous</button>
+      <button type="button" id="next-card" disabled>Next</button>
       <button type="button" id="cards-quiz">Preview quiz</button>
       <p id="cards-help"></p>
     </section>
