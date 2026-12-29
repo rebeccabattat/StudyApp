@@ -344,3 +344,13 @@ Choose the first audience and a sample set of notes to walk through a round.
 - **Stuck moment** — The test expected /#quiz instead of /index.html#quiz. Corrected the test URL.
 - **Verified in Chromium** — Direct Results link without a round, canceled exit, disabled navigation before answering, final feedback, Enter to see results, 10/10, 0/10, 8/10 and return to My notes.
 - **Next** — Stage 8 adds percentages and topic breakdowns.
+
+## 41 · Stage 8 — Results and latest score
+
+- **Time** — About three minutes of assistant work, estimated. Personal time for this stage is unreported.
+- **Prompt that worked** — “Do all of 8 together this time rather than breaking it into sections.”
+- **What changed** — Results show a fraction, percentage, topic meters and a link to actual misses. Perfect rounds offer another quiz and brief silent confetti unless reduced motion is on. My notes shows the latest completed full score.
+- **Discovery** — Grouping by set ID keeps the bars separate even if two sets share a title. Only the overall counts need browser storage.
+- **Concern** — Rounding could make 200/201 look perfect. The display uses >99% in that case and checks exact counts for celebration.
+- **Verified in Chromium** — 0/10, 8/10 with 5/6 and 3/4 topic bars, 9/10, 10/10, actual missed question counts, reduced motion, revisiting Results, reload, failed writes, damaged score data and a simulated 200/201 result.
+- **Next** — Stage 9 adds missed-question retries with separate scores.
