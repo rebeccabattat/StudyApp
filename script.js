@@ -50,6 +50,60 @@ function showScreen() {
 const studySets = [];
 let nextId = 1;
 
+// 3a. Restore the library once. Checkbox choices only last for this visit.
+const storageKey = "studySprint.sets";
+const storageStatus = document.querySelector("#storage-status");
+let canSave = true;
+
+function validSet(set) {
+  return Number.isSafeInteger(set.id) && set.id > 0 &&
+    typeof set.title === "string" && set.title.trim() &&
+    Array.isArray(set.pairs) && set.pairs.length > 0 &&
+    set.pairs.every(pair =>
+      typeof pair.term === "string" && pair.term.trim() &&
+      typeof pair.definition === "string" && pair.definition.trim());
+}
+
+function loadSets() {
+  try {
+    const text = localStorage.getItem(storageKey);
+    if (text === null) return;
+
+    const saved = JSON.parse(text);
+    if (!Array.isArray(saved) || !saved.every(validSet)) {
+      throw new Error("Invalid study sets");
+    }
+    const ids = new Set(saved.map(set => set.id));
+    if (ids.size !== saved.length) throw new Error("Repeated set IDs");
+
+    for (const set of saved) {
+      set.selected = false;
+      studySets.push(set);
+      nextId = Math.max(nextId, set.id + 1);
+    }
+  } catch {
+    canSave = false;
+    storageStatus.textContent = "Couldn’t read browser storage. Saving is paused to protect existing notes. Copy new notes before leaving.";
+  }
+}
+
+// 3b. Save only the fields we want to keep between visits.
+function saveSets() {
+  if (!canSave) return;
+  const records = studySets.map(set => ({
+    id: set.id,
+    title: set.title,
+    pairs: set.pairs
+  }));
+
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(records));
+    storageStatus.textContent = "Changes saved in this browser only. Clearing site data removes your notes.";
+  } catch {
+    storageStatus.textContent = "Changes weren’t saved. Copy your notes from Edit before leaving or refreshing.";
+  }
+}
+
 function addSet(title, pairs) {
   studySets.push({ id: nextId, title, pairs, selected: true });
   nextId++;
@@ -161,6 +215,7 @@ form.addEventListener("submit", function (event) {
     addSet(title, pairs);
   }
   form.reset();
+  saveSets();
   renderLibrary();
   window.location.hash = "home";
 });
@@ -201,6 +256,7 @@ function renderLibrary() {
     remove.addEventListener("click", function () {
       if (!window.confirm(`Delete “${set.title}”? This cannot be undone.`)) return;
       studySets.splice(studySets.indexOf(set), 1);
+      saveSets();
       renderLibrary();
       document.querySelector("#home-title").focus();
     });
@@ -267,6 +323,7 @@ Cytoplasm: The material inside the cell membrane outside the nucleus`).pairs);
 Allele: A version of a gene
 Genotype: The combination of alleles an organism carries
 Phenotype: The observable traits of an organism`).pairs);
+  saveSets();
   renderLibrary();
   rows.querySelector("input").focus();
 });
@@ -283,5 +340,6 @@ quizButton.addEventListener("click", function () {
 });
 
 window.addEventListener("hashchange", showScreen);
+loadSets();
 renderLibrary();
 showScreen();
