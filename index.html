@@ -28,7 +28,7 @@
 
   <div class="notice">
     <p id="storage-status" role="status">Notes stay in this browser only. Clearing site data removes them.</p>
-    <p>Quiz preview includes all selected terms. Each correct answer earns one point.</p>
+    <p>The quiz includes all selected terms. Each correct answer earns one point.</p>
   </div>
 
   <main>
@@ -59,7 +59,7 @@
         </fieldset>
         <p id="selection-summary" role="status"></p>
         <button type="button" id="open-cards">Study flashcards</button>
-        <button type="button" id="open-quiz">Preview quiz</button>
+        <button type="button" id="open-quiz">Start quiz</button>
       </div>
     </section>
 
@@ -103,14 +103,14 @@
       <button type="button" id="next-card" disabled>Next</button>
       <div id="deck-end" hidden>
         <p id="cards-help" role="status"></p>
-        <button type="button" class="primary" id="cards-quiz">Preview quiz</button>
+        <button type="button" class="primary" id="cards-quiz">Start quiz</button>
         <a href="#home">Back to my notes</a>
       </div>
     </section>
 
     <!-- 4. JavaScript fills the question and choices from the selected sets. -->
     <section hidden id="quiz" aria-labelledby="quiz-title">
-      <h2 id="quiz-title">Quiz preview</h2>
+      <h2 id="quiz-title">Quiz</h2>
       <p><span class="topic"></span> <span id="question-count" tabindex="-1"></span></p>
       <p id="running-score" role="status"></p>
       <fieldset>
@@ -122,24 +122,14 @@
       <a href="#home">Back to my notes</a>
     </section>
 
-    <!-- 5. Each meter shows the fraction correct for one subject. -->
+    <!-- 5. Show only the completed round’s score. -->
     <section hidden id="results" aria-labelledby="results-title">
       <h2 id="results-title">Results</h2>
       <div class="panel">
         <h3>Nice work! <span aria-hidden="true">🏆</span></h3>
-        <p><strong>80%</strong> · 8 of 10 correct</p>
-        <p>
-          <label for="cells-score">Cell Biology</label>
-          <meter id="cells-score" value="5" max="6"></meter> 5 of 6
-        </p>
-        <p>
-          <label for="genetics-score">Genetics</label>
-          <meter id="genetics-score" value="3" max="4"></meter> 3 of 4
-        </p>
-        <p>Two questions left to practice.</p>
+        <p><strong id="final-score"></strong> correct</p>
       </div>
-      <a class="primary" href="#review">Review missed questions</a>
-      <button type="button" disabled>Try again</button>
+      <a class="primary" href="#home">Back to my notes</a>
     </section>
 
     <!-- 6. Each list item keeps one missed question and both answers together. -->
