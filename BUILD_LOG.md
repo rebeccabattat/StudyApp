@@ -326,3 +326,11 @@ Choose the first audience and a sample set of notes to walk through a round.
 - **Concern** — Rapid clicks could skip a question. Each prompt disables Next until answered. The final answer keeps feedback visible and marks the quiz complete.
 - **Verified in Chromium** — Completed 10- and 4-question rounds with Enter and repeated clicks, checking counts, feedback reset, answer records and the final button.
 - **Next** — Running score in Stage 7D.
+
+## 39 · Stage 7D — Running score
+
+- **Time** — Under one minute of assistant work, estimated. Personal time unreported.
+- **Prompt that worked** — “7d, explain” focused on counting one point per correct answer.
+- **Discovery** — Since questions cannot be skipped, index + 1 gives the number answered immediately after a choice.
+- **Concern** — Repeated clicks could award extra points. The existing answer lock runs before the score changes.
+- **Verified in Chromium** — Checked every answer in 10/10, 0/10 and 8/10 rounds, including duplicate clicks, advancing and resetting for a new quiz.
