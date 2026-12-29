@@ -291,3 +291,11 @@ Choose the first audience and a sample set of notes to walk through a round.
 - **Discovery** — Fisher–Yates swaps whole cards, keeping each term with its definition and topic.
 - **Concern** — Shuffling during navigation would make Previous unreliable. Shuffle only when the temporary deck is ready.
 - **Verified in Chromium** — Four sessions produced four orders with all ten sample cards intact. Previous returned to the first card after Next, the source sets stayed unchanged and a single card stayed in place.
+
+## 35 · Stage 6E — Final card and quiz transition
+
+- **Time** — Under one minute of assistant work, estimated. Personal time unreported.
+- **Prompt that worked** — “6e” selected the final flashcard step.
+- **Discovery** — One last-card check controls both Next and the closing options.
+- **Concern** — A one-card deck or overlapping sets cannot start a quiz. The final card explains why and links back to My notes.
+- **Verified in Chromium** — Navigated ten cards, stepped back and returned, opened the quiz preview and tested both blocked cases. Stage 7 will replace the fixed quiz example.
