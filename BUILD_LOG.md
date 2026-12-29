@@ -257,3 +257,13 @@ Choose the first audience and a sample set of notes to walk through a round.
 - **Concern** — A failed read could lead to overwriting saved notes. The app pauses writes when it cannot read the library and warns students to copy temporary work.
 - **Verified in Chromium** — Sample import, creation, editing and deletion survived reloads. Simulated blocked access, damaged JSON and failed writes showed warnings while the page remained usable.
 - **Later** — Store the latest completed full quiz score once real scores are available. Never save the fixed example score.
+
+## 31 · Stage 6A — Preview the first selected flashcard
+
+- **Time** — About one minute of assistant work, estimated. Personal time unreported.
+- **Prompt that worked** — “Make small changes at a time, walk me through the JavaScript as we go.”
+- **What changed** — startFlashcards builds a temporary deck from checked sets. showCard(0) displays the first term, topic and progress.
+- **Wow moment** — The existing HTML handles both clicking and pressing Space to reveal the definition.
+- **Concern** — A previous answer could stay visible. Closing the details element on each card prevents that.
+- **Chromium checks** — Verified 10 sample terms, 4 Genetics terms, no selection and one custom term. Markup displayed as text, and the time 9:30 stayed intact.
+- **Next** — Connect Previous and Next to showCard, then add keyboard navigation and shuffling in separate steps.
