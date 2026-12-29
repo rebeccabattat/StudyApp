@@ -405,10 +405,14 @@ nextCard.addEventListener("click", function () {
 // 10. Each selected pair becomes one question. Randomly assign the extra
 // question when the deck size is odd, then mix the directions.
 const questions = [];
+const scoreDisplay = document.querySelector("#running-score");
+let score = 0;
 
 function startQuiz() {
   buildDeck();
   questions.length = 0;
+  score = 0;
+  scoreDisplay.textContent = "0 points";
   const termCount = Math.floor(deck.length / 2 + Math.random());
   for (let i = 0; i < deck.length; i++) {
     const answerKey = i < termCount ? "term" : "definition";
@@ -462,6 +466,8 @@ function showQuestion(index) {
       if (isLastQuestion) nextButton.textContent = "Quiz complete";
       question.chosen = choice[answerKey];
       const correct = card[answerKey];
+      if (question.chosen === correct) score++;
+      scoreDisplay.textContent = `${score} of ${index + 1} correct`;
 
       for (const option of answers.querySelectorAll("button")) {
         option.disabled = true;
