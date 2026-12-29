@@ -335,6 +335,16 @@ let currentCardIndex = 0;
 const previousCard = document.querySelector("#previous-card");
 const nextCard = document.querySelector("#next-card");
 
+// Fisher–Yates shuffle: choose a card for each position, starting at the end.
+function shuffle(cards) {
+  for (let i = cards.length - 1; i > 0; i--) {
+    const pick = Math.floor(Math.random() * (i + 1));
+    const temp = cards[i];
+    cards[i] = cards[pick];
+    cards[pick] = temp;
+  }
+}
+
 function startFlashcards() {
   deck.length = 0;
   for (const set of studySets) {
@@ -343,6 +353,7 @@ function startFlashcards() {
       deck.push({ topic: set.title, term: pair.term, definition: pair.definition });
     }
   }
+  shuffle(deck);
   showCard(0);
 }
 
