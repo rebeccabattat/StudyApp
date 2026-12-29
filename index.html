@@ -28,7 +28,7 @@
 
   <div class="notice">
     <p id="storage-status" role="status">Notes stay in this browser only. Clearing site data removes them.</p>
-    <p>Quiz preview includes all selected terms. Scoring is coming later.</p>
+    <p>Quiz preview includes all selected terms. Each correct answer earns one point.</p>
   </div>
 
   <main>
@@ -112,6 +112,7 @@
     <section hidden id="quiz" aria-labelledby="quiz-title">
       <h2 id="quiz-title">Quiz preview</h2>
       <p><span class="topic"></span> <span id="question-count" tabindex="-1"></span></p>
+      <p id="running-score" role="status"></p>
       <fieldset>
         <legend></legend>
         <div id="answers"></div>
