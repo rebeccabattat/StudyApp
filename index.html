@@ -28,7 +28,7 @@
 
   <div class="notice">
     <p id="storage-status" role="status">Notes stay in this browser only. Clearing site data removes them.</p>
-    <p>Flashcards, quizzes and scores still show fixed examples.</p>
+    <p>Flashcards preview the first selected term. Quizzes and scores still use examples.</p>
   </div>
 
   <main>
@@ -88,16 +88,16 @@
     <!-- 3. The browser can reveal a definition without a script. -->
     <section hidden id="cards" aria-labelledby="cards-title">
       <h2 id="cards-title">Flashcards</h2>
-      <p>Card 3 of 10</p>
-      <progress value="3" max="10" aria-label="Flashcard progress">3 of 10</progress>
+      <p id="card-count"></p>
+      <progress value="1" max="1" aria-label="Flashcard progress"></progress>
       <details>
         <summary>
-          <span class="topic">Genetics</span>
+          <span class="topic"></span>
           <span>Term</span>
-          <strong>Allele</strong>
+          <strong></strong>
           <span class="toggle">Show or hide definition</span>
         </summary>
-        <p>Definition — A version of a gene</p>
+        <p></p>
       </details>
       <button type="button" disabled>Previous</button>
       <button type="button" disabled>Next</button>

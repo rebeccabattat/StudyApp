@@ -34,6 +34,7 @@ function showScreen() {
   currentHash = window.location.hash;
   if (destination === "editor") openEditor(set);
   currentScreen = destination;
+  if (currentScreen === "cards") startFlashcards();
   for (const screen of screens) {
     screen.hidden = screen.id !== currentScreen;
   }
@@ -328,7 +329,35 @@ Phenotype: The observable traits of an organism`).pairs);
   rows.querySelector("input").focus();
 });
 
-// Study rounds still use the Stage 3 examples.
+// 9. Build a fresh deck from the checked sets each time Flashcards opens.
+const deck = [];
+
+function startFlashcards() {
+  deck.length = 0;
+  for (const set of studySets) {
+    if (!set.selected) continue;
+    for (const pair of set.pairs) {
+      deck.push({ topic: set.title, term: pair.term, definition: pair.definition });
+    }
+  }
+  showCard(0);
+}
+
+// Array positions start at zero. Students count from one.
+function showCard(index) {
+  const card = deck[index];
+  const details = document.querySelector("#cards details");
+  details.open = false;
+  details.querySelector(".topic").textContent = card.topic;
+  details.querySelector("strong").textContent = card.term;
+  details.querySelector("p").textContent = "Definition — " + card.definition;
+
+  const progress = document.querySelector("#cards progress");
+  progress.max = deck.length;
+  progress.value = index + 1;
+  document.querySelector("#card-count").textContent = `Card ${index + 1} of ${deck.length}`;
+}
+
 cardsButton.addEventListener("click", function () {
   window.location.hash = "cards";
 });
