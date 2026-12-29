@@ -247,3 +247,13 @@ Choose the first audience and a sample set of notes to walk through a round.
 - **`script.js`** — Added creation, editing, confirmed deletion and selection totals. The editor flags duplicate terms or definitions by line number. When selected sets overlap, both quiz buttons stay disabled and the message names the conflicting sets. Flashcard previews remain available.
 - **`style.css`** — Put each validation message on a separate line and made long previews scrollable.
 - **`BUILD_LOG.md`** — Recorded the Stage 4 browser checks and the creator’s combined hour of coding across Stages 1–3.
+
+## 30 · Stage 5A — Keeping study sets after refresh
+
+- **Time** — About 2 minutes of assistant work, estimated. Personal time for this step is unreported.
+- **Prompt that worked** — “Make small changes at a time, walk me through the JavaScript as we go.”
+- **What changed** — Added loadSets first, then saveSets. Sets stay in this browser. Checkbox selections reset on reload.
+- **Wow moment** — Restoring set 7 also reserved ID 8 for the next set.
+- **Concern** — A failed read could lead to overwriting saved notes. The app pauses writes when it cannot read the library and warns students to copy temporary work.
+- **Verified in Chromium** — Sample import, creation, editing and deletion survived reloads. Simulated blocked access, damaged JSON and failed writes showed warnings while the page remained usable.
+- **Later** — Store the latest completed full quiz score once real scores are available. Never save the fixed example score.
