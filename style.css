@@ -265,3 +265,25 @@ dd:last-child { color: var(--teal); }
 #preview ol { max-height: 14rem; overflow: auto; padding-left: 2rem; }
 #preview li { padding-block: 0.3rem; }
 #preview strong { color: var(--purple); }
+
+#last-score { color: var(--purple); font-weight: 600; }
+#score-warning { color: var(--rose); }
+#topic-scores p { grid-template-columns: minmax(0, 1fr) 2fr auto; }
+@media (max-width: 40rem) {
+  #topic-scores p { grid-template-columns: 1fr; }
+}
+.confetti {
+  position: fixed;
+  top: -1rem;
+  width: 0.5rem;
+  height: 0.85rem;
+  pointer-events: none;
+  animation: fall 1.3s ease-in forwards;
+}
+@keyframes fall {
+  to { transform: translateY(95vh) rotate(540deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .confetti { display: none; }
+}
+#result-action[hidden] { display: none; }

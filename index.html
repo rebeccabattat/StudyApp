@@ -28,6 +28,7 @@
 
   <div class="notice">
     <p id="storage-status" role="status">Notes stay in this browser only. Clearing site data removes them.</p>
+    <p id="score-warning" role="status" hidden></p>
     <p>The quiz includes all selected terms. Each correct answer earns one point.</p>
   </div>
 
@@ -35,6 +36,7 @@
     <!-- 1. Welcome and the sample library share one screen. -->
     <section id="home" aria-labelledby="home-title">
       <h2 id="home-title">My notes</h2>
+      <p id="last-score" hidden></p>
       <div id="welcome">
         <h3>Ready to start studying?</h3>
         <p>Turn your notes into flashcards and practice quizzes.</p>
@@ -45,7 +47,6 @@
       <div id="library" hidden>
         <h3>Study sets</h3>
         <a class="primary" href="#editor">Add notes</a>
-        <p id="last-score" hidden></p>
         <fieldset>
           <legend>Select one or more sets to study</legend>
           <div id="set-list"></div>
@@ -122,43 +123,38 @@
       <a href="#home">Back to my notes</a>
     </section>
 
-    <!-- 5. Show only the completed round’s score. -->
+    <!-- 5. Only the latest full score survives a refresh. -->
     <section hidden id="results" aria-labelledby="results-title">
       <h2 id="results-title">Results</h2>
       <div class="panel">
-        <h3>Nice work! <span aria-hidden="true">🏆</span></h3>
-        <p><strong id="final-score"></strong> correct</p>
+        <h3><span id="result-heading"></span> <span aria-hidden="true">🏆</span></h3>
+        <p><strong id="accuracy"></strong> · <span id="final-score"></span> correct</p>
+        <h3>By topic</h3>
+        <div id="topic-scores"></div>
+        <p id="practice-tip"></p>
       </div>
-      <a class="primary" href="#home">Back to my notes</a>
+      <a class="primary" id="result-action"></a>
+      <a class="secondary" href="#home">Back to my notes</a>
     </section>
 
-    <!-- 6. Each list item keeps one missed question and both answers together. -->
+    <!-- 6. Fill a copy of this template for each missed question. -->
     <section hidden id="review" aria-labelledby="review-title">
       <h2 id="review-title">Review missed questions</h2>
-      <ol>
+      <ol></ol>
+      <template id="miss-template">
         <li>
-          <h3>Genetics</h3>
-          <p>Which term means a version of a gene?</p>
+          <h3></h3>
+          <p></p>
           <dl>
             <dt>Your answer</dt>
-            <dd>Gene</dd>
+            <dd></dd>
             <dt>Correct answer</dt>
-            <dd>Allele</dd>
+            <dd></dd>
           </dl>
         </li>
-        <li>
-          <h3>Cell Biology</h3>
-          <p>Which structure stores the cell’s DNA?</p>
-          <dl>
-            <dt>Your answer</dt>
-            <dd>Ribosome</dd>
-            <dt>Correct answer</dt>
-            <dd>Nucleus</dd>
-          </dl>
-        </li>
-      </ol>
-      <button type="button" disabled>Retry 2 questions</button>
-      <a href="#home">Back to my notes</a>
+      </template>
+      <a class="primary" href="#results">Back to results</a>
+      <a class="secondary" href="#home">Back to my notes</a>
     </section>
   </main>
 </body>
