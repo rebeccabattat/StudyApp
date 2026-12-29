@@ -4,39 +4,39 @@ const welcome = document.querySelector("#welcome");
 const library = document.querySelector("#library");
 const form = document.querySelector("#notes-form");
 let currentScreen = "home";
-let sampleLoaded = false;
+let currentHash = "#home";
 
 // 2. Show one section. Hiding a section keeps its contents in memory.
 function showScreen() {
   // "#quiz" becomes "quiz". Only accept IDs belonging to our screens.
   let destination = window.location.hash.slice(1);
-  if (destination === "library") {
-    destination = "home";
-  }
+  const set = studySets.find(item => destination === "edit-" + item.id);
+  if (set) destination = "editor";
+  if (destination === "cards" && cardsButton.disabled) destination = "home";
+  if (destination === "quiz" && quizButton.disabled) destination = "home";
   if (!Array.from(screens).some(screen => screen.id === destination)) {
     destination = "home";
   }
 
-  if (currentScreen === "editor" && destination !== "editor") {
+  if (currentScreen === "editor" && currentHash !== window.location.hash) {
     if (hasDraft() && !window.confirm("Discard your unsaved notes?")) {
       // Stay in the editor even if the student used the browser Back button.
-      history.pushState(null, "", "#editor");
+      history.pushState(null, "", currentHash);
       return;
     }
     form.reset();
   }
 
+  // Keep a stale link from blocking the next click after a refresh.
+  if (destination === "home" && window.location.hash !== "#home" && window.location.hash) {
+    history.replaceState(null, "", "#home");
+  }
+  currentHash = window.location.hash;
+  if (destination === "editor") openEditor(set);
   currentScreen = destination;
   for (const screen of screens) {
     screen.hidden = screen.id !== currentScreen;
   }
-
-  // The welcome message and sample library are two versions of My notes.
-  if (window.location.hash === "#library") {
-    sampleLoaded = true;
-  }
-  welcome.hidden = sampleLoaded;
-  library.hidden = !sampleLoaded;
 
   // Give keyboard users a starting point on the newly visible screen.
   const heading = document.getElementById(currentScreen + "-title");
@@ -46,11 +46,124 @@ function showScreen() {
   window.scrollTo(0, 0);
 }
 
-// 3. Check both fields before discarding anything.
-function hasDraft() {
-  return document.querySelector("#set-name").value !== "" ||
-    document.querySelector("#notes").value !== "";
+// 3. The array holds one object per study set. IDs stay the same after edits.
+const studySets = [];
+let nextId = 1;
+
+function addSet(title, pairs) {
+  studySets.push({ id: nextId, title, pairs, selected: true });
+  nextId++;
 }
+
+// Only compare simplified text. Keep the student's spelling for display.
+function normalize(text) {
+  return text.trim().toLowerCase().replace(/\s+/g, " ");
+}
+
+// 4. Turn each nonblank line into a pair. Keep the original line numbers.
+function parseNotes(text) {
+  const pairs = [];
+  const errors = [];
+  const lines = text.split("\n");
+  const terms = new Map();
+  const definitions = new Map();
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (!line) continue;
+
+    const number = i + 1;
+    const colon = line.indexOf(":");
+    if (colon === -1) {
+      errors.push(`Line ${number} needs a colon between the term and definition.`);
+      continue;
+    }
+
+    const term = line.slice(0, colon).trim();
+    const definition = line.slice(colon + 1).trim();
+    if (!term || !definition) {
+      errors.push(`Line ${number} needs text on both sides of the colon.`);
+      continue;
+    }
+
+    // A Map remembers the first line where we saw each word or definition.
+    const termKey = normalize(term);
+    const definitionKey = normalize(definition);
+    if (terms.has(termKey)) {
+      errors.push(`Line ${number} repeats the term on line ${terms.get(termKey)}.`);
+    } else {
+      terms.set(termKey, number);
+    }
+    if (definitions.has(definitionKey)) {
+      errors.push(`Line ${number} repeats the definition on line ${definitions.get(definitionKey)}.`);
+    } else {
+      definitions.set(definitionKey, number);
+    }
+    pairs.push({ term, definition });
+  }
+  if (!text.trim()) errors.push("Enter at least one term and definition.");
+  return { pairs, errors };
+}
+
+// 5. Both editor modes use the same fields. Keep the original until Save.
+const titleInput = document.querySelector("#set-name");
+const notesInput = document.querySelector("#notes");
+const saveButton = form.querySelector("button");
+const preview = document.querySelector("#preview");
+const validation = document.querySelector("#validation");
+let editingSet = null;
+
+function openEditor(set) {
+  editingSet = set;
+  document.querySelector("#editor-title").textContent = set ? "Edit notes" : "Add notes";
+  saveButton.textContent = set ? "Save changes" : "Save study set";
+  titleInput.defaultValue = set ? set.title : "";
+  notesInput.defaultValue = set ? set.pairs.map(pair => pair.term + ": " + pair.definition).join("\n") : "";
+  form.reset();
+  updatePreview();
+}
+
+function hasDraft() {
+  return currentScreen === "editor" && (titleInput.value !== titleInput.defaultValue ||
+    notesInput.value !== notesInput.defaultValue);
+}
+
+function updatePreview() {
+  const { pairs, errors } = parseNotes(notesInput.value);
+  if (!titleInput.value.trim()) errors.unshift("Give your study set a name.");
+  validation.textContent = errors.join("\n");
+  saveButton.disabled = errors.length > 0;
+
+  const list = preview.querySelector("ol");
+  list.replaceChildren();
+  preview.hidden = pairs.length === 0;
+  for (const pair of pairs) {
+    const item = document.createElement("li");
+    const term = document.createElement("strong");
+    term.textContent = pair.term;
+    item.append(term, " — ", pair.definition);
+    list.append(item);
+  }
+  return pairs;
+}
+
+form.addEventListener("input", updatePreview);
+form.addEventListener("submit", function (event) {
+  event.preventDefault();
+  const pairs = updatePreview();
+  if (saveButton.disabled) return;
+
+  const title = titleInput.value.trim();
+  if (editingSet) {
+    editingSet.title = title;
+    editingSet.pairs = pairs;
+  } else {
+    addSet(title, pairs);
+  }
+  form.reset();
+  renderLibrary();
+  window.location.hash = "home";
+});
 
 window.addEventListener("beforeunload", function (event) {
   if (hasDraft()) {
@@ -59,25 +172,116 @@ window.addEventListener("beforeunload", function (event) {
   }
 });
 
-// 4. These buttons open fixed examples until we build real study rounds.
-const cardsButton = document.querySelector("#open-cards");
-const quizButton = document.querySelector("#open-quiz");
+// 6. Build one row from the HTML template for each set.
+const rows = document.querySelector("#set-list");
+const template = document.querySelector("#set-row");
 
-function updateButtons() {
-  const noSelection = library.querySelector("input:checked") === null;
-  cardsButton.disabled = noSelection;
-  quizButton.disabled = noSelection;
+function renderLibrary() {
+  welcome.hidden = studySets.length > 0;
+  library.hidden = studySets.length === 0;
+  rows.replaceChildren();
+
+  for (const set of studySets) {
+    const row = template.content.cloneNode(true);
+    const checkbox = row.querySelector("input");
+    const edit = row.querySelector("a");
+    const remove = row.querySelector("button");
+    const count = set.pairs.length;
+    row.querySelector("span").textContent = set.title + " · " + count + (count === 1 ? " term" : " terms");
+    checkbox.value = set.id;
+    checkbox.checked = set.selected;
+    checkbox.addEventListener("change", function () {
+      set.selected = checkbox.checked;
+      updateSelection();
+    });
+
+    edit.href = "#edit-" + set.id;
+    edit.setAttribute("aria-label", "Edit " + set.title);
+    remove.setAttribute("aria-label", "Delete " + set.title);
+    remove.addEventListener("click", function () {
+      if (!window.confirm(`Delete “${set.title}”? This cannot be undone.`)) return;
+      studySets.splice(studySets.indexOf(set), 1);
+      renderLibrary();
+      document.querySelector("#home-title").focus();
+    });
+    rows.append(row);
+  }
+  updateSelection();
 }
 
-library.addEventListener("change", updateButtons);
+// 7. Count every selected pair. Only the quiz requires unique answers.
+const cardsButton = document.querySelector("#open-cards");
+const quizButton = document.querySelector("#open-quiz");
+const cardsQuiz = document.querySelector("#cards-quiz");
+
+function updateSelection() {
+  const selected = studySets.filter(set => set.selected);
+  const terms = new Map();
+  const definitions = new Map();
+  const conflicts = new Set();
+  let count = 0;
+
+  for (const set of selected) {
+    for (const pair of set.pairs) {
+      count++;
+      const term = normalize(pair.term);
+      const definition = normalize(pair.definition);
+      if (terms.has(term)) {
+        conflicts.add(terms.get(term));
+        conflicts.add(set.title);
+      }
+      if (definitions.has(definition)) {
+        conflicts.add(definitions.get(definition));
+        conflicts.add(set.title);
+      }
+      terms.set(term, set.title);
+      definitions.set(definition, set.title);
+    }
+  }
+
+  let summary = selected.length + (selected.length === 1 ? " set" : " sets");
+  summary += " · " + count + (count === 1 ? " term" : " terms") + " selected.";
+  if (count === 0) summary += " Select a set to study.";
+  if (count === 1) summary += " A quiz needs at least two terms.";
+  if (conflicts.size > 0) {
+    summary += " Repeated terms or definitions in " + Array.from(conflicts).join(", ") +
+      ". Edit or deselect overlapping sets to unlock the quiz.";
+  }
+  document.querySelector("#selection-summary").textContent = summary;
+  cardsButton.disabled = count === 0;
+  quizButton.disabled = count < 2 || conflicts.size > 0;
+  cardsQuiz.disabled = quizButton.disabled;
+  document.querySelector("#cards-help").textContent = quizButton.disabled ? summary : "";
+}
+
+// 8. Only this button loads the examples. Returning home never restores them.
+document.querySelector("#sample").addEventListener("click", function () {
+  if (studySets.length > 0) return;
+  addSet("Cell Biology", parseNotes(`Cell: The smallest unit of life
+Nucleus: The organelle that contains most of a eukaryotic cell's DNA
+Cell membrane: The barrier that controls what enters and leaves a cell
+Ribosome: A structure that builds proteins
+Mitochondrion: An organelle that produces ATP through cellular respiration
+Cytoplasm: The material inside the cell membrane outside the nucleus`).pairs);
+  addSet("Genetics", parseNotes(`Gene: A segment of DNA that codes for a functional product
+Allele: A version of a gene
+Genotype: The combination of alleles an organism carries
+Phenotype: The observable traits of an organism`).pairs);
+  renderLibrary();
+  rows.querySelector("input").focus();
+});
+
+// Study rounds still use the Stage 3 examples.
 cardsButton.addEventListener("click", function () {
   window.location.hash = "cards";
+});
+cardsQuiz.addEventListener("click", function () {
+  window.location.hash = "quiz";
 });
 quizButton.addEventListener("click", function () {
   window.location.hash = "quiz";
 });
 
-// 5. Listen for link clicks and Back/Forward, then run once on page load.
 window.addEventListener("hashchange", showScreen);
-updateButtons();
+renderLibrary();
 showScreen();

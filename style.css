@@ -41,12 +41,12 @@ body::before { top: -25rem; right: -25rem; }
 body::after { bottom: -25rem; left: -25rem; }
 
 /* 2. Center the content and limit line length on large screens. */
-header, nav, main {
+header, .notice, main {
   width: min(90%, 54rem);
   margin-inline: auto;
 }
 
-header, h1, nav {
+header, h1, .notice {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -69,13 +69,13 @@ h2 { font-size: 2rem; margin-bottom: 1.25rem; }
 h3 { font-size: 1.45rem; }
 p { margin: 0.75rem 0; }
 
-nav {
+.notice {
   justify-content: center;
   gap: 0 0.6rem;
   font-size: 0.94rem;
   color: var(--muted);
 }
-nav p { width: 100%; text-align: center; margin: 0; }
+.notice p { width: 100%; text-align: center; margin: 0; }
 section {
   margin-block: 3rem 5rem;
   scroll-margin-top: 2rem;
@@ -257,3 +257,9 @@ dd:last-child { color: var(--teal); }
   header { width: 90%; }
   h1 { font-size: 1.35rem; }
 }
+
+/* Stage 4. Preserve separate lines for each error in the draft. */
+#validation { white-space: pre-line; color: var(--rose); }
+#preview ol { max-height: 14rem; overflow: auto; padding-left: 2rem; }
+#preview li { padding-block: 0.3rem; }
+#preview strong { color: var(--purple); }
