@@ -35,6 +35,7 @@ function showScreen() {
   if (destination === "editor") openEditor(set);
   currentScreen = destination;
   if (currentScreen === "cards") startFlashcards();
+  if (currentScreen === "quiz") startQuiz();
   for (const screen of screens) {
     screen.hidden = screen.id !== currentScreen;
   }
@@ -345,15 +346,19 @@ function shuffle(cards) {
   }
 }
 
-function startFlashcards() {
+function buildDeck() {
   deck.length = 0;
   for (const set of studySets) {
     if (!set.selected) continue;
     for (const pair of set.pairs) {
-      deck.push({ topic: set.title, term: pair.term, definition: pair.definition });
+      deck.push({ setId: set.id, topic: set.title, term: pair.term, definition: pair.definition });
     }
   }
   shuffle(deck);
+}
+
+function startFlashcards() {
+  buildDeck();
   showCard(0);
 }
 
@@ -396,6 +401,49 @@ previousCard.addEventListener("click", function () {
 nextCard.addEventListener("click", function () {
   showCard(currentCardIndex + 1);
 });
+
+// 10. Each selected pair becomes one question. Randomly assign the extra
+// question when the deck size is odd, then mix the directions.
+const questions = [];
+
+function startQuiz() {
+  buildDeck();
+  questions.length = 0;
+  const termCount = Math.floor(deck.length / 2 + Math.random());
+  for (let i = 0; i < deck.length; i++) {
+    const answerKey = i < termCount ? "term" : "definition";
+    questions.push({ card: deck[i], answerKey });
+  }
+  shuffle(questions);
+  showQuestion(0);
+}
+
+function showQuestion(index) {
+  const { card, answerKey } = questions[index];
+  const askForTerm = answerKey === "term";
+  document.querySelector("#quiz .topic").textContent = card.topic;
+  document.querySelector("#question-count").textContent = `Question ${index + 1} of ${questions.length}`;
+  document.querySelector("#quiz legend").textContent = askForTerm
+    ? "Which term matches this definition? " + card.definition
+    : "Which definition matches this term? " + card.term;
+
+  // Prefer alternatives from the same study set. Use other sets to fill gaps.
+  const sameSet = deck.filter(item => item !== card && item.setId === card.setId);
+  const otherSets = deck.filter(item => item.setId !== card.setId);
+  const choices = [card, ...sameSet, ...otherSets].slice(0, 4);
+  shuffle(choices);
+
+  const answers = document.querySelector("#answers");
+  answers.replaceChildren();
+  for (const choice of choices) {
+    const row = document.createElement("p");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = choice[answerKey];
+    row.append(button);
+    answers.append(row);
+  }
+}
 
 cardsButton.addEventListener("click", function () {
   window.location.hash = "cards";

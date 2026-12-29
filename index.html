@@ -28,7 +28,7 @@
 
   <div class="notice">
     <p id="storage-status" role="status">Notes stay in this browser only. Clearing site data removes them.</p>
-    <p>Quizzes and scores still use examples.</p>
+    <p>Quiz preview shows the first question. Answering and scoring are disabled.</p>
   </div>
 
   <main>
@@ -108,20 +108,15 @@
       </div>
     </section>
 
-    <!-- 4. This example shows the feedback after one answer is locked. -->
+    <!-- 4. JavaScript fills the question and choices from the selected sets. -->
     <section hidden id="quiz" aria-labelledby="quiz-title">
-      <h2 id="quiz-title">Quiz</h2>
-      <p><span class="topic">Genetics</span> Question 3 of 10</p>
+      <h2 id="quiz-title">Quiz preview</h2>
+      <p><span class="topic"></span> <span id="question-count"></span></p>
       <fieldset disabled>
-        <legend>Which term means a version of a gene?</legend>
-        <p class="miss"><button type="button">Gene</button> ✗ Your answer</p>
-        <p class="correct"><button type="button">Allele</button> ✓ Correct answer</p>
-        <p><button type="button">Genotype</button></p>
-        <p><button type="button">Phenotype</button></p>
+        <legend></legend>
+        <div id="answers"></div>
       </fieldset>
-      <p role="status">2 of 3 correct</p>
-      <button type="button" disabled>Next question</button>
-      <a href="#results">Preview results</a>
+      <a href="#home">Back to my notes</a>
     </section>
 
     <!-- 5. Each meter shows the fraction correct for one subject. -->
