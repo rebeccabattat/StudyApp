@@ -222,6 +222,8 @@ details[open] p { font-size: 1.3rem; color: var(--teal); }
   margin: 0;
   cursor: default;
 }
+#quiz fieldset button:enabled { width: 100%; justify-content: flex-start; text-align: left; cursor: pointer; }
+#quiz fieldset p:has(button:enabled:hover) { border-color: var(--teal); }
 .miss { background: #fff0f5; color: var(--rose); }
 .correct { background: #ddfaf0; color: #005c50; }
 

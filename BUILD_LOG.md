@@ -308,3 +308,12 @@ Choose the first audience and a sample set of notes to walk through a round.
 - **Concern** — Small sets need fewer choices or alternatives from other selected sets. Each question includes its answer once and prefers its own set.
 - **Chromium checks** — Tested entry from My notes and the final card, both directions, 2, 3 and 10 pairs, and blocked one-pair and duplicate selections.
 - **Next** — Enable answering and immediate feedback. The preview currently displays only the first question.
+
+## 37 · Stage 7B — Immediate answer feedback
+
+- **Time** — About one minute of assistant work, estimated. Personal time unreported.
+- **Prompt that worked** — “7b, explain” focused on the first answer and how it gets locked.
+- **Discovery** — card[answerKey] looks up either the term or the definition with the same line of JavaScript.
+- **Concern** — Repeated clicks could replace a choice. Record the first answer, disable all buttons and reject further changes.
+- **Verified in Chromium** — Tested right and wrong answers in both directions, keyboard and mouse selection, repeated clicks and clearing feedback on a fresh preview.
+- **Next** — Advance to the next question and track the running score.
