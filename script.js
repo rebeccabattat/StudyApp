@@ -308,7 +308,7 @@ function updateSelection() {
   cardsButton.disabled = count === 0;
   quizButton.disabled = count < 2 || conflicts.size > 0;
   cardsQuiz.disabled = quizButton.disabled;
-  document.querySelector("#cards-help").textContent = quizButton.disabled ? summary : "";
+  document.querySelector("#cards-help").textContent = quizButton.disabled ? summary : "Last card. Ready for a quiz preview?";
 }
 
 // 8. Only this button loads the examples. Returning home never restores them.
@@ -362,7 +362,9 @@ function showCard(index) {
   if (index < 0 || index >= deck.length) return;
   currentCardIndex = index;
   previousCard.disabled = index === 0;
-  nextCard.disabled = index === deck.length - 1;
+  const isLastCard = index === deck.length - 1;
+  nextCard.disabled = isLastCard;
+  document.querySelector("#deck-end").hidden = !isLastCard;
 
   const card = deck[index];
   const details = document.querySelector("#cards details");
