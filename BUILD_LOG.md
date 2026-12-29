@@ -267,3 +267,11 @@ Choose the first audience and a sample set of notes to walk through a round.
 - **Concern** — A previous answer could stay visible. Closing the details element on each card prevents that.
 - **Chromium checks** — Verified 10 sample terms, 4 Genetics terms, no selection and one custom term. Markup displayed as text, and the time 9:30 stayed intact.
 - **Next** — Connect Previous and Next to showCard, then add keyboard navigation and shuffling in separate steps.
+
+## 32 · Stage 6B — Previous and Next
+
+- **Time** — About one minute of assistant work, estimated. Personal time unreported.
+- **Prompt that worked** — “6b” referred to the planned button navigation step.
+- **Discovery** — Both buttons reuse showCard, so moving in either direction hides the answer and updates progress.
+- **Edge case** — A single card is both first and last. Both buttons stay disabled.
+- **Verified in Chromium** — Traversed all 10 sample cards forward and back, checked the topic transition, reopened at card one and tested a one-card set.
