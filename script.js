@@ -18,6 +18,15 @@ function showScreen() {
     destination = "home";
   }
 
+  // A direct link cannot show a score for an unfinished round.
+  if (destination === "results" && !quizComplete()) destination = "home";
+  if (currentScreen === "quiz" && !quizComplete() && destination !== "quiz") {
+    if (!window.confirm("Leave this quiz? Your progress will be lost.")) {
+      history.pushState(null, "", "#quiz");
+      return;
+    }
+  }
+
   if (currentScreen === "editor" && currentHash !== window.location.hash) {
     if (hasDraft() && !window.confirm("Discard your unsaved notes?")) {
       // Stay in the editor even if the student used the browser Back button.
@@ -36,6 +45,9 @@ function showScreen() {
   currentScreen = destination;
   if (currentScreen === "cards") startFlashcards();
   if (currentScreen === "quiz") startQuiz();
+  if (currentScreen === "results") {
+    document.querySelector("#final-score").textContent = `${score} of ${questions.length}`;
+  }
   for (const screen of screens) {
     screen.hidden = screen.id !== currentScreen;
   }
@@ -223,7 +235,7 @@ form.addEventListener("submit", function (event) {
 });
 
 window.addEventListener("beforeunload", function (event) {
-  if (hasDraft()) {
+  if (hasDraft() || (currentScreen === "quiz" && !quizComplete())) {
     event.preventDefault();
     event.returnValue = true;
   }
@@ -309,7 +321,7 @@ function updateSelection() {
   cardsButton.disabled = count === 0;
   quizButton.disabled = count < 2 || conflicts.size > 0;
   cardsQuiz.disabled = quizButton.disabled;
-  document.querySelector("#cards-help").textContent = quizButton.disabled ? summary : "Last card. Ready for a quiz preview?";
+  document.querySelector("#cards-help").textContent = quizButton.disabled ? summary : "Last card. Ready for a quiz?";
 }
 
 // 8. Only this button loads the examples. Returning home never restores them.
@@ -408,6 +420,10 @@ const questions = [];
 const scoreDisplay = document.querySelector("#running-score");
 let score = 0;
 
+function quizComplete() {
+  return questions.length > 0 && questions.every(question => question.chosen !== null);
+}
+
 function startQuiz() {
   buildDeck();
   questions.length = 0;
@@ -426,11 +442,15 @@ function showQuestion(index) {
   const nextButton = document.querySelector("#next-question");
   const isLastQuestion = index === questions.length - 1;
   nextButton.disabled = true;
-  nextButton.textContent = "Next question";
+  nextButton.textContent = isLastQuestion ? "See results" : "Next question";
 
   // Replace the previous click handler so each click advances only once.
   nextButton.onclick = function () {
-    if (questions[index].chosen === null || isLastQuestion) return;
+    if (questions[index].chosen === null) return;
+    if (isLastQuestion) {
+      window.location.replace("#results");
+      return;
+    }
     showQuestion(index + 1);
     document.querySelector("#question-count").focus();
   };
@@ -462,8 +482,7 @@ function showQuestion(index) {
       // Only the first answer counts, even on a rapid double click.
       const question = questions[index];
       if (question.chosen !== null) return;
-      nextButton.disabled = isLastQuestion;
-      if (isLastQuestion) nextButton.textContent = "Quiz complete";
+      nextButton.disabled = false;
       question.chosen = choice[answerKey];
       const correct = card[answerKey];
       if (question.chosen === correct) score++;
