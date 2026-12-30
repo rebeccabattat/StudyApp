@@ -617,6 +617,16 @@ function getMissedQuestions() {
   return questions.filter(question => question.chosen !== question.card[question.answerKey]);
 }
 
+// Give each miss a fresh answer slot while keeping the original question.
+function buildRetryQuestions() {
+  return getMissedQuestions().map(question => ({
+    card: question.card,
+    answerKey: question.answerKey,
+    prompt: question.prompt,
+    chosen: null
+  }));
+}
+
 function showMisses() {
   const list = document.querySelector("#review ol");
   list.replaceChildren();

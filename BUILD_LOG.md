@@ -368,3 +368,13 @@ The creator reported about 1 additional hour since the Stage 3 time update. That
 - **Challenge** — Used the dedicated editing tool, but cannot guarantee that the chat interface displays its hover diff. Provided the code diff directly as well.
 - **Checks** — JavaScript syntax and whitespace checks passed. Tested mixed answers, all correct, an empty list and preservation of the original list. No browser walkthrough for this refactor.
 - **Time** — About 2 minutes of assistant work, excluded from the creator's reported 3 hours 30 minutes.
+
+### 44. Stage 9B — Prepare fresh retry questions
+
+- **Change** — Added `buildRetryQuestions()` on the existing `stage-9-review` branch. It copies the missed questions, preserves their cards, prompts and answer directions, and clears each copy's chosen answer. The retry button will be connected in the next step.
+- **Learning** — `.map()` makes a new list. Explicit object properties make a separate question object for each retry, so answering it leaves the completed round's answer intact. Card data is shared and only read.
+- **Prompt that worked** — Do 9B, explain the changes and keep the same branch.
+- **Discovery** — A retry can preserve the exact question without changing its original answer record.
+- **Concern** — Browser navigation and separate retry scores still need implementation before enabling retries in the interface.
+- **Checks** — JavaScript syntax and whitespace checks passed. Checked multiple, single and zero misses, preserved prompts and directions, and independent answer records. No browser walkthrough because the helper is not connected to the interface yet.
+- **Time** — About 2 minutes of assistant work, excluded from the creator's reported 3 hours 30 minutes.
