@@ -378,3 +378,13 @@ The creator reported about 1 additional hour since the Stage 3 time update. That
 - **Concern** — Browser navigation and separate retry scores still need implementation before enabling retries in the interface.
 - **Checks** — JavaScript syntax and whitespace checks passed. Checked multiple, single and zero misses, preserved prompts and directions, and independent answer records. No browser walkthrough because the helper is not connected to the interface yet.
 - **Time** — About 2 minutes of assistant work, excluded from the creator's reported 3 hours 30 minutes.
+
+### 45. Stage 9C — Connect missed-question retries
+
+- **Change** — Added the review screen's retry link and connected it to `startRetry()` on the same `stage-9-review` branch. Retry rounds use fresh question copies, shuffle their order and reset the running score. Results are labeled as retry results.
+- **Learning** — An `isRetry` boolean controls saving and celebration. `quizPool = deck.slice()` preserves the original full answer pool for every retry. The retry route requires a completed round with misses and entry from Review.
+- **Prompt that worked** — Do 9C, explain the changes and keep the same branch.
+- **Discovery** — The existing quiz screen can handle multiple practice rounds with the same question-rendering code.
+- **Concern** — This step includes score protection and result labels so the newly enabled button provides a complete practice round. Broader navigation, interrupted-round and keyboard checks remain for subsequent polish.
+- **Checks** — Syntax and whitespace checks passed. Chromium completed an 8/10 quiz, a 1/2 retry and a successful single-miss retry. Verified original prompts and directions, four answer choices even for one miss, separate result labels, no retry confetti, unchanged stored full-quiz score and 8/10 after reload. No page errors.
+- **Time** — About 4 minutes of assistant work, excluded from the creator's reported 3 hours 30 minutes.

@@ -10,6 +10,11 @@ let currentHash = "#home";
 function showScreen() {
   // "#quiz" becomes "quiz". Only accept IDs belonging to our screens.
   let destination = window.location.hash.slice(1);
+  const retryRequested = destination === "retry";
+  if (retryRequested) {
+    destination = currentScreen === "review" && quizComplete() && getMissedQuestions().length > 0
+      ? "quiz" : "home";
+  }
   const set = studySets.find(item => destination === "edit-" + item.id);
   if (set) destination = "editor";
   if (destination === "cards" && cardsButton.disabled) destination = "home";
@@ -48,7 +53,10 @@ function showScreen() {
   }
   currentScreen = destination;
   if (currentScreen === "cards") startFlashcards();
-  if (currentScreen === "quiz") startQuiz();
+  if (currentScreen === "quiz") {
+    if (retryRequested) startRetry();
+    else startQuiz();
+  }
   if (currentScreen === "results") showResults();
   if (currentScreen === "review") showMisses();
   for (const screen of screens) {
@@ -420,6 +428,8 @@ nextCard.addEventListener("click", function () {
 // 10. Each selected pair becomes one question. Randomly assign the extra
 // question when the deck size is odd, then mix the directions.
 const questions = [];
+let quizPool = [];
+let isRetry = false;
 const scoreDisplay = document.querySelector("#running-score");
 let score = 0;
 
@@ -429,6 +439,9 @@ function quizComplete() {
 
 function startQuiz() {
   buildDeck();
+  quizPool = deck.slice();
+  isRetry = false;
+  document.querySelector("#quiz-title").textContent = "Quiz";
   questions.length = 0;
   score = 0;
   celebrated = false;
@@ -470,8 +483,8 @@ function showQuestion(index) {
   questions[index].prompt = legend.textContent;
 
   // Prefer alternatives from the same study set. Use other sets to fill gaps.
-  const sameSet = deck.filter(item => item !== card && item.setId === card.setId);
-  const otherSets = deck.filter(item => item.setId !== card.setId);
+  const sameSet = quizPool.filter(item => item !== card && item.setId === card.setId);
+  const otherSets = quizPool.filter(item => item.setId !== card.setId);
   const choices = [card, ...sameSet, ...otherSets].slice(0, 4);
   shuffle(choices);
 
@@ -492,7 +505,7 @@ function showQuestion(index) {
       question.chosen = choice[answerKey];
       const correct = card[answerKey];
       if (question.chosen === correct) score++;
-      if (isLastQuestion) saveLastScore();
+      if (isLastQuestion && !isRetry) saveLastScore();
       scoreDisplay.textContent = `${score} of ${index + 1} correct`;
 
       for (const option of answers.querySelectorAll("button")) {
@@ -559,13 +572,14 @@ function saveLastScore() {
 let celebrated = false;
 
 function showResults() {
+  document.querySelector("#results-title").textContent = isRetry ? "Retry results" : "Results";
   const total = questions.length;
   const missed = total - score;
   const perfect = missed === 0;
   const percent = Math.round(score / total * 100);
   document.querySelector("#accuracy").textContent = !perfect && percent === 100 ? ">99%" : percent + "%";
   document.querySelector("#final-score").textContent = `${score}/${total}`;
-  document.querySelector("#result-heading").textContent = perfect ? "Perfect score!" : score === 0 ? "Round complete" : "Nice work!";
+  document.querySelector("#result-heading").textContent = isRetry ? "Practice complete" : perfect ? "Perfect score!" : score === 0 ? "Round complete" : "Nice work!";
   const tip = document.querySelector("#practice-tip");
   const action = document.querySelector("#result-action");
   action.hidden = perfect && quizButton.disabled;
@@ -573,7 +587,7 @@ function showResults() {
     tip.textContent = "You got every question right.";
     action.textContent = "Start another quiz";
     action.href = "#quiz";
-    if (!celebrated) celebrate();
+    if (!isRetry && !celebrated) celebrate();
     celebrated = true;
   } else {
     tip.textContent = score === 0
@@ -625,6 +639,18 @@ function buildRetryQuestions() {
     prompt: question.prompt,
     chosen: null
   }));
+}
+
+function startRetry() {
+  const retryQuestions = buildRetryQuestions();
+  questions.length = 0;
+  questions.push(...retryQuestions);
+  shuffle(questions);
+  isRetry = true;
+  score = 0;
+  scoreDisplay.textContent = "0 points";
+  document.querySelector("#quiz-title").textContent = "Retry missed questions";
+  showQuestion(0);
 }
 
 function showMisses() {
