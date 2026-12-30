@@ -354,3 +354,17 @@ Choose the first audience and a sample set of notes to walk through a round.
 - **Concern** — Rounding could make 200/201 look perfect. The display uses >99% in that case and checks exact counts for celebration.
 - **Verified in Chromium** — 0/10, 8/10 with 5/6 and 3/4 topic bars, 9/10, 10/10, actual missed question counts, reduced motion, revisiting Results, reload, failed writes, damaged score data and a simulated 200/201 result.
 - **Next** — Stage 9 adds missed-question retries with separate scores.
+
+### 42. Personal time through Stage 8
+
+The creator reported about 1 additional hour since the Stage 3 time update. That brings personal time to about **3 hours 30 minutes**, including 1.5 hours of planning and 2 hours of coding and review. Assistant estimates are excluded.
+
+### 43. Stage 9A — Reuse the missed-question filter
+
+- **Change** — Added `getMissedQuestions()` and used it in `showMisses()`. Review keeps its existing behavior. Retry controls come in a later step.
+- **Learning** — `.filter()` returns a new array of questions whose chosen answer differs from the correct answer. It preserves the original list and question objects.
+- **Prompt that worked** — Take only the first step of Stage 9 and explain each change.
+- **Discovery** — One shared filter can supply both review and retry rounds.
+- **Challenge** — Used the dedicated editing tool, but cannot guarantee that the chat interface displays its hover diff. Provided the code diff directly as well.
+- **Checks** — JavaScript syntax and whitespace checks passed. Tested mixed answers, all correct, an empty list and preservation of the original list. No browser walkthrough for this refactor.
+- **Time** — About 2 minutes of assistant work, excluded from the creator's reported 3 hours 30 minutes.

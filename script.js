@@ -612,12 +612,16 @@ function showTopicScores() {
   }
 }
 
+// Reuse this list for the review screen and, later, retry rounds.
+function getMissedQuestions() {
+  return questions.filter(question => question.chosen !== question.card[question.answerKey]);
+}
+
 function showMisses() {
   const list = document.querySelector("#review ol");
   list.replaceChildren();
-  for (const question of questions) {
+  for (const question of getMissedQuestions()) {
     const correct = question.card[question.answerKey];
-    if (question.chosen === correct) continue;
     const item = document.querySelector("#miss-template").content.cloneNode(true);
     item.querySelector("h3").textContent = question.card.topic;
     item.querySelector("p").textContent = question.prompt;
