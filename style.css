@@ -140,11 +140,10 @@ button:disabled {
 }
 #welcome p:last-child, #format-help, dt { color: var(--muted); font-size: 0.95rem; }
 
-/* The label fills the row except for the separate edit and delete controls. */
+/* Shared field and input styles. */
 fieldset { min-width: 0; border: none; padding: 0; margin: 0; }
 legend { padding: 0; max-width: 100%; }
-#library h3 { display: inline-block; margin-right: 1rem; }
-#library fieldset { margin-top: 1rem; }
+#library fieldset { margin-top: 0; }
 #library fieldset p, #quiz fieldset p {
   display: flex;
   align-items: center;
@@ -153,8 +152,6 @@ legend { padding: 0; max-width: 100%; }
   padding-block: 0.5rem;
 }
 #library label {
-  flex: 1 1 15rem;
-  padding-block: 0.75rem;
   cursor: pointer;
 }
 input[type="checkbox"] {
@@ -163,7 +160,6 @@ input[type="checkbox"] {
   vertical-align: middle;
   margin-right: 0.5rem;
 }
-#library label:has(:checked) { color: var(--teal); }
 label { font-weight: 600; }
 input[type="text"], textarea {
   width: 100%;
@@ -197,7 +193,6 @@ summary strong { font-size: 2.5rem; line-height: 1.2; }
 details[open] p { font-size: 1.3rem; color: var(--teal); }
 
 /* 6. Keep the words and symbols visible alongside the feedback colors. */
-#notes-form { box-shadow: 9px 10px #ecddf5, var(--shadow); }
 #quiz fieldset { margin-top: 2rem; box-shadow: 9px 10px #f9dce8, var(--shadow); }
 #quiz legend {
   /* Floating the legend places it inside the fieldset's padded surface. */
@@ -270,12 +265,11 @@ dd:last-child { color: var(--teal); }
 #preview li { padding-block: 0.3rem; }
 #preview strong { color: var(--purple); }
 
-/* My notes follows the approved card mockup. Other screens keep their layout. */
+/* My notes tiles, per-set scores and study action bar. */
 #home { position: relative; }
 #home-title { font-size: clamp(2rem, 4vw, 3.2rem); margin-bottom: 0.5rem; }
 #library { border: none; background: transparent; padding: 0; box-shadow: none; }
 #library .add-notes { position: absolute; right: 0; top: 0; }
-#library fieldset { margin-top: 0; }
 #library legend { color: var(--muted); padding-right: 11rem; margin-bottom: 2rem; }
 #set-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; }
 .study-set {
@@ -286,7 +280,6 @@ dd:last-child { color: var(--teal); }
 .study-set:nth-child(3n + 2) { box-shadow: 9px 10px #f9dce8, var(--shadow); }
 .study-set:nth-child(3n) { box-shadow: 9px 10px #fceccd, var(--shadow); }
 #library .study-set label { display: block; padding: 0; }
-#library .study-set label:has(:checked) { color: var(--ink); }
 .study-set input { width: 1.5rem; height: 1.5rem; }
 .set-title { display: block; font-size: 1.65rem; line-height: 1.2; margin-top: 2rem; }
 .set-count { display: block; color: var(--muted); font-size: 1rem; font-weight: 400; margin-top: 0.4rem; }
@@ -306,7 +299,7 @@ dd:last-child { color: var(--teal); }
 .score-caption { grid-column: 1 / -1; color: var(--muted); font-size: 0.9rem; font-weight: 400; }
 .study-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-top: 2.5rem; padding: 1rem; background: white; border: 1px solid #e0dadd; border-radius: 16px; box-shadow: 6px 7px #f9dce8; }
 #selection-summary { flex: 1 1 16rem; font-weight: 600; margin: 0; }
-.score-help { margin-top: 1.5rem; font-size: 0.9rem; }
+.score-help { color: var(--muted); margin-top: 1.5rem; font-size: 0.9rem; }
 @media (max-width: 65rem) {
   #set-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -315,7 +308,7 @@ dd:last-child { color: var(--teal); }
   #library .add-notes { position: static; margin: 0.5rem 0 1rem; }
   #library legend { padding-right: 0; }
 }
-.set-score small, .score-help { color: var(--muted); }
+.set-score small { color: var(--muted); }
 #score-warning { color: var(--rose); }
 #topic-scores p { grid-template-columns: minmax(0, 1fr) 2fr auto; }
 @media (max-width: 40rem) {

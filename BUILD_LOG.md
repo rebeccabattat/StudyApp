@@ -463,6 +463,16 @@ The creator reported another 20 minutes of personal work. Recorded personal time
 - **Checks** — Refreshed the shared desktop preview and visually confirmed the cards and action bar sit clear of the rings. Whitespace check passed.
 - **Time** — About 1 minute of assistant work, excluded from the creator's reported 3 hours 50 minutes. Saved locally without pushing.
 
+### 58. Clean up CSS without changing appearance
+
+- **Request** — Remove redundant styling, explain the outdated mockup comment and keep the design pull request unmerged.
+- **Change** — Removed the duplicate notes-form shadow, the obsolete library heading rule, the overridden library fieldset margin and label padding, an ineffective label flex setting, and mutually overriding selected-label colors. Kept the final helper-text color with its own rule. Replaced the stale comment with “My notes tiles, per-set scores and study action bar”.
+- **Learning** — Shared rules already provide some styles. Earlier declarations overridden by later rules can be removed after verifying the final appearance.
+- **Concern** — The first comparison caught a helper-text color change; restored the original color before completing the cleanup. Fixed random quiz content in the comparison fixture so screenshots compare the same questions.
+- **Checks** — All 12 screenshots matched exactly before and after cleanup: six screens at 1280px and 640px. Whitespace check passed.
+- **Pull request** — Left the existing pull request untouched. It can stay open for revisions or be closed without merging if the creator wants to abandon it.
+- **Time** — About 4 minutes of assistant work, excluded from the creator's reported 3 hours 50 minutes. Saved locally without pushing.
+
 ### 54. Remove the quiz scoring notice
 
 - **Request and change** — Removed “The quiz includes all selected terms. Each correct answer earns one point.” from the page notice in index.html.
