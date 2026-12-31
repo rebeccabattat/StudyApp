@@ -36,7 +36,6 @@
     <!-- 1. Welcome and the sample library share one screen. -->
     <section id="home" aria-labelledby="home-title">
       <h2 id="home-title">My notes</h2>
-      <p id="last-score" hidden></p>
       <div id="welcome">
         <h3>Ready to start studying?</h3>
         <p>Turn your notes into flashcards and practice quizzes.</p>
@@ -51,14 +50,16 @@
           <legend>Select one or more sets to study</legend>
           <div id="set-list"></div>
           <template id="set-row">
-            <p>
+            <div class="study-set">
               <label><input type="checkbox" name="sets"> <span></span></label>
               <a class="secondary">Edit</a>
               <button type="button">Delete</button>
-            </p>
+              <p class="set-score">Last quiz <strong>No quiz yet</strong> <small>Finish a quiz to see your score.</small></p>
+            </div>
           </template>
         </fieldset>
         <p id="selection-summary" role="status"></p>
+        <p class="score-help">Each set shows its latest full quiz result. Practice retries don’t change these scores.</p>
         <button type="button" id="open-cards">Study flashcards</button>
         <button type="button" id="open-quiz">Start quiz</button>
       </div>
