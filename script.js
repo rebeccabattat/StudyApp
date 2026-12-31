@@ -103,6 +103,7 @@ function loadSets() {
     if (ids.size !== saved.length) throw new Error("Repeated set IDs");
 
     for (const set of saved) {
+      set.course = typeof set.course === "string" ? set.course.trim() : "";
       if (!validQuizScore(set.lastQuiz)) delete set.lastQuiz;
       set.selected = false;
       studySets.push(set);
@@ -120,6 +121,7 @@ function saveSets() {
   const records = studySets.map(set => ({
     id: set.id,
     title: set.title,
+    course: set.course,
     pairs: set.pairs,
     lastQuiz: set.lastQuiz
   }));
@@ -134,8 +136,8 @@ function saveSets() {
   }
 }
 
-function addSet(title, pairs) {
-  studySets.push({ id: nextId, title, pairs, selected: true });
+function addSet(title, pairs, course = "") {
+  studySets.push({ id: nextId, title, course, pairs, selected: true });
   nextId++;
 }
 
@@ -191,6 +193,7 @@ function parseNotes(text) {
 
 // 5. Both editor modes use the same fields. Keep the original until Save.
 const titleInput = document.querySelector("#set-name");
+const courseInput = document.querySelector("#set-course");
 const notesInput = document.querySelector("#notes");
 const saveButton = form.querySelector("button");
 const preview = document.querySelector("#preview");
@@ -202,6 +205,7 @@ function openEditor(set) {
   document.querySelector("#editor-title").textContent = set ? "Edit notes" : "Add notes";
   saveButton.textContent = set ? "Save changes" : "Save study set";
   titleInput.defaultValue = set ? set.title : "";
+  courseInput.defaultValue = set ? set.course : "";
   notesInput.defaultValue = set ? set.pairs.map(pair => pair.term + ": " + pair.definition).join("\n") : "";
   form.reset();
   updatePreview();
@@ -209,6 +213,7 @@ function openEditor(set) {
 
 function hasDraft() {
   return currentScreen === "editor" && (titleInput.value !== titleInput.defaultValue ||
+    courseInput.value !== courseInput.defaultValue ||
     notesInput.value !== notesInput.defaultValue);
 }
 
@@ -238,11 +243,13 @@ form.addEventListener("submit", function (event) {
   if (saveButton.disabled) return;
 
   const title = titleInput.value.trim();
+  const course = courseInput.value.trim();
   if (editingSet) {
     editingSet.title = title;
+    editingSet.course = course;
     editingSet.pairs = pairs;
   } else {
-    addSet(title, pairs);
+    addSet(title, pairs, course);
   }
   form.reset();
   saveSets();
@@ -272,6 +279,9 @@ function renderLibrary() {
     const edit = row.querySelector("a");
     const remove = row.querySelector("button");
     const count = set.pairs.length;
+    const courseBadge = row.querySelector(".course-badge");
+    courseBadge.textContent = set.course;
+    courseBadge.hidden = !set.course;
     row.querySelector(".set-title").textContent = set.title;
     row.querySelector(".set-count").textContent = count + (count === 1 ? " term" : " terms");
     const lastQuiz = row.querySelector(".set-score");

@@ -7,7 +7,7 @@ A personal project for anyone who studies, especially high school students. The 
 ## First release
 
 1. **Home dashboard** — Select saved sets or add notes. Give each row Edit and Delete actions. Confirm deletion by naming the set and offering Cancel. Refresh selection totals after changes.
-2. **Create or edit study set** — Title the set, paste notes and preview the generated material. Edit opens the same form with the saved title and notes. Save changes updates the original set. Cancel leaves it unchanged.
+2. **Create or edit study set** — Title the set, optionally enter its course, paste notes and preview the generated material. Edit opens the same form with the saved title, course and notes. My notes displays the course above the tile title, highlighted with the tile's paper-shadow color. Sets without a course show no badge. Save changes updates the original set. Cancel leaves it unchanged.
 3. **Flashcards** — Show the term first and flip to the definition. No self-ratings or mastery tracking.
 4. **Quiz arena** — Jump straight into an untimed multiple-choice round or practice with cards first. Show progress and score. Lock each answer immediately, label the original choice and correct answer separately, and wait for Next.
 5. **Results** — Show accuracy and which answers need practice. Show “Nice work!” only when more than half the answers were correct, with “Perfect score!” for a perfect full quiz. At half or less, show “Round complete”. The trophy appears only above half, including on retry results, which keep the “Practice complete” heading. Use exact counts for the threshold.
@@ -18,6 +18,8 @@ No competition or speed bonuses. Scoring gives one point per correct answer. For
 ## Study flow and design
 
 Option 6 uses layered paper edges, a mint dot grid and a progress meter. Let cards expand for longer notes. Use smaller headings, plain sans-serif type and no decorative underlines or card images. Teal marks actions and correct answers, purple labels sets and rose marks mistakes. Every full quiz uses all selected terms. Only a retry is limited to misses.
+
+Use the approved mockup's type hierarchy throughout all six screens: consistent responsive page headings, two-rem panel titles, prominent score percentages, readable body and helper text, and consistent panel and control spacing. Keep the existing sans-serif font family, background, rings, colors and screen structure.
 
 ## Round rules
 
