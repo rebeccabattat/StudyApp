@@ -41,12 +41,14 @@
         <h3>Ready to start studying?</h3>
         <p>Turn your notes into flashcards and practice quizzes.</p>
         <a class="primary" href="#editor">Add your first notes</a>
+        <a class="secondary" href="#generate">Generate from notes</a>
         <button class="secondary" id="sample" type="button">Try a sample set</button>
       </div>
 
       <div id="library" hidden>
         <h3>Study sets</h3>
         <a class="primary" href="#editor">Add notes</a>
+        <a class="secondary" href="#generate">Generate from notes</a>
         <fieldset>
           <legend>Select one or more sets to study</legend>
           <div id="set-list"></div>
@@ -64,6 +66,31 @@
       </div>
     </section>
 
+    <section hidden id="generate" aria-labelledby="generate-title">
+      <h2 id="generate-title">Generate from notes</h2>
+      <p>Paste your notes, then build your AI prompt. Copy the prompt into your chosen AI tool. Importing will be added next.</p>
+      <p>
+        <label for="generate-name">Study set name</label>
+        <input id="generate-name" type="text" placeholder="Python variables">
+      </p>
+      <p>
+        <label for="generate-course">Course</label>
+        <input id="generate-course" type="text" required placeholder="Introduction to Computer Science">
+      </p>
+      <label for="generate-notes">Source notes</label>
+      <p id="generate-help">Paste your notes in any format. You do not need term–definition pairs. This draft is not saved and will be lost on refresh.</p>
+      <textarea id="generate-notes" rows="8" cols="42" aria-describedby="generate-help"
+        placeholder="Paste your notes here"></textarea>
+      <p><button id="build-prompt" type="button">Build AI prompt</button></p>
+      <div id="prompt-preview" hidden>
+        <label for="ai-prompt">Your AI prompt</label>
+        <textarea id="ai-prompt" rows="12" cols="42" readonly></textarea>
+        <p><button id="copy-prompt" type="button">Copy AI prompt</button></p>
+        <p id="copy-status" role="status"></p>
+      </div>
+      <p><a href="#home">Back to my notes</a></p>
+    </section>
+
     <!-- 2. Add and Edit share this form. Each label points to a field's id. -->
     <section hidden id="editor" aria-labelledby="editor-title">
       <h2 id="editor-title">Add notes</h2>
@@ -71,6 +98,10 @@
         <p>
           <label for="set-name">Study set name</label>
           <input id="set-name" type="text" placeholder="Genetics" required>
+        </p>
+        <p>
+          <label for="set-course">Course</label>
+          <input id="set-course" type="text" required placeholder="Biology">
         </p>
         <label for="notes">Notes</label>
         <p id="format-help">Enter one term per line. Separate it from its definition with a colon.</p>
