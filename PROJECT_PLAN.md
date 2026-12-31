@@ -10,7 +10,7 @@ A personal project for anyone who studies, especially high school students. The 
 2. **Create or edit study set** — Title the set, paste notes and preview the generated material. Edit opens the same form with the saved title and notes. Save changes updates the original set. Cancel leaves it unchanged.
 3. **Flashcards** — Show the term first and flip to the definition. No self-ratings or mastery tracking.
 4. **Quiz arena** — Jump straight into an untimed multiple-choice round or practice with cards first. Show progress and score. Lock each answer immediately, label the original choice and correct answer separately, and wait for Next.
-5. **Results** — Show accuracy and which answers need practice. Place a small gold trophy beside “Nice work!” as shown in the [updated results mockup](RESULTS_TROPHY.png).
+5. **Results** — Show accuracy and which answers need practice. Show “Nice work!” only when more than half the answers were correct, with “Perfect score!” for a perfect full quiz. At half or less, show “Round complete”. The trophy appears only above half, including on retry results, which keep the “Practice complete” heading. Use exact counts for the threshold.
 6. **Review your misses** — For each miss, keep the set title, original prompt, chosen answer and correct answer for the round. Show both answers side by side. Retry only missed questions or replay the full set. If every answer was correct, celebrate and offer another round.
 
 No competition or speed bonuses. Scoring gives one point per correct answer. For example, getting four of five right shows 4/5 (80%) and offers one question to retry. Keep the retry result separate.

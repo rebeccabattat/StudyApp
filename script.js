@@ -572,10 +572,12 @@ function showResults() {
   const total = questions.length;
   const missed = total - score;
   const perfect = missed === 0;
+  const moreThanHalf = score > total / 2;
   const percent = Math.round(score / total * 100);
   document.querySelector("#accuracy").textContent = !perfect && percent === 100 ? ">99%" : percent + "%";
   document.querySelector("#final-score").textContent = `${score}/${total}`;
-  document.querySelector("#result-heading").textContent = isRetry ? "Practice complete" : perfect ? "Perfect score!" : score === 0 ? "Round complete" : "Nice work!";
+  document.querySelector("#result-heading").textContent = isRetry ? "Practice complete" : perfect ? "Perfect score!" : moreThanHalf ? "Nice work!" : "Round complete";
+  document.querySelector("#result-trophy").hidden = !moreThanHalf;
   const tip = document.querySelector("#practice-tip");
   const action = document.querySelector("#result-action");
   action.hidden = perfect && quizButton.disabled;
