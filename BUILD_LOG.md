@@ -538,3 +538,386 @@ The creator reported another 20 minutes of personal work. Recorded personal time
 - **Learning** — Clipping a small, absolutely positioned element hides it visually without removing it from the accessibility tree. `display: none` or the `hidden` attribute would also remove the announcement from assistive technology.
 - **Checks** — Chromium verified both answer outcomes, clipped styling, feedback text in the accessibility tree, visible answer labels and clearing the announcement on Next. Whitespace check passed. Actual spoken output was not tested with a screen reader.
 - **Time** — About 2 minutes of assistant work, excluded from the creator's reported 3 hours 50 minutes. Saved locally on design-updates-css-cleanup without pushing.
+
+## 42 · Next-version planning — pasted notes and external AI
+
+- **Time** — Approximately 30 minutes of planning, reported by the user. Assistant work was not separately timed.
+- **Log updated (ET)** — 2026-12-30 11:03 PM EST. This is the update timestamp; the planning session start and end were not recorded. Use Eastern Time timestamps (EST or EDT as applicable) for future entries.
+- **Prompts that worked** — “Don't do it yet, need to plan” established planning before implementation. “no cost to me or students, text based pdf, test understanding” clarified the constraints. Asking about copying a prompt into an AI tool led to the selected approach. “Should the next version have them paste notes in rather than pdf” simplified the first milestone.
+- **What did not work** — The initial response moved toward implementation before planning was agreed. No app code changed; a feature branch was created. The first explanation of three generation options needed simpler examples and clarification of what a browser model download means. No generation prompt has been tested yet, so its quality is still unknown.
+- **Decision** — Start with pasted notes, copy a prepared prompt into the student's chosen AI tool, paste its response back, then validate, review, edit and save. Add one text-based PDF later through the same notes field. Generate quantities based on distinct concepts, with optional ceilings up to 40 flashcards and 40 multiple-choice questions; never force those totals.
+- **Wow / discovery moment** — The copy-and-paste workflow makes AI-assisted study sets possible without integrating a paid API or downloading a large browser model. This was a useful planning discovery; no personal emotional reaction was reported.
+- **Stuck / worried moments** — Choosing between rules, browser models and hosted AI was unclear at first. Free AI tools still have their own limits. Large responses may be truncated, and forcing 40 of each item could produce repetition. Review is needed because valid formatting does not guarantee accurate content. Students share notes with their chosen provider when they paste the prompt there.
+- **Verified** — PROJECT_PLAN.md now records the agreed flow, quantity limits, editable previews, validation, staged implementation and PDF deferral. Documentation diff passed whitespace checks. No app code or generation behavior was implemented or tested.
+- **Next** — Continue planning as requested. During future work, keep logging time, successful and unsuccessful prompts, discoveries / wow moments, and stuck or worried moments. Attribute personal feelings only when reported.
+
+## 43 · Planning decisions — combined quizzes
+
+- **Timestamp (ET)** — 2026-12-30 11:08 PM EST.
+- **Time** — About two minutes of assistant documentation work, estimated. Additional personal planning time unreported; the earlier approximately 30 minutes remains recorded separately.
+- **Prompt that worked** — “Let's go with your recommendations. except should be able to study existing quizzes with imported understanding quizzes.” Approved the remaining recommendations and clarified combined study.
+- **Decision** — Plan batches of up to 20 flashcards and 10 understanding questions, with note-based quantities and set limits of 40 each. Add editable review, draft preservation, repair prompts, long-note warnings and manual prompt testing. Combine legacy questions and imported understanding questions in one shuffled round with shared scoring and missed-question review.
+- **Prompts that did not work** — No generation prompt tested in this step.
+- **Wow / discovery** — Existing and imported questions can share the study flow while retaining their respective answer choices. No personal reaction reported.
+- **Stuck / worried** — Mixing question types needs explicit rules to avoid double-counting imported flashcards and to preserve legacy distractor requirements. Recorded these rules in the plan.
+- **Verified** — Documentation-only update; reviewed the diff and checked whitespace. No app code changed.
+
+## 44 · Two-hour milestone planning
+
+- **Timestamp (ET)** — 2026-12-30 11:16 PM EST.
+- **Time** — About two minutes of assistant documentation work, estimated. User reported the MVP took approximately 5.5 hours; the new milestone targets two hours, not a guaranteed completion time. Additional personal planning time unreported.
+- **Prompt that worked** — “Okay, let's go with the two-hour version. Update the plan with bite-sized stages and update the build log.” Made the reduced scope explicit.
+- **Decision** — Five budgeted stages: prompt / format (20 min), notes / copying (20), import / read-only preview (30), save / combined study (30), walkthrough / fixes (20). Each has lettered substages and a checkpoint. Keep note-based quantities capped at 20 cards and 10 questions per initial batch.
+- **Deferred** — Individual item editing, adding batches toward 40 of each, quantity controls, automatic repair prompts, broader draft recovery and PDF upload. Correct raw responses before saving in the first version.
+- **Prompts that did not work** — No generation prompt tested during this documentation step.
+- **Wow / discovery** — Reusing the MVP's study flow makes a smaller milestone plausible. No personal reaction reported.
+- **Stuck / worried** — Import validation and combining question types may exceed the time budget. Preserve essential checks and existing behavior; assess progress rather than promising a deadline.
+- **Verified** — Documentation only; reviewed changes and checked whitespace. No app code changed.
+
+## 45 · Stage 1A — AI response format
+
+- **Timestamp (ET)** — 2026-12-30 11:19 PM EST.
+- **Time** — About two minutes of assistant work, estimated. Personal time unreported.
+- **Prompt that worked** — “1A” kept this step focused on the response format.
+- **Defined** — Version 1 JSON with flashcards (term / definition) and questions (prompt, four choices, zero-based correct answer, explanation and source quote). Set title and IDs remain app-owned. Allow empty lists individually, but require at least one item overall; cap cards at 20 and questions at 10.
+- **Prompts that did not work** — None tested; generation prompt writing and AI trials remain 1B / 1C.
+- **Wow / discovery** — Matching flashcard fields to existing pairs should simplify reuse. No personal reaction reported.
+- **Stuck / worried** — Choice shuffling must keep the correct answer attached. A structurally valid response can still contain unsupported claims, so review remains necessary.
+- **Verified** — Example JSON serialized and parsed successfully; required fields and bounds reviewed; documentation whitespace check passed. No app code changed and no external AI generation tested.
+- **Next** — 1B: write the generation prompt using this format.
+
+## 46 · Stage 1B — Generation prompt draft
+
+- **Timestamp (ET)** — 2026-12-30 11:22 PM EST.
+- **Time** — About two minutes of assistant work, estimated. Personal time unreported.
+- **Prompt that worked** — “1B” focused this step on writing the prompt against the agreed format.
+- **Defined** — Draft prompt requests note-based quantities up to 20 cards / 10 understanding questions, four plausible choices, a zero-based answer reference, explanation and verbatim supporting quote. Includes source-only instructions, JSON formatting rules and fewer complete items when space is limited.
+- **Prompts that did not work** — No external AI trial yet; effectiveness remains unverified until 1C.
+- **Wow / discovery** — Explicitly allowing fewer items helps avoid forcing weak questions from short notes. No personal reaction reported.
+- **Stuck / worried** — Some notes cannot support four useful choices or any useful items. Prompt permits omission or empty lists; saving still requires at least one valid item. Source instructions and self-checks cannot guarantee accuracy or valid output.
+- **Verified** — Reviewed field names and limits against 1A; documentation whitespace check passed. No app code changed.
+- **Next** — 1C: try short and longer notes and inspect actual responses.
+
+## 47 · Import safety planning
+
+- **Timestamp (ET)** — 2026-12-30 11:30 PM EST.
+- **Time** — About one minute of assistant work, estimated; personal time unreported.
+- **Prompt that worked** — “Add these safety checks to the plan” made importer protections explicit.
+- **Decision** — Validate untrusted responses, render plain text, limit sizes, copy allowed fields only, require review and check source quotes against notes. Include adversarial cases in verification.
+- **Prompts that did not work** — No AI trial in this step.
+- **Wow / discovery** — The importer provides enforceable protections beyond prompt wording. No personal reaction reported.
+- **Stuck / worried** — Matching quotes and valid JSON do not establish answer accuracy. Safety work may extend the target time.
+- **Verified** — Documentation only; whitespace checked. No app code changed.
+- **Next** — 1C: test the generation prompt with short and longer notes.
+
+## 48 · Stage 1C — First response review and prompt revision
+
+- **Timestamp (ET)** — 2026-12-30 11:42 PM EST.
+- **Time** — About one minute for this documentation update, estimated; prior response review was not timed. Personal time unreported.
+- **Prompt that worked** — “Update the prompt and make it easy for me to copy.”
+- **Observed** — User-provided output parsed as JSON with 16 cards and 8 questions. All eight supporting quotes matched the supplied notes after whitespace normalization.
+- **What did not work** — Generated questions repeated misleading source claims about a book on a table and walking on sand. Quote matching did not establish accuracy.
+- **Change** — Added an explicit instruction to omit passages conflicting with other statements in the notes.
+- **Wow / discovery** — Real output demonstrated both successful formatting and the limits of source-grounded generation. No personal reaction reported.
+- **Stuck / worried** — Prompt revision cannot guarantee error detection; revised generation and a short-notes trial remain untested.
+- **Verified** — Documentation whitespace check passed. No app code changed.
+
+## 49 · Prompt formatting revision
+
+- **Timestamp (ET)** — 2026-12-30 11:52 PM EST.
+- **Time** — About two minutes of assistant work, estimated; personal time unreported.
+- **Prompt that worked** — “Update the main prompt to prevent these formatting issues and make it easy for me to copy.”
+- **Observed failures** — History paste contained HTML entities and line-ending backslashes. Python output contained unescaped quotes and changed underscores to asterisks.
+- **Change / discovery** — Request one copyable JSON code block, explicit escaping, ordinary spaces and literal source characters.
+- **Concern** — These instructions reduce errors but cannot guarantee valid or accurate output; importer validation remains required.
+- **Verified** — Documentation whitespace checked. Revised prompt has not yet been tried externally. No app code changed.
+
+## 50 · Stage 2A — Notes entry screen
+
+- **Timestamp (ET)** — 2026-12-30 11:55 PM EST.
+- **Time** — About three minutes of assistant work, estimated; personal time unreported.
+- **Prompt that worked** — “2A” limited work to entry points and title / free-form notes fields.
+- **Changed** — Added Generate from notes links to welcome and library, plus a labeled screen using existing routing and styles. Draft stays in fields between visits but is lost on refresh; copying and saving are not implemented yet.
+- **Wow / discovery** — Existing hash navigation accepts the new screen without JavaScript changes.
+- **Stuck / worried** — Default Playwright browser was unavailable and file navigation was blocked. Used installed Chromium with intercepted local HTTP requests for verification.
+- **Verified** — Headless browser checked both entry points, free-form entry, navigation and retained draft. Whitespace checked.
+- **Next** — 2B: build and display the prompt.
+
+## 51 · Course field
+
+- **Timestamp (ET)** — 2026-12-30 11:59 PM EST.
+- **Time** — About one minute of assistant work, estimated; personal time unreported.
+- **Prompt that worked** — “It also needs a place to enter course.”
+- **Changed** — Added an optional labeled course input to Generate from notes. Planned course storage as app-owned metadata in 4A.
+- **Prompts that did not work** — None in this step.
+- **Wow / discovery** — Existing text-input styling applies to the course field.
+- **Stuck / worried** — Saving is not implemented yet; course currently lasts only in the page draft.
+- **Verified** — Checked label/input association and whitespace.
+
+## 52 · Required course and My notes organization
+
+- **Timestamp (ET)** — 2026-12-31 12:01 AM EST.
+- **Time** — About one minute of assistant work, estimated; personal time unreported.
+- **Prompt that worked** — “Make course required so it can organize sets on My notes.”
+- **Changed** — Required course label and HTML attribute; plan now requires course metadata, save-time validation and grouping on My notes in Stage 4.
+- **What did not work** — The earlier optional-field assumption did not meet the user's course organization requirement.
+- **Wow / discovery** — Course grouping can retain selection and mixed quizzes across courses.
+- **Stuck / worried** — Legacy sets lack courses; preserve them under Course not assigned until edited. Saving and grouping are still pending.
+- **Verified** — Required attribute and associated label checked; documentation whitespace checked.
+
+## 53 · Course saving and grouping
+
+- **Timestamp (ET)** — 2026-12-31 12:03 AM EST.
+- **Time** — About three minutes of assistant work, estimated; personal time unreported.
+- **Prompt that worked** — “implement” authorized the planned course organization.
+- **Changed** — Manual editor requires a trimmed course; course edits count as unsaved changes. Course persists with sets. My notes groups by normalized course names and preserves unassigned legacy sets. Imported saving remains pending.
+- **Prompts that did not work** — None in this step.
+- **Wow / discovery** — Grouping can reuse existing selection handlers without changing quiz logic.
+- **Stuck / worried** — Existing sets lack courses; loading remains backward compatible and editing requires assignment.
+- **Verified** — Headless Chromium passed legacy loading, blank-course rejection, editing, reload persistence, normalized grouping and combined selection. JavaScript syntax and whitespace checks passed.
+
+## 54 · Course label wording
+
+- **Timestamp (ET)** — 2026-12-31 12:04 AM EST.
+- **Time** — Under one minute of assistant work, estimated; personal time unreported.
+- **Prompt that worked** — Use just “Course” because the fields are required.
+- **Changed** — Simplified both course labels; required attributes and validation remain.
+- **Prompts that did not work / stuck moments** — None in this step.
+- **Wow / discovery** — No new discovery reported.
+- **Verified** — Both label replacements and whitespace checked.
+
+## 55 · Stage 2B — Build and display prompt
+
+- **Timestamp (ET)** — 2026-12-31 12:06 AM EST.
+- **Time** — About two minutes of assistant work, estimated; personal time unreported.
+- **Prompt that worked** — “2B” scoped this change to building and displaying the prompt.
+- **Changed** — Added Build AI prompt and a read-only preview. Uses the agreed instructions and appends notes literally. Editing notes clears the old preview to avoid stale output. Copying remains 2C; validation remains 2D.
+- **Prompts that did not work** — None in this step.
+- **Wow / discovery** — Assigning textarea.value preserves quotes, underscores and markup as plain text.
+- **Stuck / worried** — Generated responses still need validation; prompt instructions cannot guarantee correctness.
+- **Verified** — Headless Chromium checked literal notes, instruction content, stale-preview clearing and rebuilding. JavaScript syntax and whitespace checks passed.
+
+## 56 · Stage 2C — Copy prompt
+
+- **Timestamp (ET)** — 2026-12-31 12:07 AM EST.
+- **Time** — About two minutes of assistant work, estimated; personal time unreported.
+- **Prompt that worked** — “2C” focused on clipboard feedback and fallback.
+- **Changed** — Copy AI prompt writes the displayed text to the clipboard. Failure selects the prompt with manual-copy instructions. Editing or rebuilding clears feedback.
+- **Prompts that did not work** — None in this step.
+- **Wow / discovery** — A read-only textarea still supports selecting text for manual copying.
+- **Stuck / worried** — Clipboard permissions vary; do not claim success when access fails.
+- **Verified** — Headless Chromium with simulated clipboard success and rejection checked exact copied text, full fallback selection and feedback clearing. Syntax and whitespace checks passed.
+
+## Integration · Latest GitHub main and prompt features
+
+- **Timestamp (ET)** — 2026-12-31 12:14 AM EST.
+- **Time** — About four minutes of assistant work, estimated; personal time unreported.
+- **Prompt that worked** — Bring in latest GitHub while keeping prompt features and required courses.
+- **Changed** — Merged main 279918e into the feature branch. Retained latest typography, study-set cards, per-set scores and retry fixes alongside prompt generation / copying and required course grouping. Preserved both build-log histories.
+- **What did not work** — Merge conflicts overlapped course fields and logs; reconciled both. One browser check used a multi-element checkbox locator; corrected test scope.
+- **Wow / discovery** — Latest main already supplied course badges and persisted quiz scores, retained in the combined app.
+- **Stuck / worried** — Earlier work started from stale main; checked remote revision and preserved local work in a checkpoint commit before merging.
+- **Verified** — Browser checked prompt contents, blank-course rejection, course reload persistence, full combined sample quiz, results and per-set scores. Syntax and whitespace passed. No push or PR merge performed.
+
+## Notes workspace · Entry-method tabs
+
+- **Timestamp (ET)** — 2026-12-31 12:18 AM EST.
+- **Time** — About two minutes of assistant work, estimated; personal time unreported.
+- **Prompt that worked** — One Add notes action with Generate from AI as the second tab.
+- **Changed** — Removed separate home generation links; added styled navigation tabs to manual and AI screens. Switching methods retains drafts. Updated plan.
+- **Prompts that did not work** — None.
+- **Wow / discovery** — Existing routes support link-based tabs without new dependencies.
+- **Stuck / worried** — Manual editor initialization could reset drafts on switching; prevented that reset.
+- **Verified** — Browser checked single entry, both method links and draft preservation; syntax and whitespace passed.
+
+## Notes workspace · Matching titles and panels
+
+- **Timestamp (ET)** — 2026-12-31 12:29 AM EST.
+- **Time** — About one minute of assistant work, estimated; personal time unreported.
+- **Prompt that worked** — Use Add notes on both tabs, short instructions and matching white shadowed panels.
+- **Changed** — AI heading now reads Add notes. Added method instructions and wrapped AI fields in the existing panel class.
+- **Prompts that did not work / stuck moments** — None.
+- **Wow / discovery** — Shared panel styling provides identical background and shadow without extra CSS.
+- **Verified** — Browser checked heading, navigation and matching computed panel styles; whitespace checked.
+
+## Cloud desktop · Conditional wow moment
+
+- **Timestamp (ET)** — 2026-12-31 12:36 AM EST.
+- **Time** — Under one minute, estimated; personal time unreported.
+- **Wow moment (user reported)** — “If this works, this is a wow moment! This would convince me to use the cloud.”
+- **Prompt** — Open on the desktop now.
+- **Stuck / worried** — Retried after the localhost extension block and restarted the stopped app server.
+- **Verified** — Desktop browser visibly loaded the updated Add notes page with both method tabs and the white AI panel.
+
+## Notes workspace · Aligned metadata
+
+- **Timestamp (ET)** — 2026-12-31 12:39 AM EST.
+- **Time** — About two minutes of assistant work, estimated; personal time unreported.
+- **Prompt that worked** — Align study set name and course across tabs with matching helper text.
+- **Changed** — Matched placeholders, associated identical helper descriptions and equalized instruction height above metadata fields.
+- **Prompts that did not work / stuck moments** — None.
+- **Wow / discovery** — Shared spacing rules keep metadata steady when switching methods.
+- **Verified** — Browser geometry and helper-text checks; whitespace checked.
+
+## Notes workspace · Remove metadata helper text
+
+- **Timestamp (ET)** — 2026-12-31 12:41 AM EST.
+- **Time** — Under one minute, estimated; personal time unreported.
+- **Prompt that worked** — “Don't need helper text under”.
+- **Changed** — Removed helper text and its aria-describedby references beneath name and course on both tabs. Matched placeholders and alignment retained.
+- **Prompts that did not work / stuck moments** — Prior helper text was more than requested.
+- **Wow / discovery** — None reported.
+- **Verified** — Removed all four helper elements and associated references; whitespace checked.
+
+## Notes workspace · Tab explanations
+
+- **Timestamp (ET)** — 2026-12-31 12:43 AM EST.
+- **Time** — Under one minute, estimated; personal time unreported.
+- **Prompt that worked** — Reduce explainer spacing and clarify association with tabs.
+- **Changed** — Moved explanations between tab navigation and white panels, prefixed each with its method, removed fixed height and tightened margins.
+- **What did not work** — Previous fixed-height explanations inside panels looked like field directions.
+- **Wow / discovery** — None reported.
+- **Verified** — Checked explanation placement and whitespace; no behavior changed.
+
+## Notes workspace · First-field spacing
+
+- **Timestamp (ET)** — 2026-12-31 12:44 AM EST.
+- **Time** — Under one minute, estimated; personal time unreported.
+- **Prompt that worked** — Identify why AI panel content sits lower.
+- **Changed** — Extended the manual form's zero first-paragraph margin to the AI panel.
+- **What did not work** — Moving explanations exposed different first-field margins.
+- **Wow / discovery** — None reported.
+- **Verified** — Shared margin rule and whitespace checked.
+
+## Prompt workflow · One-click copy
+
+- **Timestamp (ET)** — 2026-12-31 12:49 AM EST.
+- **Time** — About two minutes, estimated; personal time unreported.
+- **Prompt that worked** — Option 3 with collapsible View prompt and manual-copy fallback.
+- **Changed** — One Copy AI prompt action builds latest notes and copies; View prompt uses native details. Failure opens it and selects all text. Updated plan.
+- **What did not work** — Separate Build and Copy actions were unclear.
+- **Wow / discovery** — Native disclosure needs no extra dependency.
+- **Stuck / worried** — Clipboard can be unavailable; manual fallback remains.
+- **Verified** — Browser simulated success and failure, checking latest copied text, disclosure and selection; syntax and whitespace passed.
+
+## View prompt · Disclosure arrow
+
+- **Timestamp (ET)** — 2026-12-31 12:52 AM EST.
+- **Time** — Under one minute, estimated; personal time unreported.
+- **Prompt that worked** — Left-align View prompt with right/down disclosure arrow.
+- **Changed** — Scoped flex alignment and CSS triangle to the prompt summary; open state rotates the arrow down.
+- **Prompts that did not work / stuck moments** — Global flashcard summary styling had centered the disclosure.
+- **Wow / discovery** — Native open state controls arrow direction without JavaScript.
+- **Verified** — Scoped styles and whitespace checked; flashcard rules unchanged.
+
+## View prompt · Label alignment and color
+
+- **Timestamp (ET)** — 2026-12-31 12:53 AM EST.
+- **Time** — Under one minute, estimated; personal time unreported.
+- **Prompt that worked** — Left-align Your AI prompt and match View prompt to the back link's teal.
+- **Changed** — Set prompt details text alignment to left and summary color to the existing teal variable.
+- **Prompts that did not work / stuck moments** — Inherited details alignment centered the label.
+- **Wow / discovery** — None reported.
+- **Verified** — Scoped CSS and whitespace checked.
+
+## Prompt preview · Code typography
+
+- **Timestamp (ET)** — 2026-12-31 12:54 AM EST.
+- **Time** — Under one minute, estimated; personal time unreported.
+- **Prompt that worked** — Make the expanded prompt smaller and code-like.
+- **Changed** — Scoped monospace font, .875rem size and 1.5 line height to the prompt textarea.
+- **Prompts that did not work / stuck moments** — None.
+- **Wow / discovery** — None reported.
+- **Verified** — Scoped CSS and whitespace checked; source notes font unchanged.
+
+## Prompt preview · Copy icon
+
+- **Timestamp (ET)** — 2026-12-31 12:56 AM EST.
+- **Time** — About two minutes, estimated; personal time unreported.
+- **Prompt that worked** — Add overlapping-squares copy icon below expanded prompt.
+- **Changed** — Accessible labeled SVG button at bottom right; both copy buttons share one handler and pending state.
+- **Prompts that did not work / stuck moments** — None.
+- **Wow / discovery** — Reused existing copy and fallback behavior.
+- **Verified** — Browser simulated icon copy success and failure selection; syntax and whitespace passed.
+
+## Stage 2D · Instructions and required inputs
+
+- **Timestamp (ET)** — 2026-12-31 12:59 AM EST.
+- **Time** — About two minutes, estimated; personal time unreported.
+- **Prompt that worked** — “2D” scoped usage instructions, privacy and input validation.
+- **Changed** — Added three workflow steps and external-provider privacy / usage-limit explanation. Both copy actions reject empty or whitespace-only title, course and notes, focus the first invalid field and announce the error.
+- **Prompts that did not work / stuck moments** — None.
+- **Wow / discovery** — Shared copy handler enforces validation for both buttons.
+- **Concern** — Importing remains unimplemented; instructions state that explicitly.
+- **Verified** — Browser checked all blank fields, blocked copying, valid copying and icon validation; syntax and whitespace passed.
+
+## AI directions · Label and layout planning
+
+- **Timestamp (ET)** — 2026-12-31 01:08 AM EST.
+- **Time** — Under one minute, estimated; personal time unreported.
+- **Prompt that worked** — Add bold Directions above the steps and plan placement.
+- **Changed** — Added a bold Directions label directly above the existing list.
+- **Next layout proposal** — Group directions, privacy note, Copy button and View prompt into one section beneath the source notes, with consistent spacing. Add the response field afterward in 3A. Further layout changes are proposed, not implemented.
+- **Prompts that did not work / stuck moments** — Current directions placement felt awkward to the user.
+- **Wow / discovery** — None reported.
+- **Verified** — Label appears once before the list; whitespace checked.
+
+## AI directions · Simplified copy area
+
+- **Timestamp (ET)** — 2026-12-31 01:10 AM EST.
+- **Time** — Under one minute, estimated; personal time unreported.
+- **Prompt that worked** — Remove directions for now and place smaller italic privacy note below Copy AI prompt.
+- **Changed** — Removed Directions label and step list; moved privacy paragraph directly below main copy button and applied smaller italic styling.
+- **What did not work** — Directions were not helpful to the user in this layout.
+- **Wow / discovery** — None reported.
+- **Verified** — Checked paragraph order, removed list and scoped CSS; whitespace passed.
+
+## Prompt preview · Remove repeated label
+
+- **Timestamp (ET)** — 2026-12-31 01:11 AM EST.
+- **Time** — Under one minute, estimated; personal time unreported.
+- **Prompt that worked** — Remove Your AI prompt title.
+- **Changed** — Removed visible label and retained an accessible name on the textarea.
+- **Prompts that did not work / stuck moments** — None.
+- **Wow / discovery** — None reported.
+- **Verified** — Label replacement and whitespace checked.
+
+## Privacy note · Below disclosure
+
+- **Timestamp (ET)** — 2026-12-31 01:12 AM EST.
+- **Time** — Under one minute, estimated; personal time unreported.
+- **Prompt that worked** — Put privacy note under View prompt.
+- **Changed** — Moved privacy paragraph after the disclosure, keeping it visible when collapsed. Small italic styling retained.
+- **Prompts that did not work / stuck moments** — None.
+- **Wow / discovery** — None reported.
+- **Verified** — Paragraph follows closing details tag; whitespace checked.
+
+## Privacy note · Tighter spacing
+
+- **Timestamp (ET)** — 2026-12-31 01:13 AM EST.
+- **Time** — Under one minute, estimated; personal time unreported.
+- **Prompt that worked** — Reduce space between View prompt and privacy note.
+- **Changed** — Removed disclosure bottom margin and reduced privacy top margin to .25rem.
+- **Prompts that did not work / stuck moments** — Inherited panel margin left excess space.
+- **Wow / discovery** — None reported.
+- **Verified** — Scoped margin declarations and whitespace checked.
+
+## Prompt copy icon · Tighter gap
+
+- **Timestamp (ET)** — 2026-12-31 01:14 AM EST.
+- **Time** — Under one minute, estimated; personal time unreported.
+- **Prompt that worked** — Reduce space between prompt text box and copy icon.
+- **Changed** — Removed textarea bottom margin / inline baseline gap and icon margin; reduced action-row gap to .125rem. Retained 44px target.
+- **Prompts that did not work / stuck moments** — Multiple inherited margins had accumulated.
+- **Wow / discovery** — None reported.
+- **Verified** — Scoped spacing rules and whitespace checked.
+
+## Pull request preparation · Chat changes
+
+- **Timestamp (ET)** — 2026-12-31 01:19 AM EST.
+- **Time** — About three minutes of assistant preparation, estimated; personal time unreported.
+- **Prompt that worked** — Pull request of all changes done so far in this chat.
+- **Scope** — Pasted-notes prompt workflow, copy disclosure and fallback, required course grouping, tabbed notes layout, project plan and full build history. AI response import remains future work.
+- **Prompts that did not work / stuck moments** — None during preparation.
+- **Wow / discovery** — Earlier user-reported Cloud desktop wow moment retained in the log.
+- **Verified** — Final headless browser checks passed tabs and draft retention, required fields, clipboard success / rejection, course persistence and grouping, combined sample quiz and results. No page errors. Syntax and whitespace checks passed.
