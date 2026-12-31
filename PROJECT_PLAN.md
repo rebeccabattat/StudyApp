@@ -7,10 +7,10 @@ A personal project for anyone who studies, especially high school students. The 
 ## First release
 
 1. **Home dashboard** — Select saved sets or add notes. Give each row Edit and Delete actions. Confirm deletion by naming the set and offering Cancel. Refresh selection totals after changes.
-2. **Create or edit study set** — Title the set, paste notes and preview the generated material. Edit opens the same form with the saved title and notes. Save changes updates the original set. Cancel leaves it unchanged.
+2. **Create or edit study set** — Title the set, optionally enter its course, paste notes and preview the generated material. Edit opens the same form with the saved title, course and notes. My notes displays the course above the tile title, highlighted with the tile's paper-shadow color. Sets without a course show no badge. Save changes updates the original set. Cancel leaves it unchanged.
 3. **Flashcards** — Show the term first and flip to the definition. No self-ratings or mastery tracking.
 4. **Quiz arena** — Jump straight into an untimed multiple-choice round or practice with cards first. Show progress and score. Lock each answer immediately, label the original choice and correct answer separately, and wait for Next.
-5. **Results** — Show accuracy and which answers need practice. Place a small gold trophy beside “Nice work!” as shown in the [updated results mockup](RESULTS_TROPHY.png).
+5. **Results** — Show accuracy and which answers need practice. Show “Nice work!” only when more than half the answers were correct, with “Perfect score!” for a perfect full quiz. At half or less, show “Round complete”. The trophy appears only above half, including on retry results, which keep the “Practice complete” heading. Use exact counts for the threshold.
 6. **Review your misses** — For each miss, keep the set title, original prompt, chosen answer and correct answer for the round. Show both answers side by side. Retry only missed questions or replay the full set. If every answer was correct, celebrate and offer another round.
 
 No competition or speed bonuses. Scoring gives one point per correct answer. For example, getting four of five right shows 4/5 (80%) and offers one question to retry. Keep the retry result separate.
@@ -18,6 +18,8 @@ No competition or speed bonuses. Scoring gives one point per correct answer. For
 ## Study flow and design
 
 Option 6 uses layered paper edges, a mint dot grid and a progress meter. Let cards expand for longer notes. Use smaller headings, plain sans-serif type and no decorative underlines or card images. Teal marks actions and correct answers, purple labels sets and rose marks mistakes. Every full quiz uses all selected terms. Only a retry is limited to misses.
+
+Use the approved mockup's type hierarchy throughout all six screens: consistent responsive page headings, two-rem panel titles, prominent score percentages, readable body and helper text, and consistent panel and control spacing. Keep the existing sans-serif font family, background, rings, colors and screen structure.
 
 ## Round rules
 
@@ -50,7 +52,7 @@ These defaults resolve cases beyond the seven confirmed preferences.
 
 ## What survives a refresh
 
-Use browser localStorage for saved sets and **one latest completed full quiz score across all sets**. Show “Last quiz” with correct and total counts on My notes. Replace it only when a new full quiz finishes. Editing or deleting notes leaves that historical fraction unchanged. Keep answers, misses, topic details, selection and retries in memory only. Explain that clearing site data removes local records and other browsers cannot see them.
+Use browser localStorage for saved sets and **each set's latest completed full quiz score**. Show “Last quiz” with percentage and correct/total counts on each study set card, or “No quiz yet”. A combined quiz updates each participating set separately. Sets outside the quiz keep their previous scores. Retries never update saved scores. Editing notes preserves the historical fraction, and deleting a set removes its score. Keep answers, misses, selection and retries in memory only. Older overall scores cannot be attributed to sets, so they are not displayed. Explain that clearing site data removes local records and other browsers cannot see them.
 
 ## Beginner-friendly build and test plan
 
@@ -69,7 +71,7 @@ Before each stage, explain its goal and the new concept in plain language. After
 | 9. Review | Filtering misses | Retry one miss and multiple misses. Reload and verify the original score remains. |
 | 10. Student walkthrough | Debugging and usability | Ask a first-time user to create, combine, study, quiz and retry without coaching. |
 
-**Worked acceptance check.** Select six Cell Biology and four Genetics pairs. Expect ten questions, five each way. Miss one per topic. Expect 5/6 and 3/4, totaling 8/10. Retry two, miss one, then retry just that one successfully. Last quiz stays 8/10 after reload. Finish a new full quiz perfectly and verify it replaces 8/10 with 10/10.
+**Worked acceptance check.** Select six Cell Biology and four Genetics pairs. Expect ten questions, five each way. Miss one per topic. Expect 5/6 and 3/4, totaling 8/10. Retry two, miss one, then retry just that one successfully. After reload, Cell Biology still shows 83% (5 of 6) and Genetics shows 75% (3 of 4). Finish a new full quiz perfectly and verify both set cards show 100% with their own correct/total counts.
 
 ## Next version — pasted notes and copy-and-paste AI generation
 

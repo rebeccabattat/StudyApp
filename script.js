@@ -10,6 +10,11 @@ let currentHash = "#home";
 function showScreen() {
   // "#quiz" becomes "quiz". Only accept IDs belonging to our screens.
   let destination = window.location.hash.slice(1);
+  const retryRequested = destination === "retry";
+  if (retryRequested) {
+    destination = currentScreen === "review" && quizComplete() && getMissedQuestions().length > 0
+      ? "quiz" : "home";
+  }
   const set = studySets.find(item => destination === "edit-" + item.id);
   if (set) destination = "editor";
   if (destination === "cards" && cardsButton.disabled) destination = "home";
@@ -21,9 +26,10 @@ function showScreen() {
   // A direct link cannot show a score for an unfinished round.
   if (destination === "results" && !quizComplete()) destination = "home";
   if (destination === "review" && (!quizComplete() || score === questions.length)) destination = "home";
-  if (currentScreen === "quiz" && !quizComplete() && destination !== "quiz") {
+  // Switching between a retry and a full quiz also discards progress.
+  if (currentScreen === "quiz" && !quizComplete() && currentHash !== window.location.hash) {
     if (!window.confirm("Leave this quiz? Your progress will be lost.")) {
-      history.pushState(null, "", "#quiz");
+      history.pushState(null, "", currentHash);
       return;
     }
   }
@@ -48,7 +54,10 @@ function showScreen() {
   }
   currentScreen = destination;
   if (currentScreen === "cards") startFlashcards();
-  if (currentScreen === "quiz") startQuiz();
+  if (currentScreen === "quiz") {
+    if (retryRequested) startRetry();
+    else startQuiz();
+  }
   if (currentScreen === "results") showResults();
   if (currentScreen === "review") showMisses();
   for (const screen of screens) {
@@ -95,6 +104,8 @@ function loadSets() {
     if (ids.size !== saved.length) throw new Error("Repeated set IDs");
 
     for (const set of saved) {
+      set.course = typeof set.course === "string" ? set.course.trim() : "";
+      if (!validQuizScore(set.lastQuiz)) delete set.lastQuiz;
       set.selected = false;
       studySets.push(set);
       nextId = Math.max(nextId, set.id + 1);
@@ -107,19 +118,22 @@ function loadSets() {
 
 // 3b. Save only the fields we want to keep between visits.
 function saveSets() {
-  if (!canSave) return;
+  if (!canSave) return false;
   const records = studySets.map(set => ({
     id: set.id,
     title: set.title,
     course: set.course,
-    pairs: set.pairs
+    pairs: set.pairs,
+    lastQuiz: set.lastQuiz
   }));
 
   try {
     localStorage.setItem(storageKey, JSON.stringify(records));
-    storageStatus.textContent = "Changes saved in this browser only. Clearing site data removes your notes.";
+    storageStatus.textContent = "Notes and quiz scores saved in this browser only. Clearing site data removes them.";
+    return true;
   } catch {
     storageStatus.textContent = "Changes weren’t saved. Copy your notes from Edit before leaving or refreshing.";
+    return false;
   }
 }
 
@@ -231,12 +245,13 @@ form.addEventListener("submit", function (event) {
   if (saveButton.disabled) return;
 
   const title = titleInput.value.trim();
+  const course = courseInput.value.trim().replace(/\s+/g, " ");
   if (editingSet) {
     editingSet.title = title;
-    editingSet.course = courseInput.value.trim().replace(/\s+/g, " ");
+    editingSet.course = course;
     editingSet.pairs = pairs;
   } else {
-    addSet(title, pairs, courseInput.value.trim().replace(/\s+/g, " "));
+    addSet(title, pairs, course);
   }
   form.reset();
   saveSets();
@@ -277,7 +292,20 @@ function renderLibrary() {
     const edit = row.querySelector("a");
     const remove = row.querySelector("button");
     const count = set.pairs.length;
-    row.querySelector("span").textContent = set.title + " · " + count + (count === 1 ? " term" : " terms");
+    const courseBadge = row.querySelector(".course-badge");
+    courseBadge.textContent = set.course;
+    courseBadge.hidden = !set.course;
+    row.querySelector(".set-title").textContent = set.title;
+    row.querySelector(".set-count").textContent = count + (count === 1 ? " term" : " terms");
+    const lastQuiz = row.querySelector(".set-score");
+    if (set.lastQuiz) {
+      lastQuiz.classList.add("has-score");
+      const { correct, total } = set.lastQuiz;
+      const percent = Math.round(correct / total * 100);
+      lastQuiz.querySelector("strong").textContent = correct < total && percent === 100 ? ">99%" : percent + "%";
+      lastQuiz.querySelector("small").textContent = `${correct} of ${total} correct`;
+      lastQuiz.querySelector(".score-caption").textContent = "From your latest full quiz";
+    }
     checkbox.value = set.id;
     checkbox.checked = set.selected;
     checkbox.addEventListener("change", function () {
@@ -438,6 +466,8 @@ nextCard.addEventListener("click", function () {
 // 10. Each selected pair becomes one question. Randomly assign the extra
 // question when the deck size is odd, then mix the directions.
 const questions = [];
+let quizPool = [];
+let isRetry = false;
 const scoreDisplay = document.querySelector("#running-score");
 let score = 0;
 
@@ -447,6 +477,9 @@ function quizComplete() {
 
 function startQuiz() {
   buildDeck();
+  quizPool = deck.slice();
+  isRetry = false;
+  document.querySelector("#quiz-title").textContent = "Quiz";
   questions.length = 0;
   score = 0;
   celebrated = false;
@@ -488,8 +521,8 @@ function showQuestion(index) {
   questions[index].prompt = legend.textContent;
 
   // Prefer alternatives from the same study set. Use other sets to fill gaps.
-  const sameSet = deck.filter(item => item !== card && item.setId === card.setId);
-  const otherSets = deck.filter(item => item.setId !== card.setId);
+  const sameSet = quizPool.filter(item => item !== card && item.setId === card.setId);
+  const otherSets = quizPool.filter(item => item.setId !== card.setId);
   const choices = [card, ...sameSet, ...otherSets].slice(0, 4);
   shuffle(choices);
 
@@ -510,7 +543,7 @@ function showQuestion(index) {
       question.chosen = choice[answerKey];
       const correct = card[answerKey];
       if (question.chosen === correct) score++;
-      if (isLastQuestion) saveLastScore();
+      if (isLastQuestion && !isRetry) saveSetScores();
       scoreDisplay.textContent = `${score} of ${index + 1} correct`;
 
       for (const option of answers.querySelectorAll("button")) {
@@ -532,58 +565,45 @@ function showQuestion(index) {
   }
 }
 
-// 11. Keep just the latest full quiz fraction, separate from saved notes.
-const scoreKey = "studySprint.lastScore";
+// 11. Keep the latest full quiz fraction with each participating study set.
 const scoreWarning = document.querySelector("#score-warning");
-let canSaveScore = true;
 
-function displayLastScore(correct, total) {
-  const last = document.querySelector("#last-score");
-  last.textContent = `Last quiz · ${correct}/${total} correct`;
-  last.hidden = false;
+function validQuizScore(result) {
+  return result && Number.isSafeInteger(result.total) && result.total > 0 &&
+    Number.isSafeInteger(result.correct) && result.correct >= 0 && result.correct <= result.total;
 }
 
-function loadLastScore() {
-  try {
-    const text = localStorage.getItem(scoreKey);
-    if (text === null) return;
-    const { correct, total } = JSON.parse(text);
-    if (!Number.isSafeInteger(total) || total < 1 ||
-        !Number.isSafeInteger(correct) || correct < 0 || correct > total) {
-      throw new Error("Invalid score");
-    }
-    displayLastScore(correct, total);
-  } catch {
-    canSaveScore = false;
-    scoreWarning.hidden = false;
-    scoreWarning.textContent = "Couldn’t read the previous score. New scores will only last for this visit.";
+function saveSetScores() {
+  for (const set of studySets) {
+    const setQuestions = questions.filter(question => question.card.setId === set.id);
+    if (setQuestions.length === 0) continue;
+    set.lastQuiz = {
+      correct: setQuestions.filter(question => question.chosen === question.card[question.answerKey]).length,
+      total: setQuestions.length
+    };
   }
-}
-
-function saveLastScore() {
-  const total = questions.length;
-  displayLastScore(score, total);
-  if (!canSaveScore) return;
-  try {
-    localStorage.setItem(scoreKey, JSON.stringify({ correct: score, total }));
-    scoreWarning.hidden = true;
-  } catch {
-    scoreWarning.hidden = false;
-    scoreWarning.textContent = "This score couldn’t be saved. Refreshing may show an older score.";
+  const saved = saveSets();
+  scoreWarning.hidden = saved;
+  if (!saved) {
+    scoreWarning.textContent = "These quiz scores couldn’t be saved. Refreshing may show older scores.";
   }
+  renderLibrary();
 }
 
 // 12. Round the displayed percentage only. Count actual misses for feedback.
 let celebrated = false;
 
 function showResults() {
+  document.querySelector("#results-title").textContent = isRetry ? "Retry results" : "Results";
   const total = questions.length;
   const missed = total - score;
   const perfect = missed === 0;
+  const moreThanHalf = score > total / 2;
   const percent = Math.round(score / total * 100);
   document.querySelector("#accuracy").textContent = !perfect && percent === 100 ? ">99%" : percent + "%";
   document.querySelector("#final-score").textContent = `${score}/${total}`;
-  document.querySelector("#result-heading").textContent = perfect ? "Perfect score!" : score === 0 ? "Round complete" : "Nice work!";
+  document.querySelector("#result-heading").textContent = isRetry ? "Practice complete" : perfect ? "Perfect score!" : moreThanHalf ? "Nice work!" : "Round complete";
+  document.querySelector("#result-trophy").hidden = !moreThanHalf;
   const tip = document.querySelector("#practice-tip");
   const action = document.querySelector("#result-action");
   action.hidden = perfect && quizButton.disabled;
@@ -591,7 +611,7 @@ function showResults() {
     tip.textContent = "You got every question right.";
     action.textContent = "Start another quiz";
     action.href = "#quiz";
-    if (!celebrated) celebrate();
+    if (!isRetry && !celebrated) celebrate();
     celebrated = true;
   } else {
     tip.textContent = score === 0
@@ -630,12 +650,38 @@ function showTopicScores() {
   }
 }
 
+// Reuse this list for the review screen and, later, retry rounds.
+function getMissedQuestions() {
+  return questions.filter(question => question.chosen !== question.card[question.answerKey]);
+}
+
+// Give each miss a fresh answer slot while keeping the original question.
+function buildRetryQuestions() {
+  return getMissedQuestions().map(question => ({
+    card: question.card,
+    answerKey: question.answerKey,
+    prompt: question.prompt,
+    chosen: null
+  }));
+}
+
+function startRetry() {
+  const retryQuestions = buildRetryQuestions();
+  questions.length = 0;
+  questions.push(...retryQuestions);
+  shuffle(questions);
+  isRetry = true;
+  score = 0;
+  scoreDisplay.textContent = "0 points";
+  document.querySelector("#quiz-title").textContent = "Retry missed questions";
+  showQuestion(0);
+}
+
 function showMisses() {
   const list = document.querySelector("#review ol");
   list.replaceChildren();
-  for (const question of questions) {
+  for (const question of getMissedQuestions()) {
     const correct = question.card[question.answerKey];
-    if (question.chosen === correct) continue;
     const item = document.querySelector("#miss-template").content.cloneNode(true);
     item.querySelector("h3").textContent = question.card.topic;
     item.querySelector("p").textContent = question.prompt;
@@ -673,7 +719,6 @@ quizButton.addEventListener("click", function () {
 
 window.addEventListener("hashchange", showScreen);
 loadSets();
-loadLastScore();
 renderLibrary();
 showScreen();
 

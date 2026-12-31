@@ -355,6 +355,190 @@ Choose the first audience and a sample set of notes to walk through a round.
 - **Verified in Chromium** — 0/10, 8/10 with 5/6 and 3/4 topic bars, 9/10, 10/10, actual missed question counts, reduced motion, revisiting Results, reload, failed writes, damaged score data and a simulated 200/201 result.
 - **Next** — Stage 9 adds missed-question retries with separate scores.
 
+### 42. Personal time through Stage 8
+
+The creator reported about 1 additional hour since the Stage 3 time update. That brings personal time to about **3 hours 30 minutes**, including 1.5 hours of planning and 2 hours of coding and review. Assistant estimates are excluded.
+
+### 43. Stage 9A — Reuse the missed-question filter
+
+- **Change** — Added `getMissedQuestions()` and used it in `showMisses()`. Review keeps its existing behavior. Retry controls come in a later step.
+- **Learning** — `.filter()` returns a new array of questions whose chosen answer differs from the correct answer. It preserves the original list and question objects.
+- **Prompt that worked** — Take only the first step of Stage 9 and explain each change.
+- **Discovery** — One shared filter can supply both review and retry rounds.
+- **Challenge** — Used the dedicated editing tool, but cannot guarantee that the chat interface displays its hover diff. Provided the code diff directly as well.
+- **Checks** — JavaScript syntax and whitespace checks passed. Tested mixed answers, all correct, an empty list and preservation of the original list. No browser walkthrough for this refactor.
+- **Time** — About 2 minutes of assistant work, excluded from the creator's reported 3 hours 30 minutes.
+
+### 44. Stage 9B — Prepare fresh retry questions
+
+- **Change** — Added `buildRetryQuestions()` on the existing `stage-9-review` branch. It copies the missed questions, preserves their cards, prompts and answer directions, and clears each copy's chosen answer. The retry button will be connected in the next step.
+- **Learning** — `.map()` makes a new list. Explicit object properties make a separate question object for each retry, so answering it leaves the completed round's answer intact. Card data is shared and only read.
+- **Prompt that worked** — Do 9B, explain the changes and keep the same branch.
+- **Discovery** — A retry can preserve the exact question without changing its original answer record.
+- **Concern** — Browser navigation and separate retry scores still need implementation before enabling retries in the interface.
+- **Checks** — JavaScript syntax and whitespace checks passed. Checked multiple, single and zero misses, preserved prompts and directions, and independent answer records. No browser walkthrough because the helper is not connected to the interface yet.
+- **Time** — About 2 minutes of assistant work, excluded from the creator's reported 3 hours 30 minutes.
+
+### 45. Stage 9C — Connect missed-question retries
+
+- **Change** — Added the review screen's retry link and connected it to `startRetry()` on the same `stage-9-review` branch. Retry rounds use fresh question copies, shuffle their order and reset the running score. Results are labeled as retry results.
+- **Learning** — An `isRetry` boolean controls saving and celebration. `quizPool = deck.slice()` preserves the original full answer pool for every retry. The retry route requires a completed round with misses and entry from Review.
+- **Prompt that worked** — Do 9C, explain the changes and keep the same branch.
+- **Discovery** — The existing quiz screen can handle multiple practice rounds with the same question-rendering code.
+- **Concern** — This step includes score protection and result labels so the newly enabled button provides a complete practice round. Broader navigation, interrupted-round and keyboard checks remain for subsequent polish.
+- **Checks** — Syntax and whitespace checks passed. Chromium completed an 8/10 quiz, a 1/2 retry and a successful single-miss retry. Verified original prompts and directions, four answer choices even for one miss, separate result labels, no retry confetti, unchanged stored full-quiz score and 8/10 after reload. No page errors.
+- **Time** — About 4 minutes of assistant work, excluded from the creator's reported 3 hours 30 minutes.
+
+### 46. Personal time update after Stage 9C
+
+The creator reported another 20 minutes of personal work. Recorded personal time is now about **3 hours 50 minutes**, including 1 hour 30 minutes of planning and 2 hours 20 minutes of coding and review. Assistant estimates are excluded.
+
+### 47. Stage 9D — Check retry navigation and keyboard use
+
+- **Change** — Kept `stage-9-review`. Leaving an unfinished round now checks whether the requested address differs from `currentHash`, including switching from retry to full quiz. Cancelling restores `currentHash` instead of always restoring `#quiz`.
+- **Learning** — `currentHash` remembers the address of the displayed screen. The browser changes `window.location.hash` before calling our navigation handler, so comparing them identifies a navigation attempt.
+- **Prompt that worked** — Do 9D, explain the changes and keep the same branch.
+- **Discovery** — Retry links and full quiz links share a screen, so comparing screen names missed a change that could reset practice progress.
+- **Stuck moment** — The initial browser check failed because cancelling an exit restored `#quiz` instead of the original `#retry` address. Fixed the address restoration and expanded the confirmation condition.
+- **Checks** — Chromium passed cancelling a retry exit, cancelling Back, cancelling a switch to full quiz, confirming exit, Back/Forward after abandonment, refresh during retry, direct retry links, remaining-miss retries, a perfect round, starting a new ten-question full quiz and saving 10/10. Keyboard Tab and Enter reached and activated retry, the focus outline measured 3px and focus moved to the new heading. The Stage 9C sequence also passed again, including saved 8/10 after reload. No page errors. Syntax and whitespace checks passed.
+- **Limit** — Automated browser checks used Chromium. Other browsers and a human keyboard walkthrough remain for the student walkthrough stage.
+- **Time** — About 4 minutes of assistant work, excluded from the creator's reported 3 hours 50 minutes.
+
+### 48. Stage 9E — Final review acceptance checks
+
+- **Change** — Kept `stage-9-review`. Updated this log with the final Stage 9 acceptance results. No application code changes were needed.
+- **Learning** — Acceptance checks follow a complete student journey and verify visible results alongside saved data. The shared missed-question filter, fresh retry copies and `isRetry` score guard worked together as planned.
+- **Prompt that worked** — Do 9E, explain the changes and keep the same branch.
+- **Checks** — Chromium selected the six-term Cell Biology and four-term Genetics sets. Verified ten questions, five in each direction, 8/10 with topic scores 5/6 and 3/4, a 1/2 retry and a successful 1/1 retry. Prompts and directions were preserved, the single-miss retry had four choices, and practice showed no confetti. After reload the saved score remained 8/10. A new perfect full quiz included all ten questions, celebrated and saved 10/10 through reload.
+- **Edge cases** — A 0/10 round displayed and retried all ten misses without replacing its saved score with the practice result. A one-term set supported flashcards and disabled the quiz. Two distinct one-term sets with identical titles produced separate topic meters, a two-question quiz and a working single-question retry with two choices. No page errors.
+- **Correction** — Earlier chat guidance suggested a one-term full quiz was possible. The existing selection rule requires at least two terms for a full quiz. A retry can contain one miss because it retains the original full answer pool. No selection rule was changed.
+- **Wow moment** — The complete 8/10 to 1/2 to 1/1 practice sequence preserved the full-quiz score without needing another fix.
+- **Limit** — These were automated Chromium checks. The human first-time student walkthrough and other-browser checks remain for Stage 10.
+- **Time** — About 3 minutes of assistant work, excluded from the creator's reported 3 hours 50 minutes.
+
+### 49. Last quiz scores by study set
+
+- **Request** — Replace the overall last-quiz display with the approved per-set score concept. Kept the existing `stage-9-review` branch and made focused changes to storage, card rendering and styles.
+- **Change** — Each set stores an optional `lastQuiz` fraction. Completed full quizzes group questions by stable set ID and update only participating sets. Cards display Last quiz, a percentage and correct counts, or No quiz yet. Removed the overall library score and updated the project plan.
+- **Learning** — `.filter()` groups each set's questions and counts correct answers. Optional score fields let existing saved notes load without migration. The notes and scores share one storage write.
+- **Decisions** — Edits preserve historical scores, deletion removes the set and its score, and retries never change them. The previous overall score cannot be split reliably, so older sets show No quiz yet until a new full quiz. The existing page layout is retained with a score section on each card.
+- **Prompt that worked** — Show a mockup first, then add the approved per-set Last quiz score.
+- **Wow moment** — The sample quiz displays 83% (5 of 6) and 75% (3 of 4) on separate cards after refresh.
+- **Concern** — Damaged optional scores must not block loading valid notes. Invalid score fields are discarded while the notes remain usable. Failed saves show a warning and retain the current scores in memory.
+- **Checks** — Chromium passed combined and single-set quizzes, preservation of unquizzed sets, retries, reload, historical scores after edits, deletion, identical titles, invalid score fields, legacy overall data, zero/perfect scores and failed saves. No page errors. Inspected the rendered desktop cards. Syntax and whitespace checks passed.
+- **Time** — About 6 minutes of assistant work, excluded from the creator's reported 3 hours 50 minutes. No changes pushed.
+
+### 50. Results encouragement threshold
+
+- **Request** — Show Nice work and the trophy only when more than half the answers are correct.
+- **Change** — Added `moreThanHalf = score > total / 2`. Full quizzes at half or less show Round complete. The trophy is hidden at half or less on full quizzes and retries. Perfect full quizzes retain Perfect score; retries retain Practice complete.
+- **Learning** — Compare exact counts before rounding percentages. The trophy has its own ID so JavaScript can toggle its `hidden` property.
+- **Checks** — Chromium verified 0/10, 4/10, 5/10, 6/10, 10/10, retry scores 1/2 and 2/3, plus 100/201 and 101/201 to test rounding boundaries. Syntax check passed.
+- **Discovery** — A percentage that rounds to 50% can still be above half. Exact counts handle both sides correctly.
+- **Time** — About 2 minutes of assistant work, excluded from the creator's reported 3 hours 50 minutes. Kept stage-9-review; saved locally without pushing.
+
+### 51. Match the approved My notes card layout
+
+- **Feedback** — The implemented per-set scores did not look like the approved mockup. The earlier implementation retained the stacked library layout instead of carrying through the card design.
+- **Change** — Updated My notes to use a three-column desktop card grid, large teal scores, separate titles and term counts, Edit/Delete controls in the upper corner, pastel paper edges and a shared study action bar. Added the warm background and restrained purple dots on this screen. Preserved the existing logo and scoring behavior. Cards stack at narrower widths.
+- **Learning** — CSS Grid lays out the cards with equal-width columns. Dedicated classes for titles, counts and score captions let JavaScript update content without relying on element order.
+- **Decision** — Omitted the mockup's subject badges because the app has no subject/category field. Preserved the existing browser-storage notice. No new note metadata was invented.
+- **Prompt that worked** — Compare the implemented page to the approved mockup and correct the visual mismatch.
+- **Checks** — Per-set score browser checks still pass, including retries, reload, edits, deletion and failed writes. Inspected a rendered desktop screenshot with two scored sets and an unquizzed set. Verified three columns at 1440px, a stacked layout at 640px and no horizontal overflow with a long title. Syntax and whitespace checks passed.
+- **Time** — About 5 minutes of assistant work, excluded from the creator's reported 3 hours 50 minutes. Kept stage-9-review; changes saved locally without pushing.
+
+### 52. Preview the new tiles with the original background
+
+- **Request** — Show the new tile layout with the original light teal dotted background and corner rings.
+- **Change** — Removed the My notes background overrides from style.css. The original shared background and both corner rings now display behind the new tiles and bottom action bar.
+- **Learning** — Removing the overrides allows the existing body and pseudo-element rules to apply again.
+- **Checks** — Refreshed shared Chrome and visually confirmed the teal dots, both ring corners, tiles and action bar. Whitespace check passed.
+- **Time** — About 2 minutes of assistant work, excluded from the creator's reported 3 hours 50 minutes. Local preview only; no push or merge.
+
+### 53. Give My notes more side spacing
+
+- **Request** — Add side spacing so My notes stays clear of the corner rings.
+- **Change** — Reduced the My notes header and main width from 92% to 84%, increasing the minimum side margins from 4% to 8%. Kept the existing maximum width.
+- **Learning** — A narrower centered container adds equal space on both sides without changing the card contents.
+- **Checks** — Refreshed the shared desktop preview and visually confirmed the cards and action bar sit clear of the rings. Whitespace check passed.
+- **Time** — About 1 minute of assistant work, excluded from the creator's reported 3 hours 50 minutes. Saved locally without pushing.
+
+### 58. Clean up CSS without changing appearance
+
+- **Request** — Remove redundant styling, explain the outdated mockup comment and keep the design pull request unmerged.
+- **Change** — Removed the duplicate notes-form shadow, the obsolete library heading rule, the overridden library fieldset margin and label padding, an ineffective label flex setting, and mutually overriding selected-label colors. Kept the final helper-text color with its own rule. Replaced the stale comment with “My notes tiles, per-set scores and study action bar”.
+- **Learning** — Shared rules already provide some styles. Earlier declarations overridden by later rules can be removed after verifying the final appearance.
+- **Concern** — The first comparison caught a helper-text color change; restored the original color before completing the cleanup. Fixed random quiz content in the comparison fixture so screenshots compare the same questions.
+- **Checks** — All 12 screenshots matched exactly before and after cleanup: six screens at 1280px and 640px. Whitespace check passed.
+- **Pull request** — Left the existing pull request untouched. It can stay open for revisions or be closed without merging if the creator wants to abandon it.
+- **Time** — About 4 minutes of assistant work, excluded from the creator's reported 3 hours 50 minutes. Saved locally without pushing.
+
+### 54. Remove the quiz scoring notice
+
+- **Request and change** — Removed “The quiz includes all selected terms. Each correct answer earns one point.” from the page notice in index.html.
+- **Learning** — Removing the paragraph changes the displayed copy while preserving quiz behavior.
+- **Time** — Less than 1 minute of assistant work, excluded from the creator's reported 3 hours 50 minutes. Saved locally without pushing.
+
+### 55. Use My notes alignment across all screens
+
+- **Request** — Keep the logo in its My notes position on every screen and align the page headings with it.
+- **Change** — Applied the shared `width: min(84%, 76rem)` container to the header, notice and main on every screen. Removed the narrower header rule, mobile header override and My notes-only width override.
+- **Learning** — One shared container rule prevents screen-specific widths from moving the logo and page headings.
+- **Checks** — Chromium measured matching logo and heading left edges and a stable logo position across all six sections at 1440px, 1244px and 640px. Refreshed shared Chrome and visually confirmed Add notes matches the My notes alignment. Whitespace check passed.
+- **Time** — About 2 minutes of assistant work, excluded from the creator's reported 3 hours 50 minutes. Saved locally without pushing.
+
+### 57. Give every white content panel a colorful shadow
+
+- **Request** — Results was missing a colorful shadow; audit the other white boxes too.
+- **Change** — Made lavender paper shadows the default for shared content panels, covering Results and missed-question review cards. Even review cards use pink shadows to match their existing pink accents. Existing welcome, flashcard, study tile, form, quiz and action bar shadows remain colorful.
+- **Learning** — A shared surface rule covers future panels too. Buttons, text fields and answer-choice controls keep their control styling.
+- **Checks** — Chromium inspected computed shadows for the welcome panel, study tiles, action bar, notes form, flashcards, quiz, Results and both review-card colors. Whitespace check passed.
+- **Time** — About 1 minute of assistant work, excluded from the creator's reported 3 hours 50 minutes. Saved locally without pushing.
+
+### 56. Add paper shadows and contain the quiz question
+
+- **Request** — Give the Add notes form and quiz box colorful shadows and place the quiz question inside its white box.
+- **Change** — Added lavender and pink paper shadows to the notes form and quiz fieldset. Floated the quiz legend inside the padded fieldset and cleared the answers below it, preserving the accessible fieldset/legend relationship.
+- **Learning** — Legends normally sit across a fieldset border. Floating the legend changes its visual placement; `clear: both` keeps the choices below it.
+- **Checks** — Chromium verified that the question stays inside the box at 1440px and 640px, answers stay below it, no horizontal overflow appears, and answer feedback and Next still work. Whitespace check passed.
+- **Preview** — Shared Chrome has an active quiz, so it was left unrefreshed to preserve progress. Updated styles load on the next refresh.
+- **Time** — About 2 minutes of assistant work, excluded from the creator's reported 3 hours 50 minutes. Saved locally without pushing.
+
+### 60. Add course fields and matching course badges
+
+- **Request** — Add a Course field to Add notes and highlight the course on My notes in the tile's shadow color, following the mockup.
+- **Change** — Added an optional labeled Course field shared by Add and Edit. Saved it with each study set, restored it when editing, and included course changes in draft confirmation. Older notes default to an empty course. Course badges appear above tile titles and hide when empty.
+- **Learning** — Each tile now defines `--paper-color`; its shadow and course badge both use that variable, so their colors always match. Course labels use `textContent` to display input safely as plain text.
+- **Decision** — Course is optional. Existing notes retain their content and scores without needing a course added. Course colors follow the tile position, as the existing shadow colors do.
+- **Checks** — Chromium passed adding/editing courses, trimming whitespace, storage reload, course-only draft confirmation, cancellation, clearing badges, matching all three shadow colors, markup displayed as text and long-course wrapping at 640px. No page errors. Syntax and whitespace checks passed.
+- **Time** — About 4 minutes of assistant work, excluded from the creator's reported 3 hours 50 minutes. Saved locally on design-updates-css-cleanup without pushing.
+
+
+### 61. Match notes-card typography and spacing to the mockup
+
+- **Request** — Adjust only typography and spacing on notes cards; keep everything else the same.
+- **Change** — Increased title size and weight, term counts, course badges, Last quiz labels, score percentages and captions. Tightened the title line height and the space around the score divider. Kept the existing font family, colors, shadows, page alignment, bottom bar and all other screens.
+- **Learning** — Card-specific selectors let us refine text hierarchy without changing global heading styles. Font size, weight, line height and letter spacing work together.
+- **Checks** — Inspected a desktop screenshot with scored and unquizzed cards. Chromium confirmed text stays within cards and no horizontal overflow occurs at 1440px, 1100px and 640px. Whitespace check passed.
+- **Time** — About 3 minutes of assistant work, excluded from the creator's reported 3 hours 50 minutes. Saved locally without pushing.
+
+
+### 62. Apply the mockup's typography and spacing across screens
+
+- **Request** — Extend the card typography and spacing approach to all screens.
+- **Change** — Added shared CSS variables for responsive page headings, panel headings and large scores. Applied them to page titles, panel titles, flashcards, Results and notes cards. Adjusted body and helper text, wordmark size, quiz/review questions, panel padding and button spacing. Kept the existing font family, colors, shadows, background, rings, alignment and screen structure.
+- **Learning** — Shared CSS variables keep repeated type sizes consistent. Screen-specific styles remain where content needs a different emphasis, such as course labels versus a quiz question.
+- **Checks** — Chromium verified consistent heading sizes and alignment with no horizontal overflow across six screens at 1440px, 1100px and 640px. A long quiz question stayed within its white panel. Inspected Quiz and Results screenshots. Course editing/storage checks and per-set score/retry checks passed again. Syntax and whitespace checks passed.
+- **Limit** — The image mockup supplies visual proportions, not an exact font specification; the existing system sans-serif family is retained.
+- **Time** — About 4 minutes of assistant work, excluded from the creator's reported 3 hours 50 minutes. Saved locally without pushing.
+### 59. Hide duplicate visible quiz feedback
+
+- **Request** — Remove the extra visible Correct/Incorrect message while preserving the screen-reader announcement.
+- **Change** — Added a reusable `visually-hidden` CSS class to the existing `#quiz-feedback` status paragraph. Kept the live status role and JavaScript text updates, plus the visible Correct answer and Your answer labels.
+- **Learning** — Clipping a small, absolutely positioned element hides it visually without removing it from the accessibility tree. `display: none` or the `hidden` attribute would also remove the announcement from assistive technology.
+- **Checks** — Chromium verified both answer outcomes, clipped styling, feedback text in the accessibility tree, visible answer labels and clearing the announcement on Next. Whitespace check passed. Actual spoken output was not tested with a screen reader.
+- **Time** — About 2 minutes of assistant work, excluded from the creator's reported 3 hours 50 minutes. Saved locally on design-updates-css-cleanup without pushing.
+
 ## 42 · Next-version planning — pasted notes and external AI
 
 - **Time** — Approximately 30 minutes of planning, reported by the user. Assistant work was not separately timed.
@@ -523,3 +707,14 @@ Choose the first audience and a sample set of notes to walk through a round.
 - **Wow / discovery** — A read-only textarea still supports selecting text for manual copying.
 - **Stuck / worried** — Clipboard permissions vary; do not claim success when access fails.
 - **Verified** — Headless Chromium with simulated clipboard success and rejection checked exact copied text, full fallback selection and feedback clearing. Syntax and whitespace checks passed.
+
+## Integration · Latest GitHub main and prompt features
+
+- **Timestamp (ET)** — 2026-12-31 12:14 AM EST.
+- **Time** — About four minutes of assistant work, estimated; personal time unreported.
+- **Prompt that worked** — Bring in latest GitHub while keeping prompt features and required courses.
+- **Changed** — Merged main 279918e into the feature branch. Retained latest typography, study-set cards, per-set scores and retry fixes alongside prompt generation / copying and required course grouping. Preserved both build-log histories.
+- **What did not work** — Merge conflicts overlapped course fields and logs; reconciled both. One browser check used a multi-element checkbox locator; corrected test scope.
+- **Wow / discovery** — Latest main already supplied course badges and persisted quiz scores, retained in the combined app.
+- **Stuck / worried** — Earlier work started from stale main; checked remote revision and preserved local work in a checkpoint commit before merging.
+- **Verified** — Browser checked prompt contents, blank-course rejection, course reload persistence, full combined sample quiz, results and per-set scores. Syntax and whitespace passed. No push or PR merge performed.

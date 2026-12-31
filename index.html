@@ -29,14 +29,12 @@
   <div class="notice">
     <p id="storage-status" role="status">Notes stay in this browser only. Clearing site data removes them.</p>
     <p id="score-warning" role="status" hidden></p>
-    <p>The quiz includes all selected terms. Each correct answer earns one point.</p>
   </div>
 
   <main>
     <!-- 1. Welcome and the sample library share one screen. -->
     <section id="home" aria-labelledby="home-title">
       <h2 id="home-title">My notes</h2>
-      <p id="last-score" hidden></p>
       <div id="welcome">
         <h3>Ready to start studying?</h3>
         <p>Turn your notes into flashcards and practice quizzes.</p>
@@ -46,23 +44,28 @@
       </div>
 
       <div id="library" hidden>
-        <h3>Study sets</h3>
-        <a class="primary" href="#editor">Add notes</a>
+        <a class="primary add-notes" href="#editor">+ Add notes</a>
         <a class="secondary" href="#generate">Generate from notes</a>
         <fieldset>
-          <legend>Select one or more sets to study</legend>
+          <legend>Choose one or more sets to study together.</legend>
           <div id="set-list"></div>
           <template id="set-row">
-            <p>
-              <label><input type="checkbox" name="sets"> <span></span></label>
-              <a class="secondary">Edit</a>
-              <button type="button">Delete</button>
-            </p>
+            <div class="study-set">
+              <label><input type="checkbox" name="sets"><span class="course-badge" hidden></span><span class="set-title"></span><small class="set-count"></small></label>
+              <div class="set-actions">
+                <a class="secondary">Edit</a>
+                <button type="button">Delete</button>
+              </div>
+              <p class="set-score"><span class="score-label">Last quiz</span><strong>No quiz yet</strong><small></small><span class="score-caption">Finish a quiz to see your score.</span></p>
+            </div>
           </template>
         </fieldset>
-        <p id="selection-summary" role="status"></p>
-        <button type="button" id="open-cards">Study flashcards</button>
-        <button type="button" id="open-quiz">Start quiz</button>
+        <div class="study-actions">
+          <p id="selection-summary" role="status"></p>
+          <button type="button" id="open-cards" class="secondary">Flashcards</button>
+          <button type="button" id="open-quiz" class="primary">Start quiz</button>
+        </div>
+        <p class="score-help">Each set shows its latest full quiz result. Practice retries don’t change these scores.</p>
       </div>
     </section>
 
@@ -149,7 +152,7 @@
         <legend></legend>
         <div id="answers"></div>
       </fieldset>
-      <p id="quiz-feedback" role="status"></p>
+      <p id="quiz-feedback" class="visually-hidden" role="status"></p>
       <button id="next-question" type="button" class="primary" disabled>Next question</button>
       <a href="#home">Back to my notes</a>
     </section>
@@ -158,7 +161,7 @@
     <section hidden id="results" aria-labelledby="results-title">
       <h2 id="results-title">Results</h2>
       <div class="panel">
-        <h3><span id="result-heading"></span> <span aria-hidden="true">🏆</span></h3>
+        <h3><span id="result-heading"></span> <span id="result-trophy" aria-hidden="true" hidden>🏆</span></h3>
         <p><strong id="accuracy"></strong> · <span id="final-score"></span> correct</p>
         <h3>By topic</h3>
         <div id="topic-scores"></div>
@@ -184,7 +187,8 @@
           </dl>
         </li>
       </template>
-      <a class="primary" href="#results">Back to results</a>
+      <a class="primary" href="#retry">Retry missed questions</a>
+      <a class="secondary" href="#results">Back to results</a>
       <a class="secondary" href="#home">Back to my notes</a>
     </section>
   </main>

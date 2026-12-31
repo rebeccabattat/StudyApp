@@ -7,15 +7,31 @@
   --muted: #555668;
   --line: #d4e1e2;
   --shadow: 0 4px 12px #183b4112;
+  --page-heading-size: clamp(2rem, 4vw, 3.2rem);
+  --panel-heading-size: 2rem;
+  --score-size: 3.25rem;
 }
 
 /* Include borders and padding in each element's width. */
 * { box-sizing: border-box; }
 
+/* Keep announcements available to screen readers without visible text. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 body {
   margin: 0;
   color: var(--ink);
-  font: 1.0625rem/1.5 "Segoe UI", Arial, sans-serif;
+  font: 1.125rem/1.5 "Segoe UI", Arial, sans-serif;
   overflow-wrap: anywhere;
 
   /* One tiny dot in each repeating square makes notebook paper. */
@@ -42,7 +58,7 @@ body::after { bottom: -25rem; left: -25rem; }
 
 /* 2. Center the content and limit line length on large screens. */
 header, .notice, main {
-  width: min(90%, 54rem);
+  width: min(84%, 76rem);
   margin-inline: auto;
 }
 
@@ -54,7 +70,6 @@ header, h1, .notice {
 }
 
 header {
-  width: min(80%, 66rem);
   justify-content: space-between;
   padding-block: 1.25rem;
 }
@@ -64,15 +79,15 @@ h1, h2, h3 {
   letter-spacing: -0.035em;
   margin: 0;
 }
-h1 { font-size: 1.65rem; color: var(--teal); }
-h2 { font-size: 2rem; margin-bottom: 1.25rem; }
-h3 { font-size: 1.45rem; }
+h1 { font-size: 2rem; color: var(--teal); }
+h2 { font-size: var(--page-heading-size); line-height: 1.15; margin-bottom: 1.5rem; }
+h3 { font-size: var(--panel-heading-size); line-height: 1.15; }
 p { margin: 0.75rem 0; }
 
 .notice {
   justify-content: center;
   gap: 0 0.6rem;
-  font-size: 0.94rem;
+  font-size: 1rem;
   color: var(--muted);
 }
 .notice p { width: 100%; text-align: center; margin: 0; }
@@ -85,9 +100,9 @@ section {
 #welcome, #library, form, details, #quiz fieldset, .panel, #review li {
   border: 1px solid var(--line);
   background: white;
-  padding: clamp(1rem, 3vw, 2rem);
+  padding: clamp(1.5rem, 3vw, 2rem);
   border-radius: 18px;
-  box-shadow: var(--shadow);
+  box-shadow: 9px 10px #ecddf5, var(--shadow);
   margin: 0 0 1.25rem;
 }
 
@@ -102,7 +117,7 @@ a, button, .toggle {
   text-decoration: none;
 }
 button, .secondary, .primary, .toggle {
-  padding: 0.65rem 1.25rem;
+  padding: 0.75rem 1.25rem;
   background: white;
   border: 1px solid #b7c9cc;
   border-radius: 10px;
@@ -133,19 +148,17 @@ button:disabled {
   margin-bottom: 2rem;
 }
 #welcome { padding-block: 2.5rem; }
-#welcome h3 { font-size: 2rem; }
 #welcome a {
   display: flex;
   max-width: 19rem;
   margin: 0.7rem auto;
 }
-#welcome p:last-child, #format-help, dt { color: var(--muted); font-size: 0.95rem; }
+#welcome p:last-child, #format-help, dt { color: var(--muted); font-size: 1rem; }
 
-/* The label fills the row except for the separate edit and delete controls. */
+/* Shared field and input styles. */
 fieldset { min-width: 0; border: none; padding: 0; margin: 0; }
 legend { padding: 0; max-width: 100%; }
-#library h3 { display: inline-block; margin-right: 1rem; }
-#library fieldset { margin-top: 1rem; }
+#library fieldset { margin-top: 0; }
 #library fieldset p, #quiz fieldset p {
   display: flex;
   align-items: center;
@@ -154,8 +167,6 @@ legend { padding: 0; max-width: 100%; }
   padding-block: 0.5rem;
 }
 #library label {
-  flex: 1 1 15rem;
-  padding-block: 0.75rem;
   cursor: pointer;
 }
 input[type="checkbox"] {
@@ -164,7 +175,6 @@ input[type="checkbox"] {
   vertical-align: middle;
   margin-right: 0.5rem;
 }
-#library label:has(:checked) { color: var(--teal); }
 label { font-weight: 600; }
 input[type="text"], textarea {
   width: 100%;
@@ -194,22 +204,25 @@ summary {
   gap: 0.5rem;
 }
 summary .topic { justify-self: start; }
-summary strong { font-size: 2.5rem; line-height: 1.2; }
-details[open] p { font-size: 1.3rem; color: var(--teal); }
+summary strong { font-size: var(--panel-heading-size); line-height: 1.15; letter-spacing: -0.035em; }
+details[open] p { font-size: 1.25rem; line-height: 1.5; color: var(--teal); }
 
 /* 6. Keep the words and symbols visible alongside the feedback colors. */
-#quiz fieldset { margin-top: 2rem; padding-top: 0.75rem; }
+#quiz fieldset { margin-top: 2rem; box-shadow: 9px 10px #f9dce8, var(--shadow); }
 #quiz legend {
-  background: white;
-  border-radius: 10px;
-  padding: 0.75rem;
+  /* Floating the legend places it inside the fieldset's padded surface. */
+  float: left;
+  width: 100%;
+  margin-bottom: 1rem;
   font-weight: 600;
-  font-size: 1.35rem;
+  font-size: 1.5rem;
+  line-height: 1.35;
 }
+#answers { clear: both; }
 #quiz fieldset p {
   justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.25rem 1rem;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
   border: 1px solid var(--line);
   border-radius: 10px;
   font-weight: 600;
@@ -228,7 +241,7 @@ details[open] p { font-size: 1.3rem; color: var(--teal); }
 .correct { background: #ddfaf0; color: #005c50; }
 
 /* 7. The browser uses the meter's value and max to size the colored fill. */
-#results strong { font-size: 3rem; color: var(--teal); vertical-align: middle; }
+#results strong { font-size: var(--score-size); line-height: 1.1; letter-spacing: -0.035em; color: var(--teal); vertical-align: middle; }
 .panel p:has(meter) {
   display: grid;
   grid-template-columns: 7rem 1fr auto;
@@ -240,9 +253,12 @@ meter::-webkit-meter-optimum-value { background: var(--teal); }
 meter::-moz-meter-bar { background: var(--teal); }
 #review ol { list-style: none; padding: 0; }
 #review li { border-left: 7px solid #ceaff6; }
-#review li:nth-child(even) { border-left-color: #f597bd; }
-#review h3 { color: var(--purple); font-size: 1.05rem; }
-#review li p { font-size: 1.25rem; font-weight: 600; }
+#review li:nth-child(even) {
+  border-left-color: #f597bd;
+  box-shadow: 9px 10px #f9dce8, var(--shadow);
+}
+#review h3 { color: var(--purple); font-size: 1.125rem; line-height: 1.3; }
+#review li p { font-size: 1.5rem; line-height: 1.35; font-weight: 600; margin-block: 1rem; }
 dl {
   display: grid;
   grid-template-columns: auto 1fr auto 1fr;
@@ -256,8 +272,7 @@ dd:last-child { color: var(--teal); }
 @media (max-width: 42rem) {
   dl, .panel p:has(meter) { grid-template-columns: 1fr; gap: 0.25rem; }
   body::before, body::after { display: none; }
-  header { width: 90%; }
-  h1 { font-size: 1.35rem; }
+  h1 { font-size: 1.65rem; }
 }
 
 /* Stage 4. Preserve separate lines for each error in the draft. */
@@ -266,7 +281,59 @@ dd:last-child { color: var(--teal); }
 #preview li { padding-block: 0.3rem; }
 #preview strong { color: var(--purple); }
 
-#last-score { color: var(--purple); font-weight: 600; }
+/* My notes tiles, per-set scores and study action bar. */
+#home { position: relative; }
+#home-title { margin-bottom: 0.5rem; }
+#library { border: none; background: transparent; padding: 0; box-shadow: none; }
+#library .add-notes { position: absolute; right: 0; top: 0; }
+#library legend { color: var(--muted); padding-right: 11rem; margin-bottom: 2rem; }
+#set-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; }
+.study-set {
+  --paper-color: #ecddf5;
+  position: relative; padding: 1.5rem; min-width: 0;
+  border: 1px solid #e0dadd; border-radius: 18px; background: white;
+  box-shadow: 9px 10px var(--paper-color), var(--shadow);
+}
+.study-set:nth-child(3n + 2) { --paper-color: #f9dce8; }
+.study-set:nth-child(3n) { --paper-color: #fceccd; }
+.course-badge {
+  display: block; width: fit-content; max-width: 100%; margin-top: 1.5rem;
+  padding: 0.2rem 0.65rem; border-radius: 8px;
+  background: var(--paper-color); color: var(--ink);
+  font-size: 1rem; font-weight: 600; line-height: 1.2; text-transform: uppercase;
+}
+.course-badge[hidden] { display: none; }
+.study-set label:has(.course-badge:not([hidden])) .set-title { margin-top: 0.75rem; }
+#library .study-set label { display: block; padding: 0; }
+.study-set input { width: 1.5rem; height: 1.5rem; }
+.set-title { display: block; font-size: var(--panel-heading-size); font-weight: 700; line-height: 1.15; letter-spacing: -0.035em; margin-top: 2rem; }
+.set-count { display: block; color: var(--muted); font-size: 1.2rem; font-weight: 400; line-height: 1.4; margin-top: 0.4rem; }
+.set-actions { position: absolute; top: 1rem; right: 1rem; display: flex; gap: 0.75rem; }
+.set-actions a, .set-actions button { margin: 0; padding: 0; background: none; border: none; box-shadow: none; color: var(--muted); font-weight: 400; }
+.set-actions button { cursor: pointer; }
+.set-actions button:hover { text-decoration: underline; }
+#library .set-score {
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.875rem;
+  border-top: 1px solid #e0dadd; padding-top: 1rem; margin: 1.25rem 0 0;
+}
+.score-label { grid-column: 1 / -1; font-size: 1.125rem; font-weight: 600; }
+.set-score strong { color: var(--ink); font-size: 1.6rem; grid-column: 1 / -1; }
+.set-score.has-score strong { color: var(--teal); font-size: var(--score-size); letter-spacing: -0.035em; grid-column: auto; line-height: 1.1; }
+.set-score small:empty { display: none; }
+.set-score.has-score small { border-left: 1px solid var(--line); padding-left: 0.75rem; color: var(--ink); font-size: 1.05rem; font-weight: 600; line-height: 1.3; }
+.score-caption { grid-column: 1 / -1; color: var(--muted); font-size: 1rem; font-weight: 400; line-height: 1.4; }
+.study-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-top: 2.5rem; padding: 1rem; background: white; border: 1px solid #e0dadd; border-radius: 16px; box-shadow: 6px 7px #f9dce8; }
+#selection-summary { flex: 1 1 16rem; font-weight: 600; margin: 0; }
+.score-help { color: var(--muted); margin-top: 1.5rem; font-size: 1rem; }
+@media (max-width: 65rem) {
+  #set-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 42rem) {
+  #set-list { grid-template-columns: 1fr; }
+  #library .add-notes { position: static; margin: 0.5rem 0 1rem; }
+  #library legend { padding-right: 0; }
+}
+.set-score small { color: var(--muted); }
 #score-warning { color: var(--rose); }
 #topic-scores p { grid-template-columns: minmax(0, 1fr) 2fr auto; }
 @media (max-width: 40rem) {
