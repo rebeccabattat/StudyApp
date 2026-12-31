@@ -12,6 +12,19 @@
 /* Include borders and padding in each element's width. */
 * { box-sizing: border-box; }
 
+/* Keep announcements available to screen readers without visible text. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 body {
   margin: 0;
   color: var(--ink);
