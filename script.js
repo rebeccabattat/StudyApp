@@ -103,6 +103,7 @@ function loadSets() {
     if (ids.size !== saved.length) throw new Error("Repeated set IDs");
 
     for (const set of saved) {
+      if (!validQuizScore(set.lastQuiz)) delete set.lastQuiz;
       set.selected = false;
       studySets.push(set);
       nextId = Math.max(nextId, set.id + 1);
@@ -115,18 +116,21 @@ function loadSets() {
 
 // 3b. Save only the fields we want to keep between visits.
 function saveSets() {
-  if (!canSave) return;
+  if (!canSave) return false;
   const records = studySets.map(set => ({
     id: set.id,
     title: set.title,
-    pairs: set.pairs
+    pairs: set.pairs,
+    lastQuiz: set.lastQuiz
   }));
 
   try {
     localStorage.setItem(storageKey, JSON.stringify(records));
-    storageStatus.textContent = "Changes saved in this browser only. Clearing site data removes your notes.";
+    storageStatus.textContent = "Notes and quiz scores saved in this browser only. Clearing site data removes them.";
+    return true;
   } catch {
     storageStatus.textContent = "Changes weren’t saved. Copy your notes from Edit before leaving or refreshing.";
+    return false;
   }
 }
 
@@ -269,6 +273,13 @@ function renderLibrary() {
     const remove = row.querySelector("button");
     const count = set.pairs.length;
     row.querySelector("span").textContent = set.title + " · " + count + (count === 1 ? " term" : " terms");
+    const lastQuiz = row.querySelector(".set-score");
+    if (set.lastQuiz) {
+      const { correct, total } = set.lastQuiz;
+      const percent = Math.round(correct / total * 100);
+      lastQuiz.querySelector("strong").textContent = correct < total && percent === 100 ? ">99%" : percent + "%";
+      lastQuiz.querySelector("small").textContent = `${correct} of ${total} correct`;
+    }
     checkbox.value = set.id;
     checkbox.checked = set.selected;
     checkbox.addEventListener("change", function () {
@@ -506,7 +517,7 @@ function showQuestion(index) {
       question.chosen = choice[answerKey];
       const correct = card[answerKey];
       if (question.chosen === correct) score++;
-      if (isLastQuestion && !isRetry) saveLastScore();
+      if (isLastQuestion && !isRetry) saveSetScores();
       scoreDisplay.textContent = `${score} of ${index + 1} correct`;
 
       for (const option of answers.querySelectorAll("button")) {
@@ -528,45 +539,29 @@ function showQuestion(index) {
   }
 }
 
-// 11. Keep just the latest full quiz fraction, separate from saved notes.
-const scoreKey = "studySprint.lastScore";
+// 11. Keep the latest full quiz fraction with each participating study set.
 const scoreWarning = document.querySelector("#score-warning");
-let canSaveScore = true;
 
-function displayLastScore(correct, total) {
-  const last = document.querySelector("#last-score");
-  last.textContent = `Last quiz · ${correct}/${total} correct`;
-  last.hidden = false;
+function validQuizScore(result) {
+  return result && Number.isSafeInteger(result.total) && result.total > 0 &&
+    Number.isSafeInteger(result.correct) && result.correct >= 0 && result.correct <= result.total;
 }
 
-function loadLastScore() {
-  try {
-    const text = localStorage.getItem(scoreKey);
-    if (text === null) return;
-    const { correct, total } = JSON.parse(text);
-    if (!Number.isSafeInteger(total) || total < 1 ||
-        !Number.isSafeInteger(correct) || correct < 0 || correct > total) {
-      throw new Error("Invalid score");
-    }
-    displayLastScore(correct, total);
-  } catch {
-    canSaveScore = false;
-    scoreWarning.hidden = false;
-    scoreWarning.textContent = "Couldn’t read the previous score. New scores will only last for this visit.";
+function saveSetScores() {
+  for (const set of studySets) {
+    const setQuestions = questions.filter(question => question.card.setId === set.id);
+    if (setQuestions.length === 0) continue;
+    set.lastQuiz = {
+      correct: setQuestions.filter(question => question.chosen === question.card[question.answerKey]).length,
+      total: setQuestions.length
+    };
   }
-}
-
-function saveLastScore() {
-  const total = questions.length;
-  displayLastScore(score, total);
-  if (!canSaveScore) return;
-  try {
-    localStorage.setItem(scoreKey, JSON.stringify({ correct: score, total }));
-    scoreWarning.hidden = true;
-  } catch {
-    scoreWarning.hidden = false;
-    scoreWarning.textContent = "This score couldn’t be saved. Refreshing may show an older score.";
+  const saved = saveSets();
+  scoreWarning.hidden = saved;
+  if (!saved) {
+    scoreWarning.textContent = "These quiz scores couldn’t be saved. Refreshing may show older scores.";
   }
+  renderLibrary();
 }
 
 // 12. Round the displayed percentage only. Count actual misses for feedback.
@@ -696,6 +691,5 @@ quizButton.addEventListener("click", function () {
 
 window.addEventListener("hashchange", showScreen);
 loadSets();
-loadLastScore();
 renderLibrary();
 showScreen();

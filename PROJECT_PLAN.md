@@ -50,7 +50,7 @@ These defaults resolve cases beyond the seven confirmed preferences.
 
 ## What survives a refresh
 
-Use browser localStorage for saved sets and **one latest completed full quiz score across all sets**. Show “Last quiz” with correct and total counts on My notes. Replace it only when a new full quiz finishes. Editing or deleting notes leaves that historical fraction unchanged. Keep answers, misses, topic details, selection and retries in memory only. Explain that clearing site data removes local records and other browsers cannot see them.
+Use browser localStorage for saved sets and **each set's latest completed full quiz score**. Show “Last quiz” with percentage and correct/total counts on each study set card, or “No quiz yet”. A combined quiz updates each participating set separately. Sets outside the quiz keep their previous scores. Retries never update saved scores. Editing notes preserves the historical fraction, and deleting a set removes its score. Keep answers, misses, selection and retries in memory only. Older overall scores cannot be attributed to sets, so they are not displayed. Explain that clearing site data removes local records and other browsers cannot see them.
 
 ## Beginner-friendly build and test plan
 
@@ -69,7 +69,7 @@ Before each stage, explain its goal and the new concept in plain language. After
 | 9. Review | Filtering misses | Retry one miss and multiple misses. Reload and verify the original score remains. |
 | 10. Student walkthrough | Debugging and usability | Ask a first-time user to create, combine, study, quiz and retry without coaching. |
 
-**Worked acceptance check.** Select six Cell Biology and four Genetics pairs. Expect ten questions, five each way. Miss one per topic. Expect 5/6 and 3/4, totaling 8/10. Retry two, miss one, then retry just that one successfully. Last quiz stays 8/10 after reload. Finish a new full quiz perfectly and verify it replaces 8/10 with 10/10.
+**Worked acceptance check.** Select six Cell Biology and four Genetics pairs. Expect ten questions, five each way. Miss one per topic. Expect 5/6 and 3/4, totaling 8/10. Retry two, miss one, then retry just that one successfully. After reload, Cell Biology still shows 83% (5 of 6) and Genetics shows 75% (3 of 4). Finish a new full quiz perfectly and verify both set cards show 100% with their own correct/total counts.
 
 ## Later
 

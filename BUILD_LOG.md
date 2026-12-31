@@ -403,3 +403,27 @@ The creator reported another 20 minutes of personal work. Recorded personal time
 - **Checks** — Chromium passed cancelling a retry exit, cancelling Back, cancelling a switch to full quiz, confirming exit, Back/Forward after abandonment, refresh during retry, direct retry links, remaining-miss retries, a perfect round, starting a new ten-question full quiz and saving 10/10. Keyboard Tab and Enter reached and activated retry, the focus outline measured 3px and focus moved to the new heading. The Stage 9C sequence also passed again, including saved 8/10 after reload. No page errors. Syntax and whitespace checks passed.
 - **Limit** — Automated browser checks used Chromium. Other browsers and a human keyboard walkthrough remain for the student walkthrough stage.
 - **Time** — About 4 minutes of assistant work, excluded from the creator's reported 3 hours 50 minutes.
+
+### 48. Stage 9E — Final review acceptance checks
+
+- **Change** — Kept `stage-9-review`. Updated this log with the final Stage 9 acceptance results. No application code changes were needed.
+- **Learning** — Acceptance checks follow a complete student journey and verify visible results alongside saved data. The shared missed-question filter, fresh retry copies and `isRetry` score guard worked together as planned.
+- **Prompt that worked** — Do 9E, explain the changes and keep the same branch.
+- **Checks** — Chromium selected the six-term Cell Biology and four-term Genetics sets. Verified ten questions, five in each direction, 8/10 with topic scores 5/6 and 3/4, a 1/2 retry and a successful 1/1 retry. Prompts and directions were preserved, the single-miss retry had four choices, and practice showed no confetti. After reload the saved score remained 8/10. A new perfect full quiz included all ten questions, celebrated and saved 10/10 through reload.
+- **Edge cases** — A 0/10 round displayed and retried all ten misses without replacing its saved score with the practice result. A one-term set supported flashcards and disabled the quiz. Two distinct one-term sets with identical titles produced separate topic meters, a two-question quiz and a working single-question retry with two choices. No page errors.
+- **Correction** — Earlier chat guidance suggested a one-term full quiz was possible. The existing selection rule requires at least two terms for a full quiz. A retry can contain one miss because it retains the original full answer pool. No selection rule was changed.
+- **Wow moment** — The complete 8/10 to 1/2 to 1/1 practice sequence preserved the full-quiz score without needing another fix.
+- **Limit** — These were automated Chromium checks. The human first-time student walkthrough and other-browser checks remain for Stage 10.
+- **Time** — About 3 minutes of assistant work, excluded from the creator's reported 3 hours 50 minutes.
+
+### 49. Last quiz scores by study set
+
+- **Request** — Replace the overall last-quiz display with the approved per-set score concept. Kept the existing `stage-9-review` branch and made focused changes to storage, card rendering and styles.
+- **Change** — Each set stores an optional `lastQuiz` fraction. Completed full quizzes group questions by stable set ID and update only participating sets. Cards display Last quiz, a percentage and correct counts, or No quiz yet. Removed the overall library score and updated the project plan.
+- **Learning** — `.filter()` groups each set's questions and counts correct answers. Optional score fields let existing saved notes load without migration. The notes and scores share one storage write.
+- **Decisions** — Edits preserve historical scores, deletion removes the set and its score, and retries never change them. The previous overall score cannot be split reliably, so older sets show No quiz yet until a new full quiz. The existing page layout is retained with a score section on each card.
+- **Prompt that worked** — Show a mockup first, then add the approved per-set Last quiz score.
+- **Wow moment** — The sample quiz displays 83% (5 of 6) and 75% (3 of 4) on separate cards after refresh.
+- **Concern** — Damaged optional scores must not block loading valid notes. Invalid score fields are discarded while the notes remain usable. Failed saves show a warning and retain the current scores in memory.
+- **Checks** — Chromium passed combined and single-set quizzes, preservation of unquizzed sets, retries, reload, historical scores after edits, deletion, identical titles, invalid score fields, legacy overall data, zero/perfect scores and failed saves. No page errors. Inspected the rendered desktop cards. Syntax and whitespace checks passed.
+- **Time** — About 6 minutes of assistant work, excluded from the creator's reported 3 hours 50 minutes. No changes pushed.
