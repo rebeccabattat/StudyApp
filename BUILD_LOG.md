@@ -427,3 +427,12 @@ The creator reported another 20 minutes of personal work. Recorded personal time
 - **Concern** — Damaged optional scores must not block loading valid notes. Invalid score fields are discarded while the notes remain usable. Failed saves show a warning and retain the current scores in memory.
 - **Checks** — Chromium passed combined and single-set quizzes, preservation of unquizzed sets, retries, reload, historical scores after edits, deletion, identical titles, invalid score fields, legacy overall data, zero/perfect scores and failed saves. No page errors. Inspected the rendered desktop cards. Syntax and whitespace checks passed.
 - **Time** — About 6 minutes of assistant work, excluded from the creator's reported 3 hours 50 minutes. No changes pushed.
+
+### 50. Results encouragement threshold
+
+- **Request** — Show Nice work and the trophy only when more than half the answers are correct.
+- **Change** — Added `moreThanHalf = score > total / 2`. Full quizzes at half or less show Round complete. The trophy is hidden at half or less on full quizzes and retries. Perfect full quizzes retain Perfect score; retries retain Practice complete.
+- **Learning** — Compare exact counts before rounding percentages. The trophy has its own ID so JavaScript can toggle its `hidden` property.
+- **Checks** — Chromium verified 0/10, 4/10, 5/10, 6/10, 10/10, retry scores 1/2 and 2/3, plus 100/201 and 101/201 to test rounding boundaries. Syntax check passed.
+- **Discovery** — A percentage that rounds to 50% can still be above half. Exact counts handle both sides correctly.
+- **Time** — About 2 minutes of assistant work, excluded from the creator's reported 3 hours 50 minutes. Kept stage-9-review; saved locally without pushing.
