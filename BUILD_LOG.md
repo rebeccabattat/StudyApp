@@ -531,3 +531,10 @@ The creator reported another 20 minutes of personal work. Recorded personal time
 - **Checks** — Chromium verified consistent heading sizes and alignment with no horizontal overflow across six screens at 1440px, 1100px and 640px. A long quiz question stayed within its white panel. Inspected Quiz and Results screenshots. Course editing/storage checks and per-set score/retry checks passed again. Syntax and whitespace checks passed.
 - **Limit** — The image mockup supplies visual proportions, not an exact font specification; the existing system sans-serif family is retained.
 - **Time** — About 4 minutes of assistant work, excluded from the creator's reported 3 hours 50 minutes. Saved locally without pushing.
+### 59. Hide duplicate visible quiz feedback
+
+- **Request** — Remove the extra visible Correct/Incorrect message while preserving the screen-reader announcement.
+- **Change** — Added a reusable `visually-hidden` CSS class to the existing `#quiz-feedback` status paragraph. Kept the live status role and JavaScript text updates, plus the visible Correct answer and Your answer labels.
+- **Learning** — Clipping a small, absolutely positioned element hides it visually without removing it from the accessibility tree. `display: none` or the `hidden` attribute would also remove the announcement from assistive technology.
+- **Checks** — Chromium verified both answer outcomes, clipped styling, feedback text in the accessibility tree, visible answer labels and clearing the announcement on Next. Whitespace check passed. Actual spoken output was not tested with a screen reader.
+- **Time** — About 2 minutes of assistant work, excluded from the creator's reported 3 hours 50 minutes. Saved locally on design-updates-css-cleanup without pushing.
