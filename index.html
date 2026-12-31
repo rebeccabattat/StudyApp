@@ -29,7 +29,6 @@
   <div class="notice">
     <p id="storage-status" role="status">Notes stay in this browser only. Clearing site data removes them.</p>
     <p id="score-warning" role="status" hidden></p>
-    <p>The quiz includes all selected terms. Each correct answer earns one point.</p>
   </div>
 
   <main>
@@ -44,24 +43,27 @@
       </div>
 
       <div id="library" hidden>
-        <h3>Study sets</h3>
-        <a class="primary" href="#editor">Add notes</a>
+        <a class="primary add-notes" href="#editor">+ Add notes</a>
         <fieldset>
-          <legend>Select one or more sets to study</legend>
+          <legend>Choose one or more sets to study together.</legend>
           <div id="set-list"></div>
           <template id="set-row">
             <div class="study-set">
-              <label><input type="checkbox" name="sets"> <span></span></label>
-              <a class="secondary">Edit</a>
-              <button type="button">Delete</button>
-              <p class="set-score">Last quiz <strong>No quiz yet</strong> <small>Finish a quiz to see your score.</small></p>
+              <label><input type="checkbox" name="sets"><span class="set-title"></span><small class="set-count"></small></label>
+              <div class="set-actions">
+                <a class="secondary">Edit</a>
+                <button type="button">Delete</button>
+              </div>
+              <p class="set-score"><span class="score-label">Last quiz</span><strong>No quiz yet</strong><small></small><span class="score-caption">Finish a quiz to see your score.</span></p>
             </div>
           </template>
         </fieldset>
-        <p id="selection-summary" role="status"></p>
+        <div class="study-actions">
+          <p id="selection-summary" role="status"></p>
+          <button type="button" id="open-cards" class="secondary">Flashcards</button>
+          <button type="button" id="open-quiz" class="primary">Start quiz</button>
+        </div>
         <p class="score-help">Each set shows its latest full quiz result. Practice retries don’t change these scores.</p>
-        <button type="button" id="open-cards">Study flashcards</button>
-        <button type="button" id="open-quiz">Start quiz</button>
       </div>
     </section>
 

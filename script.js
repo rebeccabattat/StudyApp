@@ -272,13 +272,16 @@ function renderLibrary() {
     const edit = row.querySelector("a");
     const remove = row.querySelector("button");
     const count = set.pairs.length;
-    row.querySelector("span").textContent = set.title + " · " + count + (count === 1 ? " term" : " terms");
+    row.querySelector(".set-title").textContent = set.title;
+    row.querySelector(".set-count").textContent = count + (count === 1 ? " term" : " terms");
     const lastQuiz = row.querySelector(".set-score");
     if (set.lastQuiz) {
+      lastQuiz.classList.add("has-score");
       const { correct, total } = set.lastQuiz;
       const percent = Math.round(correct / total * 100);
       lastQuiz.querySelector("strong").textContent = correct < total && percent === 100 ? ">99%" : percent + "%";
       lastQuiz.querySelector("small").textContent = `${correct} of ${total} correct`;
+      lastQuiz.querySelector(".score-caption").textContent = "From your latest full quiz";
     }
     checkbox.value = set.id;
     checkbox.checked = set.selected;

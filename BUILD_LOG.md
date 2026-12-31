@@ -436,3 +436,60 @@ The creator reported another 20 minutes of personal work. Recorded personal time
 - **Checks** — Chromium verified 0/10, 4/10, 5/10, 6/10, 10/10, retry scores 1/2 and 2/3, plus 100/201 and 101/201 to test rounding boundaries. Syntax check passed.
 - **Discovery** — A percentage that rounds to 50% can still be above half. Exact counts handle both sides correctly.
 - **Time** — About 2 minutes of assistant work, excluded from the creator's reported 3 hours 50 minutes. Kept stage-9-review; saved locally without pushing.
+
+### 51. Match the approved My notes card layout
+
+- **Feedback** — The implemented per-set scores did not look like the approved mockup. The earlier implementation retained the stacked library layout instead of carrying through the card design.
+- **Change** — Updated My notes to use a three-column desktop card grid, large teal scores, separate titles and term counts, Edit/Delete controls in the upper corner, pastel paper edges and a shared study action bar. Added the warm background and restrained purple dots on this screen. Preserved the existing logo and scoring behavior. Cards stack at narrower widths.
+- **Learning** — CSS Grid lays out the cards with equal-width columns. Dedicated classes for titles, counts and score captions let JavaScript update content without relying on element order.
+- **Decision** — Omitted the mockup's subject badges because the app has no subject/category field. Preserved the existing browser-storage notice. No new note metadata was invented.
+- **Prompt that worked** — Compare the implemented page to the approved mockup and correct the visual mismatch.
+- **Checks** — Per-set score browser checks still pass, including retries, reload, edits, deletion and failed writes. Inspected a rendered desktop screenshot with two scored sets and an unquizzed set. Verified three columns at 1440px, a stacked layout at 640px and no horizontal overflow with a long title. Syntax and whitespace checks passed.
+- **Time** — About 5 minutes of assistant work, excluded from the creator's reported 3 hours 50 minutes. Kept stage-9-review; changes saved locally without pushing.
+
+### 52. Preview the new tiles with the original background
+
+- **Request** — Show the new tile layout with the original light teal dotted background and corner rings.
+- **Change** — Removed the My notes background overrides from style.css. The original shared background and both corner rings now display behind the new tiles and bottom action bar.
+- **Learning** — Removing the overrides allows the existing body and pseudo-element rules to apply again.
+- **Checks** — Refreshed shared Chrome and visually confirmed the teal dots, both ring corners, tiles and action bar. Whitespace check passed.
+- **Time** — About 2 minutes of assistant work, excluded from the creator's reported 3 hours 50 minutes. Local preview only; no push or merge.
+
+### 53. Give My notes more side spacing
+
+- **Request** — Add side spacing so My notes stays clear of the corner rings.
+- **Change** — Reduced the My notes header and main width from 92% to 84%, increasing the minimum side margins from 4% to 8%. Kept the existing maximum width.
+- **Learning** — A narrower centered container adds equal space on both sides without changing the card contents.
+- **Checks** — Refreshed the shared desktop preview and visually confirmed the cards and action bar sit clear of the rings. Whitespace check passed.
+- **Time** — About 1 minute of assistant work, excluded from the creator's reported 3 hours 50 minutes. Saved locally without pushing.
+
+### 54. Remove the quiz scoring notice
+
+- **Request and change** — Removed “The quiz includes all selected terms. Each correct answer earns one point.” from the page notice in index.html.
+- **Learning** — Removing the paragraph changes the displayed copy while preserving quiz behavior.
+- **Time** — Less than 1 minute of assistant work, excluded from the creator's reported 3 hours 50 minutes. Saved locally without pushing.
+
+### 55. Use My notes alignment across all screens
+
+- **Request** — Keep the logo in its My notes position on every screen and align the page headings with it.
+- **Change** — Applied the shared `width: min(84%, 76rem)` container to the header, notice and main on every screen. Removed the narrower header rule, mobile header override and My notes-only width override.
+- **Learning** — One shared container rule prevents screen-specific widths from moving the logo and page headings.
+- **Checks** — Chromium measured matching logo and heading left edges and a stable logo position across all six sections at 1440px, 1244px and 640px. Refreshed shared Chrome and visually confirmed Add notes matches the My notes alignment. Whitespace check passed.
+- **Time** — About 2 minutes of assistant work, excluded from the creator's reported 3 hours 50 minutes. Saved locally without pushing.
+
+### 57. Give every white content panel a colorful shadow
+
+- **Request** — Results was missing a colorful shadow; audit the other white boxes too.
+- **Change** — Made lavender paper shadows the default for shared content panels, covering Results and missed-question review cards. Even review cards use pink shadows to match their existing pink accents. Existing welcome, flashcard, study tile, form, quiz and action bar shadows remain colorful.
+- **Learning** — A shared surface rule covers future panels too. Buttons, text fields and answer-choice controls keep their control styling.
+- **Checks** — Chromium inspected computed shadows for the welcome panel, study tiles, action bar, notes form, flashcards, quiz, Results and both review-card colors. Whitespace check passed.
+- **Time** — About 1 minute of assistant work, excluded from the creator's reported 3 hours 50 minutes. Saved locally without pushing.
+
+### 56. Add paper shadows and contain the quiz question
+
+- **Request** — Give the Add notes form and quiz box colorful shadows and place the quiz question inside its white box.
+- **Change** — Added lavender and pink paper shadows to the notes form and quiz fieldset. Floated the quiz legend inside the padded fieldset and cleared the answers below it, preserving the accessible fieldset/legend relationship.
+- **Learning** — Legends normally sit across a fieldset border. Floating the legend changes its visual placement; `clear: both` keeps the choices below it.
+- **Checks** — Chromium verified that the question stays inside the box at 1440px and 640px, answers stay below it, no horizontal overflow appears, and answer feedback and Next still work. Whitespace check passed.
+- **Preview** — Shared Chrome has an active quiz, so it was left unrefreshed to preserve progress. Updated styles load on the next refresh.
+- **Time** — About 2 minutes of assistant work, excluded from the creator's reported 3 hours 50 minutes. Saved locally without pushing.
