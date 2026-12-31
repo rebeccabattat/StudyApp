@@ -83,8 +83,10 @@ Students paste free-form notes, copy a prepared prompt into an AI tool of their 
 
 ### Student flow
 
+My notes has one Add notes action, opening a workspace with Enter manually and Generate from AI navigation tabs. Switching methods preserves both drafts.
+
 1. Paste plain-text notes, give the study set a title and enter a required course. Keep the existing manual term–definition entry flow available.
-2. Review the notes, then select **Copy AI prompt**. Include the notes and instructions for the output format together. Provide manual copying if clipboard access fails.
+2. Review the notes, then select **Copy AI prompt** to build and copy in one click. A collapsible **View prompt** section allows inspection and opens with selected text when clipboard copying fails. Include the notes and instructions for the output format together. Provide manual copying if clipboard access fails.
 3. Paste the prompt into the student's chosen AI tool.
 4. Copy the AI response and paste it back into Study Sprint.
 5. Validate the response and show a read-only preview with correct answers and explanations. Students can correct the pasted response or ask their AI tool to revise it, then preview again before saving. Preserve their notes and pasted response when validation fails, and explain how to fix the problem.

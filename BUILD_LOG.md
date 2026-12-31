@@ -718,3 +718,206 @@ The creator reported another 20 minutes of personal work. Recorded personal time
 - **Wow / discovery** — Latest main already supplied course badges and persisted quiz scores, retained in the combined app.
 - **Stuck / worried** — Earlier work started from stale main; checked remote revision and preserved local work in a checkpoint commit before merging.
 - **Verified** — Browser checked prompt contents, blank-course rejection, course reload persistence, full combined sample quiz, results and per-set scores. Syntax and whitespace passed. No push or PR merge performed.
+
+## Notes workspace · Entry-method tabs
+
+- **Timestamp (ET)** — 2026-12-31 12:18 AM EST.
+- **Time** — About two minutes of assistant work, estimated; personal time unreported.
+- **Prompt that worked** — One Add notes action with Generate from AI as the second tab.
+- **Changed** — Removed separate home generation links; added styled navigation tabs to manual and AI screens. Switching methods retains drafts. Updated plan.
+- **Prompts that did not work** — None.
+- **Wow / discovery** — Existing routes support link-based tabs without new dependencies.
+- **Stuck / worried** — Manual editor initialization could reset drafts on switching; prevented that reset.
+- **Verified** — Browser checked single entry, both method links and draft preservation; syntax and whitespace passed.
+
+## Notes workspace · Matching titles and panels
+
+- **Timestamp (ET)** — 2026-12-31 12:29 AM EST.
+- **Time** — About one minute of assistant work, estimated; personal time unreported.
+- **Prompt that worked** — Use Add notes on both tabs, short instructions and matching white shadowed panels.
+- **Changed** — AI heading now reads Add notes. Added method instructions and wrapped AI fields in the existing panel class.
+- **Prompts that did not work / stuck moments** — None.
+- **Wow / discovery** — Shared panel styling provides identical background and shadow without extra CSS.
+- **Verified** — Browser checked heading, navigation and matching computed panel styles; whitespace checked.
+
+## Cloud desktop · Conditional wow moment
+
+- **Timestamp (ET)** — 2026-12-31 12:36 AM EST.
+- **Time** — Under one minute, estimated; personal time unreported.
+- **Wow moment (user reported)** — “If this works, this is a wow moment! This would convince me to use the cloud.”
+- **Prompt** — Open on the desktop now.
+- **Stuck / worried** — Retried after the localhost extension block and restarted the stopped app server.
+- **Verified** — Desktop browser visibly loaded the updated Add notes page with both method tabs and the white AI panel.
+
+## Notes workspace · Aligned metadata
+
+- **Timestamp (ET)** — 2026-12-31 12:39 AM EST.
+- **Time** — About two minutes of assistant work, estimated; personal time unreported.
+- **Prompt that worked** — Align study set name and course across tabs with matching helper text.
+- **Changed** — Matched placeholders, associated identical helper descriptions and equalized instruction height above metadata fields.
+- **Prompts that did not work / stuck moments** — None.
+- **Wow / discovery** — Shared spacing rules keep metadata steady when switching methods.
+- **Verified** — Browser geometry and helper-text checks; whitespace checked.
+
+## Notes workspace · Remove metadata helper text
+
+- **Timestamp (ET)** — 2026-12-31 12:41 AM EST.
+- **Time** — Under one minute, estimated; personal time unreported.
+- **Prompt that worked** — “Don't need helper text under”.
+- **Changed** — Removed helper text and its aria-describedby references beneath name and course on both tabs. Matched placeholders and alignment retained.
+- **Prompts that did not work / stuck moments** — Prior helper text was more than requested.
+- **Wow / discovery** — None reported.
+- **Verified** — Removed all four helper elements and associated references; whitespace checked.
+
+## Notes workspace · Tab explanations
+
+- **Timestamp (ET)** — 2026-12-31 12:43 AM EST.
+- **Time** — Under one minute, estimated; personal time unreported.
+- **Prompt that worked** — Reduce explainer spacing and clarify association with tabs.
+- **Changed** — Moved explanations between tab navigation and white panels, prefixed each with its method, removed fixed height and tightened margins.
+- **What did not work** — Previous fixed-height explanations inside panels looked like field directions.
+- **Wow / discovery** — None reported.
+- **Verified** — Checked explanation placement and whitespace; no behavior changed.
+
+## Notes workspace · First-field spacing
+
+- **Timestamp (ET)** — 2026-12-31 12:44 AM EST.
+- **Time** — Under one minute, estimated; personal time unreported.
+- **Prompt that worked** — Identify why AI panel content sits lower.
+- **Changed** — Extended the manual form's zero first-paragraph margin to the AI panel.
+- **What did not work** — Moving explanations exposed different first-field margins.
+- **Wow / discovery** — None reported.
+- **Verified** — Shared margin rule and whitespace checked.
+
+## Prompt workflow · One-click copy
+
+- **Timestamp (ET)** — 2026-12-31 12:49 AM EST.
+- **Time** — About two minutes, estimated; personal time unreported.
+- **Prompt that worked** — Option 3 with collapsible View prompt and manual-copy fallback.
+- **Changed** — One Copy AI prompt action builds latest notes and copies; View prompt uses native details. Failure opens it and selects all text. Updated plan.
+- **What did not work** — Separate Build and Copy actions were unclear.
+- **Wow / discovery** — Native disclosure needs no extra dependency.
+- **Stuck / worried** — Clipboard can be unavailable; manual fallback remains.
+- **Verified** — Browser simulated success and failure, checking latest copied text, disclosure and selection; syntax and whitespace passed.
+
+## View prompt · Disclosure arrow
+
+- **Timestamp (ET)** — 2026-12-31 12:52 AM EST.
+- **Time** — Under one minute, estimated; personal time unreported.
+- **Prompt that worked** — Left-align View prompt with right/down disclosure arrow.
+- **Changed** — Scoped flex alignment and CSS triangle to the prompt summary; open state rotates the arrow down.
+- **Prompts that did not work / stuck moments** — Global flashcard summary styling had centered the disclosure.
+- **Wow / discovery** — Native open state controls arrow direction without JavaScript.
+- **Verified** — Scoped styles and whitespace checked; flashcard rules unchanged.
+
+## View prompt · Label alignment and color
+
+- **Timestamp (ET)** — 2026-12-31 12:53 AM EST.
+- **Time** — Under one minute, estimated; personal time unreported.
+- **Prompt that worked** — Left-align Your AI prompt and match View prompt to the back link's teal.
+- **Changed** — Set prompt details text alignment to left and summary color to the existing teal variable.
+- **Prompts that did not work / stuck moments** — Inherited details alignment centered the label.
+- **Wow / discovery** — None reported.
+- **Verified** — Scoped CSS and whitespace checked.
+
+## Prompt preview · Code typography
+
+- **Timestamp (ET)** — 2026-12-31 12:54 AM EST.
+- **Time** — Under one minute, estimated; personal time unreported.
+- **Prompt that worked** — Make the expanded prompt smaller and code-like.
+- **Changed** — Scoped monospace font, .875rem size and 1.5 line height to the prompt textarea.
+- **Prompts that did not work / stuck moments** — None.
+- **Wow / discovery** — None reported.
+- **Verified** — Scoped CSS and whitespace checked; source notes font unchanged.
+
+## Prompt preview · Copy icon
+
+- **Timestamp (ET)** — 2026-12-31 12:56 AM EST.
+- **Time** — About two minutes, estimated; personal time unreported.
+- **Prompt that worked** — Add overlapping-squares copy icon below expanded prompt.
+- **Changed** — Accessible labeled SVG button at bottom right; both copy buttons share one handler and pending state.
+- **Prompts that did not work / stuck moments** — None.
+- **Wow / discovery** — Reused existing copy and fallback behavior.
+- **Verified** — Browser simulated icon copy success and failure selection; syntax and whitespace passed.
+
+## Stage 2D · Instructions and required inputs
+
+- **Timestamp (ET)** — 2026-12-31 12:59 AM EST.
+- **Time** — About two minutes, estimated; personal time unreported.
+- **Prompt that worked** — “2D” scoped usage instructions, privacy and input validation.
+- **Changed** — Added three workflow steps and external-provider privacy / usage-limit explanation. Both copy actions reject empty or whitespace-only title, course and notes, focus the first invalid field and announce the error.
+- **Prompts that did not work / stuck moments** — None.
+- **Wow / discovery** — Shared copy handler enforces validation for both buttons.
+- **Concern** — Importing remains unimplemented; instructions state that explicitly.
+- **Verified** — Browser checked all blank fields, blocked copying, valid copying and icon validation; syntax and whitespace passed.
+
+## AI directions · Label and layout planning
+
+- **Timestamp (ET)** — 2026-12-31 01:08 AM EST.
+- **Time** — Under one minute, estimated; personal time unreported.
+- **Prompt that worked** — Add bold Directions above the steps and plan placement.
+- **Changed** — Added a bold Directions label directly above the existing list.
+- **Next layout proposal** — Group directions, privacy note, Copy button and View prompt into one section beneath the source notes, with consistent spacing. Add the response field afterward in 3A. Further layout changes are proposed, not implemented.
+- **Prompts that did not work / stuck moments** — Current directions placement felt awkward to the user.
+- **Wow / discovery** — None reported.
+- **Verified** — Label appears once before the list; whitespace checked.
+
+## AI directions · Simplified copy area
+
+- **Timestamp (ET)** — 2026-12-31 01:10 AM EST.
+- **Time** — Under one minute, estimated; personal time unreported.
+- **Prompt that worked** — Remove directions for now and place smaller italic privacy note below Copy AI prompt.
+- **Changed** — Removed Directions label and step list; moved privacy paragraph directly below main copy button and applied smaller italic styling.
+- **What did not work** — Directions were not helpful to the user in this layout.
+- **Wow / discovery** — None reported.
+- **Verified** — Checked paragraph order, removed list and scoped CSS; whitespace passed.
+
+## Prompt preview · Remove repeated label
+
+- **Timestamp (ET)** — 2026-12-31 01:11 AM EST.
+- **Time** — Under one minute, estimated; personal time unreported.
+- **Prompt that worked** — Remove Your AI prompt title.
+- **Changed** — Removed visible label and retained an accessible name on the textarea.
+- **Prompts that did not work / stuck moments** — None.
+- **Wow / discovery** — None reported.
+- **Verified** — Label replacement and whitespace checked.
+
+## Privacy note · Below disclosure
+
+- **Timestamp (ET)** — 2026-12-31 01:12 AM EST.
+- **Time** — Under one minute, estimated; personal time unreported.
+- **Prompt that worked** — Put privacy note under View prompt.
+- **Changed** — Moved privacy paragraph after the disclosure, keeping it visible when collapsed. Small italic styling retained.
+- **Prompts that did not work / stuck moments** — None.
+- **Wow / discovery** — None reported.
+- **Verified** — Paragraph follows closing details tag; whitespace checked.
+
+## Privacy note · Tighter spacing
+
+- **Timestamp (ET)** — 2026-12-31 01:13 AM EST.
+- **Time** — Under one minute, estimated; personal time unreported.
+- **Prompt that worked** — Reduce space between View prompt and privacy note.
+- **Changed** — Removed disclosure bottom margin and reduced privacy top margin to .25rem.
+- **Prompts that did not work / stuck moments** — Inherited panel margin left excess space.
+- **Wow / discovery** — None reported.
+- **Verified** — Scoped margin declarations and whitespace checked.
+
+## Prompt copy icon · Tighter gap
+
+- **Timestamp (ET)** — 2026-12-31 01:14 AM EST.
+- **Time** — Under one minute, estimated; personal time unreported.
+- **Prompt that worked** — Reduce space between prompt text box and copy icon.
+- **Changed** — Removed textarea bottom margin / inline baseline gap and icon margin; reduced action-row gap to .125rem. Retained 44px target.
+- **Prompts that did not work / stuck moments** — Multiple inherited margins had accumulated.
+- **Wow / discovery** — None reported.
+- **Verified** — Scoped spacing rules and whitespace checked.
+
+## Pull request preparation · Chat changes
+
+- **Timestamp (ET)** — 2026-12-31 01:19 AM EST.
+- **Time** — About three minutes of assistant preparation, estimated; personal time unreported.
+- **Prompt that worked** — Pull request of all changes done so far in this chat.
+- **Scope** — Pasted-notes prompt workflow, copy disclosure and fallback, required course grouping, tabbed notes layout, project plan and full build history. AI response import remains future work.
+- **Prompts that did not work / stuck moments** — None during preparation.
+- **Wow / discovery** — Earlier user-reported Cloud desktop wow moment retained in the log.
+- **Verified** — Final headless browser checks passed tabs and draft retention, required fields, clipboard success / rejection, course persistence and grouping, combined sample quiz and results. No page errors. Syntax and whitespace checks passed.

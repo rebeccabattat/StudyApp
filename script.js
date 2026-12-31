@@ -34,7 +34,7 @@ function showScreen() {
     }
   }
 
-  if (currentScreen === "editor" && currentHash !== window.location.hash) {
+  if (currentScreen === "editor" && destination !== "generate" && currentHash !== window.location.hash) {
     if (hasDraft() && !window.confirm("Discard your unsaved notes?")) {
       // Stay in the editor even if the student used the browser Back button.
       history.pushState(null, "", currentHash);
@@ -48,7 +48,7 @@ function showScreen() {
     history.replaceState(null, "", "#home");
   }
   currentHash = window.location.hash;
-  if (destination === "editor") openEditor(set);
+  if (destination === "editor" && !(currentScreen === "generate" && !set)) openEditor(set);
   if (currentScreen === "results") {
     document.querySelectorAll(".confetti").forEach(piece => piece.remove());
   }
@@ -727,39 +727,65 @@ const promptInstructions = "Create a Study Sprint study set from the source note
 const sourceNotes = document.querySelector("#generate-notes");
 const promptPreview = document.querySelector("#prompt-preview");
 const promptOutput = document.querySelector("#ai-prompt");
-document.querySelector("#build-prompt").addEventListener("click", function () {
+function buildPrompt() {
   promptOutput.value = promptInstructions + sourceNotes.value;
-  promptPreview.hidden = false;
-  promptOutput.focus();
-});
-sourceNotes.addEventListener("input", function () {
-  promptPreview.hidden = true;
-  promptOutput.value = "";
+  return promptOutput.value;
+}
+promptPreview.addEventListener("toggle", function () {
+  if (promptPreview.open) buildPrompt();
 });
 
-// Clipboard access can fail; selecting the text provides a manual fallback.
 const copyPromptButton = document.querySelector("#copy-prompt");
 const copyStatus = document.querySelector("#copy-status");
-copyPromptButton.addEventListener("click", async function () {
-  const text = promptOutput.value;
+const copyPromptIcon = document.querySelector("#copy-prompt-icon");
+async function copyAIPrompt() {
+  if (!validateGenerationFields()) return;
+  const text = buildPrompt();
   copyPromptButton.disabled = true;
+  copyPromptIcon.disabled = true;
   copyStatus.textContent = "";
   try {
     await navigator.clipboard.writeText(text);
     if (promptOutput.value === text) copyStatus.textContent = "Prompt copied. Paste it into your chosen AI tool.";
   } catch {
     if (promptOutput.value === text) {
+      promptPreview.open = true;
       promptOutput.focus();
       promptOutput.select();
       copyStatus.textContent = "Could not copy automatically. The prompt is selected; press Ctrl+C or Command+C to copy.";
     }
   } finally {
     copyPromptButton.disabled = false;
+    copyPromptIcon.disabled = false;
   }
-});
+}
+copyPromptButton.addEventListener("click", copyAIPrompt);
+copyPromptIcon.addEventListener("click", copyAIPrompt);
 sourceNotes.addEventListener("input", function () {
   copyStatus.textContent = "";
+  buildPrompt();
 });
-document.querySelector("#build-prompt").addEventListener("click", function () {
+
+// Reject whitespace-only fields before either copy action.
+const generationFields = [
+  document.querySelector("#generate-name"),
+  document.querySelector("#generate-course"),
+  sourceNotes
+];
+const generationValidation = document.querySelector("#generate-validation");
+function validateGenerationFields() {
+  const messages = ["Enter a study set name.", "Enter a course.", "Paste your source notes."];
+  const firstEmpty = generationFields.findIndex(field => !field.value.trim());
+  generationFields.forEach(field => field.removeAttribute("aria-invalid"));
+  generationValidation.textContent = firstEmpty < 0 ? "" : messages[firstEmpty];
+  if (firstEmpty < 0) return true;
+  generationFields[firstEmpty].setAttribute("aria-invalid", "true");
+  generationFields[firstEmpty].focus();
   copyStatus.textContent = "";
-});
+  return false;
+}
+generationFields.forEach(field => field.addEventListener("input", function () {
+  generationValidation.textContent = "";
+  field.removeAttribute("aria-invalid");
+  copyStatus.textContent = "";
+}));

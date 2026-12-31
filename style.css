@@ -186,7 +186,7 @@ input[type="text"], textarea {
   margin-block: 0.4rem;
 }
 textarea { resize: vertical; }
-form p:first-child { margin-top: 0; }
+form p:first-child, #generate .panel > p:first-child { margin-top: 0; }
 
 /* 5. The summary is the whole clickable face of the card. */
 .topic {
@@ -354,3 +354,47 @@ dd:last-child { color: var(--teal); }
   .confetti { display: none; }
 }
 #result-action[hidden] { display: none; }
+
+/* Two entry methods share the Add notes workspace. */
+.notes-tabs {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  border-bottom: 2px solid #c4dcd7;
+  margin-bottom: .35rem;
+}
+.notes-tabs a { padding: .75rem; text-decoration: none; }
+.notes-tabs a[aria-current="page"] {
+  border-bottom: 3px solid currentColor;
+  font-weight: bold;
+}
+
+/* Keep shared metadata aligned across the two entry methods. */
+.entry-instructions { margin: .35rem 0 1rem; color: var(--muted); font-size: 1rem; }
+
+#prompt-preview { padding: 0; border: 0; box-shadow: none; text-align: left; margin-bottom: 0; }
+#prompt-preview summary {
+  color: var(--teal);
+  min-height: 44px;
+  padding: .5rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  gap: .5rem;
+}
+#prompt-preview summary::before { content: ""; width: 0; height: 0; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 7px solid currentColor; }
+#prompt-preview[open] summary::before { transform: rotate(90deg); }
+
+#ai-prompt {
+  display: block;
+  margin-bottom: 0;
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+.prompt-copy-actions { display: flex; justify-content: flex-end; margin: .125rem 0 0; }
+#copy-prompt-icon { min-width: 44px; padding: .6rem; margin: 0; }
+
+.ai-privacy { font-size: .875rem; font-style: italic; color: var(--muted); margin-top: .25rem; }
