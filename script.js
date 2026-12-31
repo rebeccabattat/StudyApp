@@ -26,9 +26,10 @@ function showScreen() {
   // A direct link cannot show a score for an unfinished round.
   if (destination === "results" && !quizComplete()) destination = "home";
   if (destination === "review" && (!quizComplete() || score === questions.length)) destination = "home";
-  if (currentScreen === "quiz" && !quizComplete() && destination !== "quiz") {
+  // Switching between a retry and a full quiz also discards progress.
+  if (currentScreen === "quiz" && !quizComplete() && currentHash !== window.location.hash) {
     if (!window.confirm("Leave this quiz? Your progress will be lost.")) {
-      history.pushState(null, "", "#quiz");
+      history.pushState(null, "", currentHash);
       return;
     }
   }
