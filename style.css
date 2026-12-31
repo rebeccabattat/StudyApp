@@ -42,7 +42,7 @@ body::after { bottom: -25rem; left: -25rem; }
 
 /* 2. Center the content and limit line length on large screens. */
 header, .notice, main {
-  width: min(90%, 54rem);
+  width: min(84%, 76rem);
   margin-inline: auto;
 }
 
@@ -54,7 +54,6 @@ header, h1, .notice {
 }
 
 header {
-  width: min(80%, 66rem);
   justify-content: space-between;
   padding-block: 1.25rem;
 }
@@ -87,7 +86,7 @@ section {
   background: white;
   padding: clamp(1rem, 3vw, 2rem);
   border-radius: 18px;
-  box-shadow: var(--shadow);
+  box-shadow: 9px 10px #ecddf5, var(--shadow);
   margin: 0 0 1.25rem;
 }
 
@@ -141,11 +140,10 @@ button:disabled {
 }
 #welcome p:last-child, #format-help, dt { color: var(--muted); font-size: 0.95rem; }
 
-/* The label fills the row except for the separate edit and delete controls. */
+/* Shared field and input styles. */
 fieldset { min-width: 0; border: none; padding: 0; margin: 0; }
 legend { padding: 0; max-width: 100%; }
-#library h3 { display: inline-block; margin-right: 1rem; }
-#library fieldset { margin-top: 1rem; }
+#library fieldset { margin-top: 0; }
 #library fieldset p, #quiz fieldset p {
   display: flex;
   align-items: center;
@@ -154,8 +152,6 @@ legend { padding: 0; max-width: 100%; }
   padding-block: 0.5rem;
 }
 #library label {
-  flex: 1 1 15rem;
-  padding-block: 0.75rem;
   cursor: pointer;
 }
 input[type="checkbox"] {
@@ -164,7 +160,6 @@ input[type="checkbox"] {
   vertical-align: middle;
   margin-right: 0.5rem;
 }
-#library label:has(:checked) { color: var(--teal); }
 label { font-weight: 600; }
 input[type="text"], textarea {
   width: 100%;
@@ -198,14 +193,16 @@ summary strong { font-size: 2.5rem; line-height: 1.2; }
 details[open] p { font-size: 1.3rem; color: var(--teal); }
 
 /* 6. Keep the words and symbols visible alongside the feedback colors. */
-#quiz fieldset { margin-top: 2rem; padding-top: 0.75rem; }
+#quiz fieldset { margin-top: 2rem; box-shadow: 9px 10px #f9dce8, var(--shadow); }
 #quiz legend {
-  background: white;
-  border-radius: 10px;
-  padding: 0.75rem;
+  /* Floating the legend places it inside the fieldset's padded surface. */
+  float: left;
+  width: 100%;
+  margin-bottom: 1rem;
   font-weight: 600;
   font-size: 1.35rem;
 }
+#answers { clear: both; }
 #quiz fieldset p {
   justify-content: space-between;
   gap: 0.5rem;
@@ -240,7 +237,10 @@ meter::-webkit-meter-optimum-value { background: var(--teal); }
 meter::-moz-meter-bar { background: var(--teal); }
 #review ol { list-style: none; padding: 0; }
 #review li { border-left: 7px solid #ceaff6; }
-#review li:nth-child(even) { border-left-color: #f597bd; }
+#review li:nth-child(even) {
+  border-left-color: #f597bd;
+  box-shadow: 9px 10px #f9dce8, var(--shadow);
+}
 #review h3 { color: var(--purple); font-size: 1.05rem; }
 #review li p { font-size: 1.25rem; font-weight: 600; }
 dl {
@@ -256,7 +256,6 @@ dd:last-child { color: var(--teal); }
 @media (max-width: 42rem) {
   dl, .panel p:has(meter) { grid-template-columns: 1fr; gap: 0.25rem; }
   body::before, body::after { display: none; }
-  header { width: 90%; }
   h1 { font-size: 1.35rem; }
 }
 
@@ -266,10 +265,50 @@ dd:last-child { color: var(--teal); }
 #preview li { padding-block: 0.3rem; }
 #preview strong { color: var(--purple); }
 
-.study-set { padding: 1rem; margin-block: 0.75rem; border: 1px solid var(--line); border-radius: 12px; }
-.set-score { border-top: 1px solid var(--line); padding-top: 0.75rem; }
-.set-score strong { display: inline-block; color: var(--teal); font-size: 1.5rem; margin-inline: 0.75rem; }
-.set-score small, .score-help { color: var(--muted); }
+/* My notes tiles, per-set scores and study action bar. */
+#home { position: relative; }
+#home-title { font-size: clamp(2rem, 4vw, 3.2rem); margin-bottom: 0.5rem; }
+#library { border: none; background: transparent; padding: 0; box-shadow: none; }
+#library .add-notes { position: absolute; right: 0; top: 0; }
+#library legend { color: var(--muted); padding-right: 11rem; margin-bottom: 2rem; }
+#set-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; }
+.study-set {
+  position: relative; padding: 1.5rem; min-width: 0;
+  border: 1px solid #e0dadd; border-radius: 18px; background: white;
+  box-shadow: 9px 10px #ecddf5, var(--shadow);
+}
+.study-set:nth-child(3n + 2) { box-shadow: 9px 10px #f9dce8, var(--shadow); }
+.study-set:nth-child(3n) { box-shadow: 9px 10px #fceccd, var(--shadow); }
+#library .study-set label { display: block; padding: 0; }
+.study-set input { width: 1.5rem; height: 1.5rem; }
+.set-title { display: block; font-size: 1.65rem; line-height: 1.2; margin-top: 2rem; }
+.set-count { display: block; color: var(--muted); font-size: 1rem; font-weight: 400; margin-top: 0.4rem; }
+.set-actions { position: absolute; top: 1rem; right: 1rem; display: flex; gap: 0.75rem; }
+.set-actions a, .set-actions button { margin: 0; padding: 0; background: none; border: none; box-shadow: none; color: var(--muted); font-weight: 400; }
+.set-actions button { cursor: pointer; }
+.set-actions button:hover { text-decoration: underline; }
+#library .set-score {
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.75rem;
+  border-top: 1px solid #e0dadd; padding-top: 1.25rem; margin: 1.5rem 0 0;
+}
+.score-label { grid-column: 1 / -1; font-weight: 600; }
+.set-score strong { color: var(--ink); font-size: 1.45rem; grid-column: 1 / -1; }
+.set-score.has-score strong { color: var(--teal); font-size: 2.9rem; grid-column: auto; line-height: 1.1; }
+.set-score small:empty { display: none; }
+.set-score.has-score small { border-left: 1px solid var(--line); padding-left: 0.75rem; color: var(--ink); }
+.score-caption { grid-column: 1 / -1; color: var(--muted); font-size: 0.9rem; font-weight: 400; }
+.study-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-top: 2.5rem; padding: 1rem; background: white; border: 1px solid #e0dadd; border-radius: 16px; box-shadow: 6px 7px #f9dce8; }
+#selection-summary { flex: 1 1 16rem; font-weight: 600; margin: 0; }
+.score-help { color: var(--muted); margin-top: 1.5rem; font-size: 0.9rem; }
+@media (max-width: 65rem) {
+  #set-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 42rem) {
+  #set-list { grid-template-columns: 1fr; }
+  #library .add-notes { position: static; margin: 0.5rem 0 1rem; }
+  #library legend { padding-right: 0; }
+}
+.set-score small { color: var(--muted); }
 #score-warning { color: var(--rose); }
 #topic-scores p { grid-template-columns: minmax(0, 1fr) 2fr auto; }
 @media (max-width: 40rem) {
