@@ -388,3 +388,18 @@ The creator reported about 1 additional hour since the Stage 3 time update. That
 - **Concern** — This step includes score protection and result labels so the newly enabled button provides a complete practice round. Broader navigation, interrupted-round and keyboard checks remain for subsequent polish.
 - **Checks** — Syntax and whitespace checks passed. Chromium completed an 8/10 quiz, a 1/2 retry and a successful single-miss retry. Verified original prompts and directions, four answer choices even for one miss, separate result labels, no retry confetti, unchanged stored full-quiz score and 8/10 after reload. No page errors.
 - **Time** — About 4 minutes of assistant work, excluded from the creator's reported 3 hours 30 minutes.
+
+### 46. Personal time update after Stage 9C
+
+The creator reported another 20 minutes of personal work. Recorded personal time is now about **3 hours 50 minutes**, including 1 hour 30 minutes of planning and 2 hours 20 minutes of coding and review. Assistant estimates are excluded.
+
+### 47. Stage 9D — Check retry navigation and keyboard use
+
+- **Change** — Kept `stage-9-review`. Leaving an unfinished round now checks whether the requested address differs from `currentHash`, including switching from retry to full quiz. Cancelling restores `currentHash` instead of always restoring `#quiz`.
+- **Learning** — `currentHash` remembers the address of the displayed screen. The browser changes `window.location.hash` before calling our navigation handler, so comparing them identifies a navigation attempt.
+- **Prompt that worked** — Do 9D, explain the changes and keep the same branch.
+- **Discovery** — Retry links and full quiz links share a screen, so comparing screen names missed a change that could reset practice progress.
+- **Stuck moment** — The initial browser check failed because cancelling an exit restored `#quiz` instead of the original `#retry` address. Fixed the address restoration and expanded the confirmation condition.
+- **Checks** — Chromium passed cancelling a retry exit, cancelling Back, cancelling a switch to full quiz, confirming exit, Back/Forward after abandonment, refresh during retry, direct retry links, remaining-miss retries, a perfect round, starting a new ten-question full quiz and saving 10/10. Keyboard Tab and Enter reached and activated retry, the focus outline measured 3px and focus moved to the new heading. The Stage 9C sequence also passed again, including saved 8/10 after reload. No page errors. Syntax and whitespace checks passed.
+- **Limit** — Automated browser checks used Chromium. Other browsers and a human keyboard walkthrough remain for the student walkthrough stage.
+- **Time** — About 4 minutes of assistant work, excluded from the creator's reported 3 hours 50 minutes.
