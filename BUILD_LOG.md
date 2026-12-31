@@ -503,3 +503,31 @@ The creator reported another 20 minutes of personal work. Recorded personal time
 - **Checks** — Chromium verified that the question stays inside the box at 1440px and 640px, answers stay below it, no horizontal overflow appears, and answer feedback and Next still work. Whitespace check passed.
 - **Preview** — Shared Chrome has an active quiz, so it was left unrefreshed to preserve progress. Updated styles load on the next refresh.
 - **Time** — About 2 minutes of assistant work, excluded from the creator's reported 3 hours 50 minutes. Saved locally without pushing.
+
+### 60. Add course fields and matching course badges
+
+- **Request** — Add a Course field to Add notes and highlight the course on My notes in the tile's shadow color, following the mockup.
+- **Change** — Added an optional labeled Course field shared by Add and Edit. Saved it with each study set, restored it when editing, and included course changes in draft confirmation. Older notes default to an empty course. Course badges appear above tile titles and hide when empty.
+- **Learning** — Each tile now defines `--paper-color`; its shadow and course badge both use that variable, so their colors always match. Course labels use `textContent` to display input safely as plain text.
+- **Decision** — Course is optional. Existing notes retain their content and scores without needing a course added. Course colors follow the tile position, as the existing shadow colors do.
+- **Checks** — Chromium passed adding/editing courses, trimming whitespace, storage reload, course-only draft confirmation, cancellation, clearing badges, matching all three shadow colors, markup displayed as text and long-course wrapping at 640px. No page errors. Syntax and whitespace checks passed.
+- **Time** — About 4 minutes of assistant work, excluded from the creator's reported 3 hours 50 minutes. Saved locally on design-updates-css-cleanup without pushing.
+
+
+### 61. Match notes-card typography and spacing to the mockup
+
+- **Request** — Adjust only typography and spacing on notes cards; keep everything else the same.
+- **Change** — Increased title size and weight, term counts, course badges, Last quiz labels, score percentages and captions. Tightened the title line height and the space around the score divider. Kept the existing font family, colors, shadows, page alignment, bottom bar and all other screens.
+- **Learning** — Card-specific selectors let us refine text hierarchy without changing global heading styles. Font size, weight, line height and letter spacing work together.
+- **Checks** — Inspected a desktop screenshot with scored and unquizzed cards. Chromium confirmed text stays within cards and no horizontal overflow occurs at 1440px, 1100px and 640px. Whitespace check passed.
+- **Time** — About 3 minutes of assistant work, excluded from the creator's reported 3 hours 50 minutes. Saved locally without pushing.
+
+
+### 62. Apply the mockup's typography and spacing across screens
+
+- **Request** — Extend the card typography and spacing approach to all screens.
+- **Change** — Added shared CSS variables for responsive page headings, panel headings and large scores. Applied them to page titles, panel titles, flashcards, Results and notes cards. Adjusted body and helper text, wordmark size, quiz/review questions, panel padding and button spacing. Kept the existing font family, colors, shadows, background, rings, alignment and screen structure.
+- **Learning** — Shared CSS variables keep repeated type sizes consistent. Screen-specific styles remain where content needs a different emphasis, such as course labels versus a quiz question.
+- **Checks** — Chromium verified consistent heading sizes and alignment with no horizontal overflow across six screens at 1440px, 1100px and 640px. A long quiz question stayed within its white panel. Inspected Quiz and Results screenshots. Course editing/storage checks and per-set score/retry checks passed again. Syntax and whitespace checks passed.
+- **Limit** — The image mockup supplies visual proportions, not an exact font specification; the existing system sans-serif family is retained.
+- **Time** — About 4 minutes of assistant work, excluded from the creator's reported 3 hours 50 minutes. Saved locally without pushing.
