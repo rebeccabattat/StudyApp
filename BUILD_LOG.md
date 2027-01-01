@@ -1,5 +1,98 @@
 # Study Sprint build log
 
+[Editable Word summary](docs/Study_Sprint_Build_Summary.docx) · [PDF summary](docs/Study_Sprint_Build_Summary.pdf)
+
+## Study Sprint: Build Log Summary
+
+*From the first MVP through V2 Stage 4*
+
+### What was built
+
+Study Sprint began as a simple study app for high school students: enter terms and definitions, save sets, practice flashcards, take untimed quizzes, see scores by set, and retry missed questions. The project used plain HTML, CSS and JavaScript so a new coder could follow the work.
+
+V2 added a way to turn pasted notes into flashcards and questions that test understanding. Students copy an app-generated prompt into their chosen AI tool, paste the response back, review the preview, and save it under a required course. Imported questions can be studied alongside existing quizzes, with explanations, source passages, scoring and retries.
+
+### Time spent — MVP
+
+| MVP segment | Time |
+| --- | --- |
+| Planning and design | 1 hr 30 min |
+| HTML, CSS and navigation | 1 hr |
+| Notes, flashcards, quizzes and results | 1 hr |
+| First working missed-question retries | 20 min |
+| Remaining completion and polish | 1 hr 40 min |
+| MVP total | 5 hr 30 min |
+
+The final 1 hour 40 minutes is the remainder between the logged checkpoints and the reported MVP total; those later tasks were not individually timed.
+
+### Time spent — V2
+
+| V2 segment | Time |
+| --- | --- |
+| Planning + Stages 1–2: prompt and copying | 2 hr 20 min |
+| Stage 3: import, validation and preview | 30 min |
+| Stage 4: save and combined study | 15 min |
+| V2 total through Stage 4 | 3 hr 5 min |
+| Reported project time through V2 Stage 4 | 8 hr 35 min |
+
+Reported project time is approximately 8 hours 35 minutes; actual total may be higher because unreported work is not included. The final Stage 5 walkthrough and fixes remain pending. Earlier planning reports and assistant task estimates are not added again.
+
+## Prompts: What Worked and What Needed Revision
+
+### Prompts that helped the build
+
+- “Make this a simple coding experience so a new coder can understand.” This set a clear technical constraint: readable code and small steps, without unnecessary frameworks.
+
+- “Walk me through the HTML structure as we go,” followed by similar CSS and JavaScript requests. Explanations and teaching comments made each change easier to connect to the visible app.
+
+- “3B, keep explaining code and showing the diff” and the later lettered-stage requests. These kept implementation scoped to one reviewable step and made the changes visible.
+
+- “Make course required so it can organize sets on My notes.” This clarified that course was essential metadata, leading to required entry, persistence and grouped sets while keeping older sets accessible.
+
+- “Add clearer error messages and a copyable repair prompt so students don’t have to fix the JSON themselves.” This changed an error into a recovery path: preserve the response, explain the problem, and copy repair instructions into the AI conversation.
+
+### Prompts and approaches that needed revision
+
+- The first explanation of three AI-generation options was too technical. Questions about model downloads and keeping the app free led to the simpler copy-and-paste workflow. It avoids an app-operated paid AI integration or a large model download; the student’s chosen AI service still has its own limits.
+
+- Early visual directions produced designs that felt too young, illustrated or distracting. Feedback such as “More mature design” and “No images on cards” narrowed the design toward readable study content.
+
+- The initial assumption that course could be optional missed the organization requirement. The user corrected it before imported-set saving was completed.
+
+- Requests for valid JSON and use of Gemini’s code-copy button did not reliably prevent formatting errors. Pasted outputs still contained HTML entities, line-ending backslashes, unescaped quotation marks, or altered source characters. More explicit formatting rules helped define the expected output, but did not remove the need for validation and repair.
+
+- An early physics response was valid JSON and its quotes matched the notes, yet some questions repeated misleading source claims. The prompt was revised to omit conflicting passages. This exposed a limit: matching the source does not prove the answer is correct.
+
+Lesson from the log: concrete constraints, examples, visible feedback and small stages worked better than relying on a single broad instruction. Prompt instructions guide an external AI; app checks enforce the import format.
+
+## Wow Moments, Challenges and Remaining Work
+
+### Wow moments and useful discoveries
+
+- User-reported Cloud moment: “If this works, this is a wow moment! This would convince me to use the cloud.” After the localhost block and a stopped server were addressed, the updated Add notes page was visibly loaded on the desktop. The quote was conditional when made; the successful load was verified separately.
+
+- The MVP’s complete 8/10 quiz → 1/2 retry → 1/1 retry sequence preserved the full-quiz score without another fix. Separate practice scores supported targeted review without rewriting the student’s recorded result.
+
+- Scores of 83% (5 of 6) and 75% (3 of 4) appeared on separate study-set cards after refresh. Stable set IDs kept scores separate even when titles matched.
+
+- The copy-and-paste approach made AI-assisted study possible without a paid integration built into the app. Existing flashcard and scoring code could also serve imported material, reducing duplicated work.
+
+- These last discoveries were recorded as technical or design successes in the log; they are not presented as additional personal emotional reactions.
+
+### Stuck or worried moments
+
+- Seeing the current app was sometimes harder than changing it. Local file restrictions, “code execution is disabled,” localhost blocks, stopped servers and stale desktop views interrupted review. Loading the app through a local server and verifying the visible page helped distinguish a preview problem from an app problem.
+
+- Malformed AI output repeatedly interrupted imports. Generic copying advice was insufficient. The response is now preserved, errors identify the problem, and a copyable repair prompt offers a next step without requiring students to edit JSON syntax.
+
+- Accuracy and safety remained concerns. Imported content is rendered as plain text, and checks cover structure, limits, choices, answer references and source quotes. None of those checks guarantees factual accuracy, so students must review before saving. Pasting notes into an external AI service shares them with that provider.
+
+- Combining question types required care: imported flashcards must not become duplicate quiz questions; manual questions still need suitable distractors; retries must retain choices and explanations without replacing full scores. Tests checked those behaviors and legacy-set loading.
+
+---
+
+## AI Generated Detailed chronological log
+
 **Planning total through entry 23 — about 1.5 hours (90 minutes), estimated by the project creator.**
 **Coding total for Stages 1–3 — about 1 hour combined for `index.html`, `style.css` and `script.js`, estimated by the project creator.**
 
@@ -1040,3 +1133,50 @@ The creator reported another 20 minutes of personal work. Recorded personal time
 - **Wow / discovery** — Mixed quizzes preserve source-specific scores and imported explanations through missed-question retries.
 - **Concern** — Stage 5's full walkthrough remains pending; browser storage is local and validation does not guarantee AI factual accuracy.
 - **Verified** — JavaScript syntax and diff whitespace passed. Reran browser checks for reviewed saves, required course, reload, imported edits, legacy sets, failed-write rollback, corrupt-storage protection, mixed question totals, per-set scores, review / retry, pair eligibility and score persistence.
+
+## Stage 4 · Reported time
+
+- **Timestamp (ET)** — 2026-12-31 09:13 PM EST.
+- **Time** — User reported 15 minutes total for Stage 4 (4A–4D). This is the actual reported stage time; earlier assistant estimates are not additional time.
+- **Prompt that worked** — “stage 4 took 15 min”.
+
+## Build reflection · Summary document
+
+- **Timestamp (ET)** — 2026-12-31 09:17 PM EST.
+- **Time** — About five minutes of assistant documentation work, estimated; excluded from the project totals in the summary.
+- **Prompt that worked** — Create a 1–4 page summary covering time, prompts, wow moments and stuck / worried moments.
+- **Created** — Editable Word document and three-page PDF in /workspace/outputs, summarizing the MVP through V2 Stage 4.
+- **Timing** — 8 hours 5 minutes user reported; approximately 8 hours 30–35 minutes including the Stage 3 estimate. Earlier planning reports and assistant estimates were not added twice.
+- **Care taken** — Distinguished the user's conditional Cloud wow quote from technical discoveries; retained AI accuracy, external-provider limits, browser storage and pending Stage 5 limitations.
+- **Verified** — PDF page count is three; reviewed document content and final-page layout. No app code changed.
+
+## Timing correction · V2 Stage 3 and MVP breakdown
+
+- **Timestamp (ET)** — 2026-12-31 09:20 PM EST.
+- **Time correction** — User reported 30 minutes for V2 Stage 3 (3A–3D), replacing the earlier 25–30 minute timestamp estimate.
+- **Project total through V2 Stage 4** — Approximately 8 hours 35 minutes: MVP 5 hours 30 minutes + V2 planning / Stages 1–2 2 hours 20 minutes + V2 Stage 3 30 minutes + V2 Stage 4 15 minutes.
+- **MVP breakdown** — Planning / design 1 hour 30 minutes; initial HTML / CSS / navigation (Stages 1–3) 1 hour; notes / cards / quizzes / results (Stages 4–8) 1 hour; retries through Stage 9C 20 minutes; remaining completion / polish 1 hour 40 minutes.
+- **Basis** — The first four MVP segments use creator reports and differences between cumulative checkpoints. The final 1 hour 40 minutes is the remainder between the reported 3 hour 50 minute checkpoint and final 5 hour 30 minute MVP total; later tasks were not separately timed.
+- **Prompt that worked** — Report Stage 3 time, update the build log and document, and break down MVP time from the log.
+- **Updated** — Word summary and PDF now include a dedicated MVP timing breakdown; PDF is four pages. Earlier timing entries remain as history and are superseded by this correction.
+- **Documentation work** — About four minutes of assistant work, estimated; excluded from the reported project total. No new wow or stuck moments reported.
+- **Verified** — Totals reconcile without adding overlapping estimates or the earlier V2 planning report twice. Checked document text, PDF page count and the MVP page layout.
+
+## Build reflection · Summary at the beginning of the log
+
+- **Timestamp (ET)** — 2026-12-31 09:30 PM EST.
+- **Prompt that worked** — Add the document at the beginning of the build log, show the five-part MVP time breakdown, remove the Basis column and omit the two requested sections.
+- **Changed** — Inserted the full revised summary before the chronological entries and updated the Word / PDF versions. Time tables now have two columns; the PDF is three pages. Original chronological entries remain intact.
+- **Time** — About four minutes of assistant documentation work, estimated; no additional personal project time reported.
+- **Wow / stuck moments** — No new moments reported.
+- **Verified** — Summary matches the document content, required exclusions are absent, totals remain 8 hours 35 minutes, and the PDF first-page layout was checked.
+
+## Build reflection · Publish documentation updates for review
+
+- **Timestamp (ET)** — 2026-12-31 09:37 PM EST.
+- **Prompt that worked** — “pull request of changes”.
+- **Changed** — Added the revised build-log summary and Word / PDF documents to the existing open Stage 4 pull request. Repository-relative document links now work on GitHub.
+- **Timing clarification** — Approximately 8 hours 35 minutes is reported project time, not a verified all-activity total; actual time may be higher. Updated the current summary and document wording.
+- **Time** — About three minutes of assistant preparation, estimated; no additional personal project time reported.
+- **Wow / stuck moments** — No new moments reported.
+- **Verified** — Three-page PDF, two-column document tables, requested section removals, document links and diff whitespace. No application code changed.
