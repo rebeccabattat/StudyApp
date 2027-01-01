@@ -276,7 +276,7 @@ dd:last-child { color: var(--teal); }
 }
 
 /* Stage 4. Preserve separate lines for each error in the draft. */
-#validation { white-space: pre-line; color: var(--rose); }
+#validation { white-space: pre-line; }
 #preview ol { max-height: 14rem; overflow: auto; padding-left: 2rem; }
 #preview li { padding-block: 0.3rem; }
 #preview strong { color: var(--purple); }
@@ -398,3 +398,25 @@ dd:last-child { color: var(--teal); }
 #copy-prompt-icon { min-width: 44px; padding: .6rem; margin: 0; }
 
 .ai-privacy { font-size: .875rem; font-style: italic; color: var(--muted); margin-top: .25rem; }
+
+#validation, #generate-validation, .error-message { color: #b42318; }
+
+#repair-preview { text-align: left; padding: .75rem; box-shadow: none; }
+#repair-preview summary { display: list-item; list-style: disclosure-closed inside; text-align: left; color: var(--teal); }
+#repair-preview[open] summary { list-style-type: disclosure-open; }
+#repair-prompt { font-family: ui-monospace, monospace; font-size: .875rem; }
+
+/* Imported review content wraps and preserves code/example line breaks. */
+#ai-study-preview { margin-top: 1.5rem; overflow-wrap: anywhere; }
+#ai-card-list > li, #ai-question-list > li {
+  border-top: 1px solid var(--line);
+  padding: 1rem 0;
+}
+#ai-study-preview h5 { font: inherit; font-weight: 700; margin: 0 0 .5rem; }
+#ai-study-preview p, #ai-study-preview li, #ai-study-preview blockquote { white-space: pre-wrap; }
+#ai-study-preview blockquote { margin: .5rem 0; padding-left: 1rem; border-left: 3px solid var(--line); }
+#ai-study-preview .preview-correct { color: var(--teal); }
+
+#answer-explanation p, #answer-explanation blockquote { white-space: pre-wrap; overflow-wrap: anywhere; }
+#answer-explanation h4 { margin: 0 0 .5rem; }
+#answer-explanation blockquote { margin: .5rem 0 0; padding-left: 1rem; border-left: 3px solid var(--line); }

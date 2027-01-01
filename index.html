@@ -84,8 +84,8 @@
         <input id="generate-course" type="text" required placeholder="Biology">
       </p>
       <label for="generate-notes">Source notes</label>
-      <p id="generate-help">Paste your notes in any format. You do not need term–definition pairs. This draft is not saved and will be lost on refresh.</p>
-      <textarea id="generate-notes" required rows="8" cols="42" aria-describedby="generate-help"
+      <p id="generate-help">Paste your notes in any format. You do not need term–definition pairs. This draft is not saved and will be lost on refresh. Maximum 50,000 characters.</p>
+      <textarea id="generate-notes" required rows="8" cols="42" aria-describedby="generate-help response-status"
         placeholder="Paste your notes here"></textarea>
       <p id="generate-validation" role="status"></p>
       <p><button id="copy-prompt" type="button" class="primary">Copy AI prompt</button></p>
@@ -103,6 +103,34 @@
         </p>
       </details>
       <p class="ai-privacy">Study Sprint does not send your notes to an AI service. Pasting the prompt into another tool shares your notes with that provider. Its account requirements and free usage limits apply.</p>
+      <label for="ai-response">AI response</label>
+      <p id="response-help">Paste the complete response from your AI tool. Plain JSON or one JSON code block is accepted. Maximum 100,000 characters.</p>
+      <textarea id="ai-response" rows="10" cols="42" aria-describedby="response-help response-status"
+        placeholder="Paste the AI response here"></textarea>
+      <p><button id="read-response" type="button">Read AI response</button></p>
+      <p id="response-status" role="status"></p>
+      <div id="response-repair" hidden>
+        <p>Let your AI tool fix the formatting: copy this repair prompt into the same conversation, then paste its corrected response above and try again. The repair prompt includes your pasted response.</p>
+        <button id="copy-repair" type="button">Copy repair prompt</button>
+        <p id="repair-copy-status" role="status"></p>
+        <details id="repair-preview">
+          <summary>View repair prompt</summary>
+          <textarea id="repair-prompt" rows="8" cols="42" readonly aria-label="Repair prompt"></textarea>
+        </details>
+      </div>
+      <div id="ai-study-preview" hidden aria-labelledby="ai-study-preview-title">
+        <h3 id="ai-study-preview-title" tabindex="-1">Review your study material</h3>
+        <p>Check every card, answer and explanation against your notes. To make corrections, edit the AI response above or ask your AI tool to revise it, then read it again. Nothing has been saved yet.</p>
+        <h4 id="ai-card-heading"></h4>
+        <p id="ai-no-cards" hidden>No flashcards in this response.</p>
+        <ol id="ai-card-list"></ol>
+        <h4 id="ai-question-heading"></h4>
+        <p id="ai-no-questions" hidden>No questions in this response.</p>
+        <ol id="ai-question-list"></ol>
+        <p><label><input id="import-reviewed" type="checkbox"> I have reviewed the cards, answers and explanations.</label></p>
+        <p><button id="save-import" type="button" class="primary">Save study set</button></p>
+        <p id="import-save-status" role="status"></p>
+      </div>
       <p><a href="#home">Back to my notes</a></p>
       </div>
     </section>
@@ -171,6 +199,12 @@
         <div id="answers"></div>
       </fieldset>
       <p id="quiz-feedback" class="visually-hidden" role="status"></p>
+      <div id="answer-explanation" class="panel" hidden>
+        <h4>Explanation</h4>
+        <p id="question-explanation"></p>
+        <p>Supporting passage from your notes:</p>
+        <blockquote id="question-source"></blockquote>
+      </div>
       <button id="next-question" type="button" class="primary" disabled>Next question</button>
       <a href="#home">Back to my notes</a>
     </section>
