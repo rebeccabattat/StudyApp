@@ -921,3 +921,122 @@ The creator reported another 20 minutes of personal work. Recorded personal time
 - **Prompts that did not work / stuck moments** — None during preparation.
 - **Wow / discovery** — Earlier user-reported Cloud desktop wow moment retained in the log.
 - **Verified** — Final headless browser checks passed tabs and draft retention, required fields, clipboard success / rejection, course persistence and grouping, combined sample quiz and results. No page errors. Syntax and whitespace checks passed.
+
+## Stage 3A · Read AI response
+
+- **Timestamp (ET)** — 2026-12-31 01:23 AM EST.
+- **Time** — About three minutes of assistant work, estimated; personal time for 3A unreported.
+- **User timing correction** — V2 planning and implementing steps 1 and 2 took **2 hours 20 minutes**, reported by the user. This is a cumulative elapsed total, not additional time to sum with earlier planning estimates or the earlier 30-minute report. It excludes 3A.
+- **Prompt that worked** — “3A” scoped the response field and JSON parsing only.
+- **Changed** — Added AI response field, Read action and status. Accepts bare JSON or one complete json/unlabeled code fence; limits raw response to 100,000 characters before parsing. Invalid input stays intact. Field validation, preview and save remain later stages.
+- **What did not work** — Initial preservation assertion compared CRLF source to browser-normalized textarea text; corrected the check to compare the entered value before and after parsing.
+- **Wow / discovery** — Native JSON parsing supports escaped code examples without executing them.
+- **Stuck / worried** — Successful parsing does not prove valid study material; success message explicitly says fields are not yet validated or saved.
+- **Verified** — Browser passed bare/fenced JSON, CRLF input, empty/malformed/oversized rejection, draft preservation and feedback clearing. Syntax and whitespace passed.
+
+## Error feedback · Red messages
+
+- **Timestamp (ET)** — 2026-12-31 01:26 AM EST.
+- **Time** — About one minute, estimated; personal time unreported.
+- **Prompt that worked** — Error messages should appear in red.
+- **Changed** — Red styling for manual / AI required-field errors, parsing errors and clipboard failure; success feedback keeps normal color.
+- **Prompts that did not work / stuck moments** — New AI errors previously inherited ordinary text color.
+- **Wow / discovery** — None reported.
+- **Verified** — Browser checked red parse / required-field errors and normal success color; syntax and whitespace passed.
+
+## JSON errors · Guided repair
+
+- **Timestamp (ET)** — 2026-12-31 01:33 AM EST.
+- **Time** — About four minutes, estimated; personal time unreported.
+- **Prompt that worked** — Add clearer errors and copyable repair prompts so students need not fix JSON themselves.
+- **Changed** — Syntax errors show a JSON line / column when provided by the browser, plus likely formatting cause. Copy repair prompt includes original response and formatting-only instructions; disclosure supports inspection and clipboard failure selection. Edits clear stale repair text; successful retry hides it. Updated scope in plan.
+- **What did not work** — Earlier generic errors and repeated copying advice did not resolve malformed Gemini output.
+- **Wow / discovery** — Repair can use the student's existing AI conversation without a paid integration.
+- **Stuck / worried** — Parser locations identify where parsing stopped, not necessarily the original mistake. AI repairs still need validation and review. Empty / oversized input does not create a repair payload.
+- **Verified** — Browser checked line-ending diagnosis, exact response inclusion, copy success / failure selection, edit reset, valid retry and oversized rejection. Syntax and whitespace passed.
+
+## Stage 3B · Validate AI study material
+
+- **Timestamp (ET)** — 2026-12-31 01:39 AM EST.
+- **Time** — About five minutes of assistant work, estimated; personal time unreported.
+- **Prompt that worked** — “3B, keep explaining code and showing the diff”.
+- **Changed** — Validates version, object fields, lists, batch counts, text types / lengths, four normalized distinct choices, integer answer references and exact supporting quotes after whitespace normalization. Returns fresh allowed-field objects; errors identify the first failed item and offer repair where appropriate. Notes edits clear validation.
+- **Limits** — Notes 50,000 characters at validation; term 300; definition / prompt / explanation 3,000; choice 1,000; quote 5,000. Raw response remains capped at 100,000.
+- **Prompts that did not work / stuck moments** — None during this stage; quote presence cannot prove that a question is factually supported.
+- **Wow / discovery** — Set detects duplicate answers after case / whitespace normalization.
+- **Verified** — 26 validator cases plus browser UI checks for success, quote-error repair, stale-result clearing and null result after failure. JavaScript syntax and whitespace checks passed. Preview / saving not implemented.
+
+## Stage 3C · Read-only study preview
+
+- **Timestamp (ET)** — 2026-12-31 01:43 AM EST.
+- **Time** — About four minutes of assistant work, estimated; personal time unreported.
+- **Prompt that worked** — “3C, keep explaining the code and showing the diff”.
+- **Changed** — Added separate card / question lists with counts, labeled correct choices, explanations and supporting passages. Imported strings use textContent. Preview clears on notes / response changes or failed reads. Empty sections have explicit messages; saving is not yet available.
+- **Prompts that did not work / stuck moments** — None during implementation.
+- **Wow / discovery** — createElement and textContent build readable material without interpreting imported markup.
+- **Concern** — Valid format and source quotes do not establish factual accuracy; review instructions remain visible.
+- **Verified** — Browser checked counts, content, correct answer labeling, literal HTML/script strings, one empty section, stale / error clearing and 390px viewport overflow. Syntax and whitespace checks passed.
+
+## Stage 3D · Error recovery
+
+- **Timestamp (ET)** — 2026-12-31 01:46 AM EST.
+- **Time** — About three minutes of assistant work, estimated; personal time unreported.
+- **Prompt that worked** — “3D, keep explaining the code and showing the diff”.
+- **Changed** — Completed existing error / repair workflow with explicit response-preservation messages and correct focus for missing / oversized source notes. Associated response status with the source field for accessibility. No silent repairs or truncation.
+- **What did not work** — Previous catch handler marked the AI response invalid even when the source notes were missing.
+- **Wow / discovery** — An error can carry a field identifier so one handler directs students to the right input.
+- **Concern** — AI repair output still requires validation; saving remains Stage 4.
+- **Verified** — Six browser failure paths preserved title, course, notes and response; checked field focus, repair visibility, manual fallback selection and corrected retry with preview. Syntax and whitespace passed.
+
+## Stage 4A · Save reviewed imports
+
+- **Timestamp (ET)** — 2026-12-31 01:50 AM EST.
+- **Time** — About seven minutes of assistant work, estimated; personal time unreported.
+- **Prompt that worked** — “4A, keep explaining the code and showing the diff”.
+- **Changed** — Added review confirmation and save action. Persist title, required course, source notes, cards and questions. Restore legacy sets and validated imports; edit imports through the AI workflow with stable IDs. Startup now occurs after all editor fields initialize. Counts appear on My notes; imported study selection remains disabled pending 4B–4D.
+- **Prompts that did not work / stuck moments** — Existing storage assumed every set had manual pairs; adapted for question-only imports without allowing empty study sets.
+- **Wow / discovery** — A failed write can restore the previous in-memory record while leaving the student's draft intact.
+- **Concern** — Imports need a separate edit path to avoid losing questions in the manual editor. Browser storage remains local and can be cleared by the user.
+- **Verified** — Headless browser passed review / course requirements, save and reload of mixed / card-only / question-only imports, stable-ID edits preserving questions, legacy loading, simulated write rollback and protection of unreadable storage. Syntax and whitespace passed.
+
+## Stage 4B · Imported flashcard practice
+
+- **Timestamp (ET)** — 2026-12-31 08:38 PM EST.
+- **Time** — About three minutes of assistant work, estimated; personal time unreported.
+- **Prompt that worked** — “4B, keep explaining the code and showing the diff”.
+- **Changed** — Enabled imported sets with cards for selection and existing practice deck. Supports mixed manual / imported practice across courses. Updated counts and readiness messages. Imports with no cards remain unavailable. Quizzes with selected imports are explicitly blocked until 4C–4D.
+- **Prompts that did not work / stuck moments** — None during this stage; practice and quiz eligibility need separate rules until question integration.
+- **Wow / discovery** — Shared pair fields let imported cards use the existing deck without duplicating practice code.
+- **Verified** — Browser passed import-only / mixed decks, question-only exclusion, literal markup display, Space flip, arrow navigation / flip reset, last-card quiz guard, manual quiz and reload practice. Syntax and whitespace passed.
+
+## Stage 4C · Imported understanding quizzes
+
+- **Timestamp (ET)** — 2026-12-31 08:43 PM EST.
+- **Time** — About five minutes of assistant work, estimated; personal time unreported.
+- **Prompt that worked** — “4C, keep explaining the code and showing the diff”.
+- **Changed** — Question-only imports can be selected; imported-only quizzes use their own choices and correct text. Added post-answer explanations and supporting quotes with safe text rendering. Existing scoring / results work with imported answer snapshots; retries retain imported choices and explanation. Mixed quizzes remain 4D.
+- **What did not work** — Initial browser script referenced a nonexistent retry button ID; corrected to the existing retry link.
+- **Wow / discovery** — Keeping the correct answer as text decouples correctness from shuffled button positions.
+- **Concern** — A question's choice list must be copied before shuffling so saved data stays intact.
+- **Verified** — Browser passed one-question import, question-only selection, every correctAnswer index, post-answer / cleared explanations, literal markup display, double-click locking, full results, retries, unchanged original questions, unchanged full score after retry and manual quiz regression. Syntax and whitespace passed.
+
+## Stage 4D · Combined manual and imported quizzes
+
+- **Timestamp (ET)** — 2026-12-31 08:50 PM EST.
+- **Time** — About five minutes of assistant work, estimated; personal time unreported.
+- **Prompt that worked** — “4D, keep explaining the code and showing the diff”.
+- **Changed** — Unified selection eligibility and quiz construction. Pair-based sets supply balanced term / definition questions and their distractor pool; imports with MC questions add their own questions without extra flashcard questions. Card-only imports use pair quizzes. Added explanations / passages to imported missed-question review.
+- **Prompts that did not work / stuck moments** — No implementation failures; special care needed for a single pair alongside MC questions because MC choices cannot provide its same-type distractors.
+- **Wow / discovery** — Existing per-set scoring and retry snapshots support mixed rounds once question pools are built correctly.
+- **Verified** — Browser passed exact mixed totals and pair-direction balance, duplicate title / distinct source IDs, per-set scores, both missed types, correct retries without replacing full scores, unchanged imported data, lone-pair guard, standalone MC eligibility, duplicate-pair blocking, card-only import fallback and score reload. Syntax and whitespace passed.
+
+## Stage 4 · Pull request preparation
+
+- **Timestamp (ET)** — 2026-12-31 09:08 PM EST.
+- **Time** — About four minutes of assistant work, estimated; personal time unreported.
+- **Prompt that worked** — “pull request for stage 4”.
+- **Changed** — Prepared a separate branch for review, including Stage 3 import / preview prerequisites that were not in the merged Part 2 pull request, plus Stage 4 saving, flashcards and combined quizzes. No new app behavior added during preparation.
+- **What did not work** — An earlier save test expected “1 questions”; updated the external test expectation to the current singular “1 question” and reran successfully.
+- **Wow / discovery** — Mixed quizzes preserve source-specific scores and imported explanations through missed-question retries.
+- **Concern** — Stage 5's full walkthrough remains pending; browser storage is local and validation does not guarantee AI factual accuracy.
+- **Verified** — JavaScript syntax and diff whitespace passed. Reran browser checks for reviewed saves, required course, reload, imported edits, legacy sets, failed-write rollback, corrupt-storage protection, mixed question totals, per-set scores, review / retry, pair eligibility and score persistence.

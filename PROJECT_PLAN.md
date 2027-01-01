@@ -110,6 +110,8 @@ Extend saved study sets to hold question prompts, choices, correct answers, expl
 
 ### Import safety requirements
 
+Stage 3A limits raw AI responses to 100,000 characters before parsing. Reject longer responses without truncation; Stage 3B limits source notes to 50,000 characters during response validation. Field limits: term 300; definition, prompt and explanation 3,000 each; choice 1,000; supporting quote 5,000. Reject oversized values without truncation.
+
 - Treat notes and AI responses as untrusted input; prompt instructions are not a security boundary.
 - Before saving, validate JSON structure, field types, counts, nonempty text, four distinct choices and a correct-answer integer from 0 to 3.
 - Render all imported content as plain text, never HTML or executable code.
@@ -223,6 +225,34 @@ Course is required for new or edited sets, including manual and imported sets. T
 
 Implemented for manual sets: required course entry, blank-course validation, editing, persistence and My notes grouping. Legacy sets remain accessible under Course not assigned. The generation screen marks course as required; imported-set persistence remains pending the import feature.
 
+### 3B complete — study-material validation
+
+After JSON parsing, require a version-1 object containing only flashcards and questions lists. Enforce 20 / 10 batch limits and at least one item overall. Require expected fields and nonempty strings, four distinct choices (ignoring case and extra whitespace), and an integer correctAnswer from 0 to 3. Check source quotes against the original notes with whitespace normalization only. Missing notes require the student to supply them; mismatching quotes offer a repair prompt. Copy allowed fields into fresh objects rather than merging imported properties. Changes to notes or response invalidate the checked result. A successful check establishes structure and quote presence, not factual correctness; preview and saving remain later stages.
+
+### 3C complete — read-only material preview
+
+After successful validation, display flashcards and understanding questions in separate numbered lists with counts. Show all four choices, label the correct one in words, and include the explanation and supporting passage. Use textContent for every imported string, preserve line breaks and wrap long content. Explain that students must review accuracy and can correct the raw response before reading it again. Clear and hide the preview on response / source edits or a failed read. Show an explicit message when either list is empty. Saving remains Stage 4.
+
+### 3D complete — recoverable errors
+
+Preserve title, course, notes and pasted response on all read failures. Red messages identify the issue and confirm nonempty pasted responses are unchanged. Focus and mark the field that needs attention: source notes for missing / oversized notes, response otherwise. Syntax / schema failures offer the copyable repair prompt with manual fallback; empty input, empty material and oversized input get direct next-step messages. Editing clears stale errors, repair content and preview; a corrected read can succeed without resetting the draft.
+
+### 4A complete — save reviewed imports
+
+Add a review checkbox and Save study set action below the validated preview. Require title, course and source notes; title / course are limited to 200 characters. Save imported sets with imported: true, sourceNotes, pairs (flashcards), questions and app-owned metadata in the existing localStorage library. Accept older manual sets unchanged and validate imported structure / quotes when restoring. Reopen imports in the AI editor and update the same ID without losing questions. A failed browser write restores the previous in-memory library and preserves the draft; unreadable storage remains protected. Clear the import draft only after successful saving. My notes displays card / question counts. Stage 4B enables selection of imported sets with flashcards; Stage 4C enables question-only imports for quizzes.
+
+### 4B complete — imported flashcard practice
+
+Allow selecting imported sets with at least one flashcard, alone or alongside manual sets across courses. Reuse the existing shuffled practice deck, retaining every card, source title, flip behavior, navigation and progress. Do not convert imported questions into flashcards. Question-only imports remain unselectable for this stage. Selecting an imported set temporarily disables both quiz entry points with an explanation until 4C–4D; manual-only quizzes continue to work.
+
+### 4C complete — imported understanding quizzes
+
+Enable imported-only quizzes, including a single imported question and question-only sets. Snapshot each selected imported question with its own prompt, choices, correct-answer text, explanation, supporting quote and source set. Shuffle questions and copied choices without changing saved material. Display explanations and passages only after an answer is locked; clear them before the next question. Reuse scoring, per-set results and missed-question retries, preserving imported choices and explanations in retry snapshots. Manual-only quizzes retain existing behavior. Mixed manual/imported quizzes remain temporarily blocked until 4D. Imported sets with cards but no questions remain available for practice only at this stage.
+
+### 4D complete — combined quizzes
+
+Combine all selected pair-based questions and imported understanding questions into one shuffled round. Manual sets and imports with no understanding questions use term–definition questions; imports with understanding questions contribute those questions once and keep their flashcards for practice. Balance directions and build distractors only from the pair-based pool. Check duplicate terms / definitions only in that pool. Block a lone pair-based question even alongside imported MC questions because it lacks same-type alternatives; explain how to resolve it rather than dropping it. A single imported MC question remains eligible by itself. Show actual flashcard and quiz-question totals. Preserve source IDs and titles, full / per-set scores and missed-question retries; imported misses also show explanations and supporting passages. Retrying never replaces the last full-quiz scores.
+
 ### Two-hour development stages
 
 Make each lettered substage a small, reviewable change. Reuse existing flashcard, scoring, results and retry behavior. Keep basic validation and backward compatibility even if the target time is exceeded.
@@ -241,7 +271,7 @@ Total target: **120 minutes**. Explanations, external AI response time and unexp
 
 - Editing or deleting individual items through preview controls; initially correct the raw response before saving.
 - Additional batches, duplicate review, quantity controls and growing a set to 40 flashcards / 40 questions.
-- Automatic repair prompts.
+- Repair prompts are now included for JSON syntax failures: copy the response and diagnostic into the same AI conversation, with a manual-copy fallback. Never silently rewrite input. Empty or oversized input gets a direct correction message instead.
 - Draft recovery beyond keeping fields intact between workflow steps; retain existing unsaved-change warnings where applicable.
 - Long-note threshold tuning and broader interface polish.
 - PDF upload, as described below.
