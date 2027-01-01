@@ -1,7 +1,5 @@
 # Study Sprint build log
 
-[Editable Word summary](docs/Study_Sprint_Build_Summary.docx) · [PDF summary](docs/Study_Sprint_Build_Summary.pdf)
-
 ## Study Sprint: Build Log Summary
 
 *From the first MVP through V2 Stage 4*
@@ -1180,3 +1178,12 @@ The creator reported another 20 minutes of personal work. Recorded personal time
 - **Time** — About three minutes of assistant preparation, estimated; no additional personal project time reported.
 - **Wow / stuck moments** — No new moments reported.
 - **Verified** — Three-page PDF, two-column document tables, requested section removals, document links and diff whitespace. No application code changed.
+
+## Pull request · Keep summary in Markdown only
+
+- **Timestamp (ET)** — 2026-12-31 09:39 PM EST.
+- **Prompt that worked** — “take out the summary doc and pdf from the pull request”.
+- **Changed** — Removed Word / PDF files and their links from the pull request; retained the complete summary in this Markdown log. Local export copies remain in /workspace/outputs.
+- **Time** — About two minutes of assistant work, estimated; no additional personal project time reported.
+- **Wow / stuck moments** — No new moments reported.
+- **Verified** — Diff whitespace passed; checked the pull request file list excludes both exports.
